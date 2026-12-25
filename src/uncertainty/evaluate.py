@@ -196,49 +196,58 @@ def evaluate_run_directory(
     )
 
     cam_engine = GradCAMPlusPlus(model, get_gradcam_target_layer(model, backbone))
-    gallery_idxs = _select_gallery_indices(ens_probs, test_labels_ref, ens_unc, max_samples=6)
+    gallery_idxs = set(_select_gallery_indices(ens_probs, test_labels_ref, ens_unc, max_samples=6))
     gallery_samples: list[dict[str, Any]] = []
-    pg_scores, iou_scores, del_drops = [], [], []
+    e_mask_scores, hit_scores, area_fracs, iou_scores, del_drops = [], [], [], [], []
 
     try:
-        for i in gallery_idxs:
+        for i in range(len(test_ds)):
             img_t, lbl_id, meta = test_ds[i]
             inp = img_t.unsqueeze(0).to(device)
             cam, pred_cls, _ = cam_engine(inp)
             mask_np = meta["mask"][0].numpy()
             align = compute_mask_alignment_metrics(cam, mask_np)
-            del_info = mask_deletion_confidence_drop(model, inp, mask_np, target_class=pred_cls)
             if meta["has_mask"]:
-                pg_scores.append(align["pointing_game_energy"])
+                e_mask_scores.append(align["energy_inside_mask"])
+                hit_scores.append(align["pointing_game_hit"])
+                area_fracs.append(align["mask_area_fraction"])
                 iou_scores.append(align["cam_mask_iou"])
-                del_drops.append(del_info["confidence_drop"])
 
-            disp_img = img_t[0].numpy()
-            lo, hi = float(disp_img.min()), float(disp_img.max())
-            if hi - lo > 1e-6:
-                disp_img = (disp_img - lo) / (hi - lo)
+            if i in gallery_idxs:
+                del_info = mask_deletion_confidence_drop(model, inp, mask_np, target_class=pred_cls)
+                if meta["has_mask"]:
+                    del_drops.append(del_info["confidence_drop"])
 
-            gallery_samples.append(
-                {
-                    "image": disp_img,
-                    "mask": mask_np,
-                    "cam": cam,
-                    "true_label": class_names[lbl_id],
-                    "pred_label": class_names[pred_cls],
-                    "pointing_game": align["pointing_game_energy"],
-                    "iou": align["cam_mask_iou"],
-                    "confidence_drop": del_info["confidence_drop"],
-                }
-            )
+                disp_img = img_t[0].numpy()
+                lo, hi = float(disp_img.min()), float(disp_img.max())
+                if hi - lo > 1e-6:
+                    disp_img = (disp_img - lo) / (hi - lo)
+
+                gallery_samples.append(
+                    {
+                        "image": disp_img,
+                        "mask": mask_np,
+                        "cam": cam,
+                        "true_label": class_names[lbl_id],
+                        "pred_label": class_names[pred_cls],
+                        "energy_inside_mask": align["energy_inside_mask"],
+                        "pointing_game_hit": align["pointing_game_hit"],
+                        "iou": align["cam_mask_iou"],
+                        "confidence_drop": del_info["confidence_drop"],
+                    }
+                )
     finally:
         cam_engine.remove_hooks()
 
     plot_gradcam_vs_mask_grid(gallery_samples, figures_dir / "gradcam_vs_mask_grid.png")
 
     explain_summary = {
+        "num_eval_slices": len(e_mask_scores),
         "num_gallery_samples": len(gallery_samples),
-        "pointing_game_mean": float(np.mean(pg_scores)) if pg_scores else float("nan"),
-        "pointing_game_std": float(np.std(pg_scores)) if pg_scores else float("nan"),
+        "energy_inside_mask_mean": float(np.mean(e_mask_scores)) if e_mask_scores else float("nan"),
+        "energy_inside_mask_std": float(np.std(e_mask_scores)) if e_mask_scores else float("nan"),
+        "pointing_game_hit_rate": float(np.mean(hit_scores)) if hit_scores else float("nan"),
+        "mask_area_fraction_mean": float(np.mean(area_fracs)) if area_fracs else float("nan"),
         "cam_mask_iou_mean": float(np.mean(iou_scores)) if iou_scores else float("nan"),
         "mask_deletion_drop_mean": float(np.mean(del_drops)) if del_drops else float("nan"),
     }

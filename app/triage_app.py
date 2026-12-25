@@ -200,8 +200,9 @@ with col_left:
     if mask_np is not None:
         align = compute_mask_alignment_metrics(cam_map, mask_np)
         st.caption(
-            f"True label: **{true_label_str}** | Pointing-Game inside mask: "
-            f"**{align['pointing_game_energy']:.2f}** | CAM-vs-Mask IoU: **{align['cam_mask_iou']:.2f}**"
+            f"True label: **{true_label_str}** | Energy inside mask: "
+            f"**{align['energy_inside_mask']:.2f}** | Pointing-Game Hit: **{int(align['pointing_game_hit'])}** | "
+            f"CAM-vs-Mask IoU: **{align['cam_mask_iou']:.2f}**"
         )
 
 with col_right:

@@ -126,7 +126,9 @@ def test_gradcam_plusplus_pointing_game_and_plots(tmp_path: Path) -> None:
     mask = np.zeros((64, 64), dtype=np.uint8)
     mask[16:48, 16:48] = 1
     align = compute_mask_alignment_metrics(cam, mask)
-    assert 0.0 <= align["pointing_game_energy"] <= 1.0
+    assert 0.0 <= align["energy_inside_mask"] <= 1.0
+    assert align["pointing_game_hit"] in (0.0, 1.0)
+    assert 0.0 <= align["mask_area_fraction"] <= 1.0
     assert 0.0 <= align["cam_mask_iou"] <= 1.0
 
     del_res = mask_deletion_confidence_drop(model, x, mask, target_class=pred_cls)
@@ -154,7 +156,8 @@ def test_gradcam_plusplus_pointing_game_and_plots(tmp_path: Path) -> None:
                 "cam": cam,
                 "true_label": "glioma",
                 "pred_label": "glioma",
-                "pointing_game": align["pointing_game_energy"],
+                "energy_inside_mask": align["energy_inside_mask"],
+                "pointing_game_hit": align["pointing_game_hit"],
                 "iou": align["cam_mask_iou"],
             }
         ],

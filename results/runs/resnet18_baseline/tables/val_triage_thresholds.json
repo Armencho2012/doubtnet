@@ -1,0 +1,49 @@
+{
+  "selected_on": "val_predictions.npz (Deep Ensemble + TS)",
+  "auto_threshold": 0.51,
+  "escalate_threshold": 0.5732,
+  "val_triage": {
+    "auto_threshold": 0.51,
+    "escalate_threshold": 0.5732075512455186,
+    "tiers": {
+      "AUTO-READ": {
+        "count": 409,
+        "fraction": 0.8872017353579176,
+        "accuracy": 0.9828850855745721
+      },
+      "STANDARD REVIEW": {
+        "count": 10,
+        "fraction": 0.021691973969631236,
+        "accuracy": 0.7
+      },
+      "ESCALATE / ABSTAIN": {
+        "count": 42,
+        "fraction": 0.0911062906724512,
+        "accuracy": 0.5714285714285714
+      }
+    }
+  },
+  "test_triage": {
+    "auto_threshold": 0.51,
+    "escalate_threshold": 0.5732075512455186,
+    "tiers": {
+      "AUTO-READ": {
+        "count": 399,
+        "fraction": 0.8673913043478261,
+        "accuracy": 0.9924812030075187
+      },
+      "STANDARD REVIEW": {
+        "count": 4,
+        "fraction": 0.008695652173913044,
+        "accuracy": 1.0
+      },
+      "ESCALATE / ABSTAIN": {
+        "count": 57,
+        "fraction": 0.12391304347826088,
+        "accuracy": 0.7543859649122807
+      }
+    }
+  },
+  "test_coverage_kept": 0.8760869565217392,
+  "test_error_kept": 0.007444168734491274
+}

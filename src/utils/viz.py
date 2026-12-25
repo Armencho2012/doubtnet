@@ -192,7 +192,7 @@ def plot_gradcam_vs_mask_grid(
         cam = np.asarray(item["cam"], dtype=np.float32)
         title_meta = (
             f"True: {item['true_label']} | Pred: {item['pred_label']}\n"
-            f"PG={item['pointing_game']:.2f} | IoU={item['iou']:.2f}"
+            f"E_mask={item['energy_inside_mask']:.2f} | Hit={int(item['pointing_game_hit'])} | IoU={item['iou']:.2f}"
         )
 
         axes[r, 0].imshow(img, cmap="gray")

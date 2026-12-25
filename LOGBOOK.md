@@ -281,3 +281,25 @@ Next:
 
 **Next:**
 - Commit `bootstrap_95ci.json` and `LOGBOOK.md` when ready.
+
+## 2026-12-25, Armen (with Antigravity) — Calibration Definition, All-5 Bootstrap CIs, Full-Test Grad-CAM++ & Val-Only Triage
+
+**Done:**
+- **1. Single ECE definition:** Explained why `0.0195`/`0.0321` (test point estimates) differed from `0.028`/`0.036` (bootstrap means, due to finite-sample positive bias of ECE). Standardized on `ece_equal` (`15` equal-width bins) point estimate + patient-level bootstrap 95% CI.
+- **2. All-5 Bootstrap CIs & Paired Differences (`results/runs/resnet18_baseline/tables/bootstrap_95ci.json`):** Computed 1,000 patient-level bootstrap resamples for Single Softmax, Temperature Scaling, MC Dropout, Deep Ensemble, and Deep Ensemble + TS, plus paired differences vs. Single Softmax.
+- **3. Renamed `pointing_game` → `energy_inside_mask` & Full-Test Grad-CAM++ (`460` test slices):**
+  - `energy_inside_mask_mean = 0.0422 ± 0.0377` (vs. chance baseline `mask_area_fraction_mean = 0.0163`, **2.59×** above chance).
+  - True `pointing_game_hit_rate = 0.2696` (**26.96%** vs. **1.63%** chance baseline, **16.5×** above chance).
+- **4. Val-only triage thresholds (`results/runs/resnet18_baseline/tables/val_triage_thresholds.json`):** Selected `auto_threshold = 0.51`, `escalate_threshold = 0.5732` on `val_predictions.npz` only, then evaluated once on `test`: **coverage = 87.61%** (`403/460`), **error rate on kept = 0.74%** (`99.26%` accuracy). **Honesty note:** the test set had already been seen in earlier runs before this threshold selection.
+- **5. Updated DOCX:** Regenerated `docs/submission/ASSF2027_Annex2_2_Project_Outline_hy_UPDATED.docx` with updated metrics and all 5 figures.
+
+**Why:** Resolve ECE reporting consistency, add full paired CIs, measure Grad-CAM++ on all 460 test slices against chance, and select triage thresholds on `val` only.
+
+**Result:** All unit tests (`5/5` targeted, `25/25` full suite), full-test Grad-CAM++, bootstrap CIs, and DOCX export succeeded.
+
+**Problems:** None.
+
+**AI help:** Antigravity (Gemini Hydrogen (Low)) ran the evaluation, bootstrap, and DOCX update.
+
+**Next:**
+- Demo via `.venv/bin/streamlit run app/triage_app.py`.

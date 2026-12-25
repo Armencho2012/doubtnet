@@ -88,9 +88,11 @@ class GradCAMPlusPlus:
 def compute_mask_alignment_metrics(
     cam: np.ndarray, mask: np.ndarray, cam_threshold: float = 0.5
 ) -> Dict[str, float]:
-    """Compute Energy-Based Pointing Game and CAM-vs-Mask IoU.
+    """Compute Energy Inside Mask, True Pointing-Game Hit, Mask Area Fraction, and IoU.
 
-    pointing_energy_in_mask = sum(cam * mask) / (sum(cam) + eps)
+    - energy_inside_mask = sum(cam * mask) / (sum(cam) + eps)
+    - pointing_game_hit = 1.0 if argmax(cam) lies inside mask else 0.0
+    - mask_area_fraction = mean(mask) (chance baseline for both metrics)
     """
     c = np.clip(np.asarray(cam, dtype=np.float64), 0.0, 1.0)
     m = (np.asarray(mask) > 0).astype(np.float64)
@@ -99,7 +101,11 @@ def compute_mask_alignment_metrics(
 
     total_energy = float(c.sum())
     in_mask_energy = float((c * m).sum())
-    pointing_game = in_mask_energy / total_energy if total_energy > 1e-12 else 0.0
+    energy_inside_mask = in_mask_energy / total_energy if total_energy > 1e-12 else 0.0
+
+    max_y, max_x = np.unravel_index(int(np.argmax(c)), c.shape)
+    pointing_game_hit = 1.0 if m[max_y, max_x] > 0.5 else 0.0
+    mask_area_fraction = float(m.mean())
 
     cam_bin = c >= cam_threshold
     mask_bin = m > 0.5
@@ -108,7 +114,9 @@ def compute_mask_alignment_metrics(
     iou = inter / union if union > 0 else 0.0
 
     return {
-        "pointing_game_energy": float(pointing_game),
+        "energy_inside_mask": float(energy_inside_mask),
+        "pointing_game_hit": float(pointing_game_hit),
+        "mask_area_fraction": float(mask_area_fraction),
         "cam_mask_iou": float(iou),
     }
 

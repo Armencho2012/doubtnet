@@ -95,7 +95,7 @@ def update_docx_copy(
         "[TBD]% macro-F1": f"{_pct(ens['macro_f1'])}% macro-F1",
         "ECE = [TBD]": f"ECE = {ens['ece_equal']:.3f}",
         "AUROC = [TBD]": f"AUROC = {ens['error_detection_auroc']:.3f}",
-        "[TBD]%`-ը կենտրոնացած է ուռուցքի տիրույթում": f"{_pct(explain.get('pointing_game_mean', 0.0))}%`-ը կենտրոնացած է ուռուցքի տիրույթում",
+        "[TBD]%`-ը կենտրոնացած է ուռուցքի տիրույթում": f"{_pct(explain.get('energy_inside_mask_mean', 0.0))}%`-ը կենտրոնացած է ուռուցքի տիրույթում",
         "[TBD]%`": f"{_pct(ens['accuracy'])}%`",
     }
 

@@ -1,7 +1,10 @@
 {
+  "num_eval_slices": 460,
   "num_gallery_samples": 6,
-  "pointing_game_mean": 0.03349511123923825,
-  "pointing_game_std": 0.0204478379970587,
-  "cam_mask_iou_mean": 0.04666359895353411,
-  "mask_deletion_drop_mean": -0.00323451558748881
+  "energy_inside_mask_mean": 0.042191143036893496,
+  "energy_inside_mask_std": 0.037719702782892606,
+  "pointing_game_hit_rate": 0.26956521739130435,
+  "mask_area_fraction_mean": 0.01630127169753771,
+  "cam_mask_iou_mean": 0.06410351782443262,
+  "mask_deletion_drop_mean": -0.0032345354557037354
 }
