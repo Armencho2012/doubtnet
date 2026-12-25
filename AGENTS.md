@@ -8,7 +8,7 @@ Read this file at the start of every session before making changes.
 
 - **Task:** Classify tumor type (glioma, meningioma, pituitary), estimate prediction uncertainty, and flag doubtful cases for a radiologist (`confident` vs. `refer to radiologist`).
 - **Research question:** When tested on data from an independent source, how much does performance drop, and which uncertainty method (temperature scaling, MC Dropout, Deep Ensembles) best warns about likely errors?
-- **Source of truth:** The three Armenian PDFs in `Documents/`:
+- **Source of truth:** The three Armenian PDFs in `docs/reference/`:
   - `DoubtNet_1_What_To_Do_hy.pdf` (scope, checklist, ISEF records)
   - `DoubtNet_2_Training_Plan_hy.pdf` (data, models, uncertainty, 12-step plan)
   - `DoubtNet_3_Problems_and_Solutions_hy.pdf` (known pitfalls and decisions)
