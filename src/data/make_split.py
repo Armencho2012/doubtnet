@@ -1,4 +1,4 @@
-"""Create a patient-level train / val / test split from metadata CSV.
+"""Patient-level train / val / test split with StratifiedGroupKFold or GroupShuffleSplit.
 
 Expected input columns:
     image: unique image identifier or relative path
@@ -12,9 +12,11 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+from typing import Literal
 
+import numpy as np
 import pandas as pd
-from sklearn.model_selection import GroupShuffleSplit
+from sklearn.model_selection import GroupShuffleSplit, StratifiedGroupKFold
 
 REQUIRED_COLUMNS = ("image", "label", "pid")
 
@@ -54,17 +56,78 @@ def check_no_patient_leakage(split_df: pd.DataFrame) -> None:
                 )
 
 
+def _split_group_shuffle(
+    out: pd.DataFrame, seed: int, train_size: float, val_size: float
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    test_size = 1.0 - train_size - val_size
+    groups = out["pid"].astype(str)
+    temp_size = val_size + test_size
+
+    gss_train = GroupShuffleSplit(n_splits=1, test_size=temp_size, random_state=seed)
+    train_idx, temp_idx = next(gss_train.split(out, out["label"], groups=groups))
+
+    relative_test_size = test_size / temp_size
+    temp_df = out.iloc[temp_idx]
+    gss_val_test = GroupShuffleSplit(
+        n_splits=1, test_size=relative_test_size, random_state=seed
+    )
+    val_rel_idx, test_rel_idx = next(
+        gss_val_test.split(temp_df, temp_df["label"], groups=temp_df["pid"].astype(str))
+    )
+    return train_idx, temp_idx[val_rel_idx], temp_idx[test_rel_idx]
+
+
+def _split_stratified_group(
+    out: pd.DataFrame, seed: int, train_size: float, val_size: float
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Use StratifiedGroupKFold so splits are patient-disjoint AND class-stratified."""
+    groups = out["pid"].astype(str)
+    # Count unique patients per class to choose a feasible number of folds
+    patient_classes = out.groupby("pid")["label"].first().value_counts()
+    min_patients_per_class = int(patient_classes.min())
+    if min_patients_per_class < 3:
+        raise ValueError(
+            f"StratifiedGroupKFold needs at least 3 patients per class, got {min_patients_per_class}"
+        )
+
+    # Prefer 20 folds (14/3/3 = 70/15/15) or 7 folds (5/1/1 ≈ 71.4/14.3/14.3)
+    if min_patients_per_class >= 20:
+        n_splits = 20
+        n_val_folds = max(1, round(val_size * n_splits))
+        n_test_folds = max(1, round((1.0 - train_size - val_size) * n_splits))
+    else:
+        n_splits = min(min_patients_per_class, 7)
+        n_val_folds = max(1, round(val_size * n_splits))
+        n_test_folds = max(1, round((1.0 - train_size - val_size) * n_splits))
+        while n_val_folds + n_test_folds >= n_splits:
+            if n_val_folds >= n_test_folds and n_val_folds > 1:
+                n_val_folds -= 1
+            elif n_test_folds > 1:
+                n_test_folds -= 1
+            else:
+                break
+
+    sgkf = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+    folds = [test_idx for _, test_idx in sgkf.split(out, out["label"], groups=groups)]
+
+    val_idx = np.concatenate(folds[:n_val_folds])
+    test_idx = np.concatenate(folds[n_val_folds : n_val_folds + n_test_folds])
+    train_idx = np.concatenate(folds[n_val_folds + n_test_folds :])
+    return train_idx, val_idx, test_idx
+
+
 def make_patient_split(
     df: pd.DataFrame,
     seed: int = 42,
     train_size: float = 0.70,
     val_size: float = 0.15,
+    method: Literal["group_shuffle", "stratified_group"] = "group_shuffle",
 ) -> pd.DataFrame:
     """Split metadata by patient ID into train, val, and test (~70/15/15).
 
-    Uses two GroupShuffleSplit passes:
-      1. train vs. temp (val + test)
-      2. val vs. test
+    Supports:
+      - ``group_shuffle``: two GroupShuffleSplit passes (default for compatibility)
+      - ``stratified_group``: StratifiedGroupKFold preserving class balance across splits
     """
     validate_metadata(df)
 
@@ -75,25 +138,13 @@ def make_patient_split(
         )
 
     out = df.copy().reset_index(drop=True)
-    groups = out["pid"].astype(str)
 
-    # First pass: train vs. (val + test)
-    temp_size = val_size + test_size
-    gss_train = GroupShuffleSplit(n_splits=1, test_size=temp_size, random_state=seed)
-    train_idx, temp_idx = next(gss_train.split(out, out["label"], groups=groups))
-
-    # Second pass: val vs. test inside temp
-    relative_test_size = test_size / temp_size
-    temp_df = out.iloc[temp_idx]
-    gss_val_test = GroupShuffleSplit(
-        n_splits=1, test_size=relative_test_size, random_state=seed
-    )
-    val_rel_idx, test_rel_idx = next(
-        gss_val_test.split(temp_df, temp_df["label"], groups=temp_df["pid"].astype(str))
-    )
-
-    val_idx = temp_idx[val_rel_idx]
-    test_idx = temp_idx[test_rel_idx]
+    if method == "group_shuffle":
+        train_idx, val_idx, test_idx = _split_group_shuffle(out, seed, train_size, val_size)
+    elif method == "stratified_group":
+        train_idx, val_idx, test_idx = _split_stratified_group(out, seed, train_size, val_size)
+    else:
+        raise ValueError(f"Unknown split method: {method!r}")
 
     out["split"] = ""
     out.loc[train_idx, "split"] = "train"
@@ -150,7 +201,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--seed",
         type=int,
         default=42,
-        help="Random seed for GroupShuffleSplit (default: 42).",
+        help="Random seed (default: 42).",
+    )
+    parser.add_argument(
+        "--method",
+        choices=("group_shuffle", "stratified_group"),
+        default="stratified_group",
+        help="Splitting method (default: stratified_group).",
     )
     parser.add_argument(
         "--train-size",
@@ -175,6 +232,7 @@ def main(argv: list[str] | None = None) -> None:
         seed=args.seed,
         train_size=args.train_size,
         val_size=args.val_size,
+        method=args.method,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     split_df.to_csv(args.output, index=False)

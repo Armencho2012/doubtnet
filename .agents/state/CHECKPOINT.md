@@ -2,37 +2,40 @@
 
 ## Last updated
 - Date: 2026-12-25
-- Agent / model: Antigravity / Gemini Helium (Medium)
+- Agent / model: Antigravity / Gemini Hydrogen (XHigh)
 
 ## Current step
-- Step 1 complete (`done`). Waiting on ISEF approvals (Gates G1–G5) before Step 2.
+- Phase 1 complete (`done`). Next: Phase 2 (Model registry + resumable multi-seed trainer + tests).
 
 ## Done and verified
-- Safe two-step CPU install verified in fresh temp venv (`uv pip check` compatible, `pytest` 7/7 passed in 4.22s), committed at `0975d46`.
-- Cloud-training rules documented in `AGENTS.md` and `PLAN.md`.
-- Updated `PLAN.md` Step 5 & Cloud Training Rules with:
-  - `requirements-cloud.txt` deferred until baseline training step (exact pins once cloud runtime is chosen).
-  - Code must also run on the cloud runtime's Python version.
-  - Every cloud run must save its Python version and `pip freeze`.
-  - Long Colab CLI runs must set `--timeout` (default is 30.0 s).
+- Installed `torchvision==0.29.2+cpu`, `pyyaml==6.0.5`, `h5py==3.16.0`, `pillow==13.0.0`, `matplotlib==3.11.2`, `imagehash==5.0.3`, `streamlit==1.69.0` safely via two-step CPU install; updated `requirements.txt`, `requirements-cpu.txt`, `requirements-gpu.txt`, `.gitignore`.
+  - Verification: `uv pip check --python .venv/bin/python` → `Checked 61 packages in 1ms / All installed packages are compatible`.
+- Added YAML experiment configs: `configs/smoke_test.yaml`, `configs/resnet18_baseline.yaml`, `configs/efficientnet_b0.yaml`.
+- Built Data Engine:
+  - `src/data/preprocess.py`: 1st–99th percentile clipping, z-score normalization, aspect-preserving letterbox padding (+ mask alignment), MD5 + perceptual pHash hashing.
+  - `src/data/prepare_figshare.py`: MATLAB v7 (`scipy.io`) + v7.3 HDF5 (`h5py`) `.mat` reader, cross-patient duplicate audit, `data_audit.json`, synthetic MRI generator (`--synthetic`), optional Figshare API downloader (`--download`, not run).
+  - `src/data/make_split.py`: added `StratifiedGroupKFold` (`method="stratified_group"`) preserving both patient isolation and class balance alongside `group_shuffle`.
+  - `src/data/dataset.py`: `BrainTumorDataset` (train-only augmentation, aligned masks) and `compute_class_weights`.
+- Added `tests/test_data.py`.
+  - Verification: `.venv/bin/python -m pytest -v` → `12 passed in 5.52s`.
 
 ## In progress
-- None.
+- Phase 2: Model registry (`src/models/registry.py`) and resumable mixed-precision multi-seed trainer (`src/training/train.py`).
 
 ## Exact next action
-- Do NOT create `requirements-cloud.txt` yet.
-- Do NOT install/log in/upload to Colab or Kaggle, and do NOT start Step 2 (real Figshare data), until the user confirms ISEF approval (Gates G1–G4 in `PLAN.md`).
-- User requested: push to GitHub with every change.
+1. Update `CHECKPOINT.md` before starting Phase 2 edits.
+2. Build `src/models/registry.py` (ResNet-18, ResNet-50, EfficientNet-B0, ConvNeXt-Tiny with configurable MC Dropout heads and `enable_mc_dropout` keeping BatchNorm in `eval`).
+3. Build `src/training/train.py` (mixed precision `torch.amp.autocast('cuda')` + CPU fallback, resumable `last.pt` & `best.pt` with model/optimizer/scheduler/epoch/RNG states, `python --version` & `pip freeze` logging, multi-seed support, `--smoke-test` mode).
+4. Add `tests/test_models_and_training.py`, run `pytest -v`, update state, commit & push.
 
 ## Plan of the previous agent and why
-- Kept local Python 3.14.4 pins untouched, deferred `requirements-cloud.txt` until Step 5 when the actual cloud runtime is chosen, and recorded cloud runtime safety notes in `PLAN.md`.
+- Systematic 4-phase build of publication-grade DoubtNet pipeline with zero real training on local CPU laptop and commit + GitHub push after every phase.
 
 ## Failed attempts (do not repeat)
-- Earlier `uv pip install -r requirements-cpu.txt` with `--extra-index-url` and without `--index-strategy unsafe-best-match` failed on `filelock==4.7.0`. Use the documented two-step `--no-deps` install instead.
+- Never use `--index-strategy unsafe-best-match`; always install PyPI deps from `requirements.txt` first, then `torch` + `torchvision` from PyTorch CPU index with `--no-deps`.
 
 ## Open questions for the humans
-- ISEF/SRC approvals (Gates G1–G5) before any real data download or training.
-- Team roles in `CONTRIBUTING.md` and MIT `LICENSE` confirmation.
+- Confirm cloud runtime (`Google Colab` vs `Kaggle`) when ready to execute the GPU runner on real Figshare data.
 
 ## Last commit hash
-- Base before this commit: `0975d46` (`Use safe two-step CPU install and document cloud-training rules`)
+- Base before Phase 1 commit: `1591166` (`Expand Annex 2.2 project report to full ~15-page structure with Word tables`)

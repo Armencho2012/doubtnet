@@ -5,6 +5,7 @@ data/*
 
 # Model weights and large arrays
 results/checkpoints/
+results/smoke_test/
 *.pt
 *.pth
 *.ckpt

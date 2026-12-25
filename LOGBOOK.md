@@ -103,3 +103,22 @@ Next:
 **Next:**
 - Decide whether to add a separate cloud requirements file (no local downgrades).
 - Complete ISEF/SRC approvals (Gates G1–G5) before Step 2 or any cloud login/data upload.
+
+## 2026-12-25, Armen (with Antigravity) — Phase 1: Data Engine & Configs
+
+**Done:**
+- Pinned and verified `torchvision==0.29.2+cpu`, `pyyaml`, `h5py`, `pillow`, `matplotlib`, `imagehash`, `streamlit` via the two-step safe CPU install (`uv pip check` compatible across 61 packages).
+- Added configs: `configs/smoke_test.yaml`, `configs/resnet18_baseline.yaml`, `configs/efficientnet_b0.yaml`.
+- Built Data Engine: `src/data/preprocess.py`, `src/data/prepare_figshare.py` (v7 + v7.3 HDF5 `.mat` parsing, cross-patient duplicate audit, synthetic smoke generator), `src/data/dataset.py`, and added `StratifiedGroupKFold` option to `src/data/make_split.py`.
+- Added `tests/test_data.py` (5 new tests on synthetic `.mat` files and synthetic slices; no real data downloaded or trained locally).
+
+**Why:** Establish zero-leakage preprocessing, aspect-preserving letterbox padding, cross-patient hash auditing, and class-stratified patient splits.
+
+**Result:** `.venv/bin/python -m pytest -v` passed (12 passed in 5.52s).
+
+**Problems:** None.
+
+**AI help:** Antigravity (Gemini Hydrogen (XHigh)) implemented and verified the Phase 1 data engine and tests.
+
+**Next:**
+- Phase 2: Build model registry (`ResNet-18/50`, `EfficientNet-B0`, `ConvNeXt-Tiny`, MC Dropout) and resumable multi-seed training engine + tests, then push to GitHub.
