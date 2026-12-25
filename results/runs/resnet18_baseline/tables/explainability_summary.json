@@ -1,0 +1,7 @@
+{
+  "num_gallery_samples": 6,
+  "pointing_game_mean": 0.03349511123923825,
+  "pointing_game_std": 0.0204478379970587,
+  "cam_mask_iou_mean": 0.04666359895353411,
+  "mask_deletion_drop_mean": -0.00323451558748881
+}

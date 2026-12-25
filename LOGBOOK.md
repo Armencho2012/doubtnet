@@ -237,3 +237,25 @@ Next:
 
 **Next:**
 - Push fix to GitHub, re-run Kaggle kernel v2 on Tesla T4, and download verified outputs.
+
+## 2026-12-25, Armen (with Antigravity) — Kaggle 3-Seed ResNet-18 Baseline Complete
+
+**Done:**
+- Completed Kaggle Tesla T4 GPU training (`armenaslikyan/doubtnet-resnet18-baseline` v4) across 3 seeds (`42, 123, 2027`) on full Figshare (3,064 slices, 233 patients).
+- Downloaded and verified `doubtnet_gpu_artifacts.zip` (711 MB) locally into `results/runs/resnet18_baseline/`.
+- Copied `ASSF2027_Annex2_2_Project_Outline_hy_UPDATED.docx` (2.2 MB) to `docs/submission/`.
+
+**Why:** Obtain real, reproducible 3-seed baseline + uncertainty + Grad-CAM++ results for the ASSF 2027 prototype without training on the local CPU laptop.
+
+**Result:**
+- Deep Ensemble: **96.52% Accuracy**, **0.9604 Macro-F1**, **0.0195 ECE**, **0.0031 AURC**.
+- Deep Ensemble + TS: **0.9409 Error Detection AUROC**.
+- Grad-CAM++ audit (`6` gallery samples): `pointing_game_mean = 0.0335`, `mask_deletion_drop_mean = -0.0032` (honest finding: model may rely on surrounding context, motivating external BraTS testing).
+
+**Problems:** Kaggle v3 failed because Kaggle auto-extracts dataset `.zip`s; fixed `data_root` auto-detection in v4.
+
+**AI help:** Antigravity (Gemini Hydrogen (Low)) monitored Kaggle v4, downloaded/verified artifacts, and updated state/docs.
+
+**Next:**
+- Demo live via `.venv/bin/streamlit run app/triage_app.py`.
+- Review `docs/submission/ASSF2027_Annex2_2_Project_Outline_hy_UPDATED.docx`.

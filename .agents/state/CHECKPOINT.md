@@ -2,36 +2,39 @@
 
 ## Last updated
 - Date: 2026-12-25
-- Agent / model: Antigravity / Gemini Hydrogen (XHigh)
+- Agent / model: Antigravity / Gemini Hydrogen (Low)
 
 ## Current step
-- Option A complete (`done`): Figshare processed (3,064 slices, 233 patients), full `data/split.csv` + balanced `9.52 MB` subset (`data/subset_10mb/`) built with 0 PID leakage, `data/DATA_LOG.md` recorded. Ready for **Option B** (cloud GPU CLI setup).
+- Kaggle 3-seed ResNet-18 baseline (`armenaslikyan/doubtnet-resnet18-baseline` v4) **COMPLETE** and downloaded locally into `results/runs/resnet18_baseline/`.
 
 ## Done and verified
-- Excluded `cvind.mat` index file in `src/data/prepare_figshare.py`.
-- Processed `data/raw/figshare/1512427.zip` (SHA-256 `1774f319...16417`):
-  - 3,064 images, 233 patients, 0 exact cross-patient MD5 duplicates.
-  - Full `data/split.csv` (`StratifiedGroupKFold`, seed 42): train 163 pts (2,143 imgs), val 36 pts (461 imgs), test 34 pts (460 imgs).
-  - Balanced subset `data/subset_10mb/`: 27 patients (9 per class), 374 images, `9.52 MB`.
-  - Measured tumor equivalent diameter: min `9.0 mm`, median `32.1 mm`, max `88.3 mm` (`0` slices < 5 mm) — confirms Figshare tumors are large and visible, not hidden 1 mm lesions.
-  - `check_no_patient_leakage` verified on both `data/split.csv` and `data/subset_10mb/split.csv`.
-- Verification: `.venv/bin/python -m pytest -v` passed on all unit/smoke suites (`25 passed`).
+- Kaggle Tesla T4 GPU run (`armenaslikyan/doubtnet-resnet18-baseline` v4) finished cleanly (`KernelWorkerStatus.COMPLETE`).
+- Downloaded and extracted `doubtnet_gpu_artifacts.zip` (711 MB: `seed_42`, `seed_123`, `seed_2027` checkpoints + predictions + `env_info.json`, 5 300-DPI figures, `results_summary.json`, `results_table.md`, `results_table.tex`, `explainability_summary.json`, `ASSF2027_Annex2_2_Project_Outline_hy_UPDATED.docx`).
+- Real 3-seed Figshare internal test results:
+  - Single Softmax: Acc `0.9500 ± 0.0175`, Macro-F1 `0.9420 ± 0.0204`, ECE `0.0317 ± 0.0079`, AURC `0.0048 ± 0.0019`, Error AUROC `0.9375 ± 0.0084`
+  - Temperature Scaling: ECE `0.0247 ± 0.0055`
+  - MC Dropout: Macro-F1 `0.9422 ± 0.0203`, ECE `0.0314 ± 0.0094`, Error AUROC `0.9371 ± 0.0081`
+  - Deep Ensemble: Acc `0.9652`, Macro-F1 `0.9604`, ECE `0.0195`, AURC `0.0031`, Error AUROC `0.9360`
+  - Deep Ensemble + TS: Acc `0.9630`, Macro-F1 `0.9580`, ECE `0.0321`, AURC `0.0031`, Error AUROC `0.9409`
+- Copied `ASSF2027_Annex2_2_Project_Outline_hy_UPDATED.docx` (2.2 MB, ≤ 8 MB) to `docs/submission/`.
 
 ## In progress
-- Waiting on user choice for Option B: install & set up **Kaggle CLI** or **Colab CLI** (`google-colab-cli`).
+- None.
 
 ## Exact next action
-1. User chooses **Kaggle CLI** or **Colab CLI** (and provides `~/.kaggle/kaggle.json` or signs into Google).
-2. Launch remote GPU training on cloud (never on local laptop).
+1. Launch Streamlit demo locally: `.venv/bin/streamlit run app/triage_app.py` (point Run directory to `results/runs/resnet18_baseline`).
+2. Review `docs/submission/ASSF2027_Annex2_2_Project_Outline_hy_UPDATED.docx` in Word/LibreOffice before ASSF 2027 submission.
+3. Next research steps: ResNet-50 / EfficientNet-B0 on Kaggle GPU, and BraTS external test once Synapse access is approved.
 
 ## Plan of the previous agent and why
-- Completed Option A (real Figshare prep + balanced 10 MB subset) without running any training locally, and documented provenance in `data/DATA_LOG.md`.
+- Completed 3-seed GPU training on Kaggle, downloaded and verified all artifacts locally, and updated `PLAN.md`, `LOGBOOK.md`, and `docs/submission/`.
 
 ## Failed attempts (do not repeat)
-- Never pass `cvind.mat` to `load_figshare_mat` (skipped explicitly in `prepare_figshare.py`).
+- Kaggle v1 failed on GPU RNG state tensor device (`cuda:0` vs `cpu`) — fixed in `8270150`.
+- Kaggle v3 failed because Kaggle auto-extracts dataset `.zip`s — fixed in `run_doubtnet.py` v4.
 
 ## Open questions for the humans
-- Option B: set up **Kaggle CLI** or **Colab CLI**?
+- Ready to launch `streamlit run app/triage_app.py` or run `ResNet-50` / `EfficientNet-B0` next?
 
 ## Last commit hash
-- Base before this commit: `2a8d28a`
+- Base before this commit: `8270150`
