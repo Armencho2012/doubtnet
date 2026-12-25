@@ -181,15 +181,21 @@ def build_data_audit(df: pd.DataFrame, max_phash_distance: int = 4) -> Dict[str,
 
 
 def extract_local_zips(raw_dir: Path) -> list[Path]:
-    """Extract any .zip archives already placed in raw_dir (e.g. via browser download)."""
+    """Extract any .zip archives in raw_dir (including inner zips from Figshare 'Download all')."""
     extracted: list[Path] = []
-    for zpath in sorted(raw_dir.glob("*.zip")):
-        dest_dir = raw_dir / zpath.stem
-        if not dest_dir.exists() or not any(dest_dir.rglob("*.mat")):
-            dest_dir.mkdir(parents=True, exist_ok=True)
-            with zipfile.ZipFile(zpath, "r") as zf:
-                zf.extractall(dest_dir)
-        extracted.append(dest_dir)
+    # Pass 1: top-level archives; Pass 2: inner archives if 'Download all' wrapped them
+    for _pass in range(2):
+        found_new = False
+        for zpath in sorted(raw_dir.rglob("*.zip")):
+            dest_dir = zpath.parent / zpath.stem
+            if not dest_dir.exists() or not any(dest_dir.iterdir()):
+                dest_dir.mkdir(parents=True, exist_ok=True)
+                with zipfile.ZipFile(zpath, "r") as zf:
+                    zf.extractall(dest_dir)
+                extracted.append(dest_dir)
+                found_new = True
+        if not found_new:
+            break
     return extracted
 
 
