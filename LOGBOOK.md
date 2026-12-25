@@ -40,3 +40,25 @@ Next:
 - Push to GitHub.
 - Check ISEF forms and Research Plan status before starting experiments.
 - Check dataset pages, access and licenses.
+
+## 2026-12-25, Armen (with Antigravity)
+
+**Done:**
+- Set up agent memory: `AGENTS.md`, `CLAUDE.md`, `.agents/state/PLAN.md`, `.agents/state/CHECKPOINT.md`.
+- Created three project skills in `.agents/skills/`: `session-handoff`, `leakage-check`, `explain-to-judges`.
+- Inspected `https://github.com/anthropics/skills` (`pdf` and `skill-creator`) at commit `719bc4d770751e89b8937629f83a2f87bcdef070` in a scratch folder (not copied yet — awaiting user review of license files and script lists).
+- Created the `README.md` folder structure with `.gitkeep` in empty tracked folders and `__init__.py` files under `src/`. Left `Code/` untouched.
+- Created `.venv` with Python `3.14.4` and CPU-only PyTorch (`torch==2.16.0+cpu`), pinned dependencies in `requirements.txt`.
+- Added `src/utils/seed.py`, `src/data/make_split.py`, and `tests/test_split.py` (synthetic metadata only).
+
+**Why:** To make multi-session AI work reproducible and complete Step 1 (environment, seed helper, patient-level split, and automated leakage tests) before any real data is touched.
+
+**Result:** `.venv/bin/python -m pytest -v` passed (7 passed in 4.51s). No real datasets downloaded or used.
+
+**Problems:** None. Python `3.14.4` had official CPU wheels for `torch==2.16.0+cpu`, so no fallback to Python 3.12 was needed.
+
+**AI help:** Antigravity (Gemini Helium (Medium)) drafted the agent memory files, local skills, Step 1 scripts, tests, and ran verification.
+
+**Next:**
+- Review and approve copying `pdf` and `skill-creator` skills (then record in `.agents/skills/SOURCES.md` and `.gitignore`).
+- Complete ISEF/SRC approvals (Gates G1–G5 in `.agents/state/PLAN.md`) before downloading Figshare or BraTS.

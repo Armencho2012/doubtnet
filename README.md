@@ -6,7 +6,7 @@ DoubtNet predicts a tumor type (glioma, meningioma or pituitary), estimates how 
 
 > **Research prototype only.** It is not a diagnostic tool and does not replace a doctor. It assumes a tumor is present: it cannot tell whether a scan is healthy.
 
-**Status:** planning. No models have been trained and there are no results yet.
+**Status:** Step 1 complete (agent memory, repo layout, CPU-only `.venv`, seed helper, patient-level split script, and synthetic tests passing). No real data downloaded and no models trained yet — waiting for ISEF approval.
 
 ## Research question
 
@@ -66,7 +66,13 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Run instructions will be added as the scripts are written.
+Run the Step 1 tests (synthetic data only):
+
+```bash
+.venv/bin/python -m pytest -v
+```
+
+Training scripts will be added in later steps after ISEF approval.
 
 ## Progress
 

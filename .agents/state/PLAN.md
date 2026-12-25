@@ -1,0 +1,35 @@
+# DoubtNet Plan
+
+Source of truth: `Documents/DoubtNet_2_Training_Plan_hy.pdf` (§10) and `Documents/DoubtNet_1_What_To_Do_hy.pdf`.
+Allowed statuses: `todo` | `doing` | `done` | `blocked`.
+
+## ISEF / Approval Gates (before any real data or training)
+
+| # | Gate | Status | Notes |
+|---|---|---|---|
+| G1 | Research Plan written in future tense | todo | Must precede actual start date |
+| G2 | Forms 1, 1A, 1B, 2A signed before Actual Start Date | todo | Do not commit signed forms |
+| G3 | Written SRC answer: are BraTS/Synapse "public" data? | todo | Required before BraTS download |
+| G4 | Check dataset licenses & terms (Figshare, BraTS) | todo | Record in `data/DATA_LOG.md` |
+| G5 | Confirm national fair deadlines & EUCYS rules | todo | Open question in PDF 3 |
+
+## Implementation Steps (PDF 2 §10)
+
+| Step | Description | Status | Notes |
+|---|---|---|---|
+| 1 | Environment, repo layout, seeds, logbook, synthetic split & tests | done | CPU-only `.venv` (Python 3.14.4), `pytest` 7/7 passed on synthetic data |
+| 2 | Data: Figshare `.mat` → `metadata.csv`, patient-level PID split, EDA | blocked | Waiting for ISEF approval (G1–G4) |
+| 3 | BraTS 2023 GLI & MEN: Synapse access, T1c slices (3 planes), preprocessing | blocked | Waiting for ISEF approval & Synapse access |
+| 4 | Leakage check: perceptual hash (`imagehash`) Figshare ↔ BraTS | blocked | Depends on Steps 2 & 3 |
+| 5 | Baseline ResNet-18, overfit sanity check on small subset | blocked | Depends on Step 2 |
+| 6 | ResNet-50 (and EfficientNet-B0 comparison), 3+ seeds, internal test | blocked | Depends on Step 5 |
+| 7 | External test on BraTS-GLI & BraTS-MEN, measure generalization gap | blocked | Depends on Steps 3, 4, 6 |
+| 8 | Gap reduction and ablations (normalization, augmentation, domain adaptation) | blocked | Depends on Step 7 |
+| 9 | Uncertainty: temperature scaling, MC Dropout (BN in eval), Deep Ensembles (5 models) | blocked | Depends on Step 6 |
+| 10 | Explainability: Grad-CAM inside tumor mask + tumor masking/deletion test | blocked | Depends on Step 6 |
+| 11 | Triage demo app (Streamlit/Gradio), threshold selected on val only | blocked | Depends on Step 9 |
+| 12 | Final tables, figures, abstract (≤250 words), report, poster | todo | Bonus phase (small lesions: UCSF-BMSR/Yale/BraTS-METS) only if time remains |
+
+## Layout Note
+
+PDF 2 §9 shows a flat `src/` folder (`prepare_figshare.py`, `models.py`, etc.). This repository follows `README.md` (`src/data`, `src/models`, `src/training`, `src/uncertainty`, `src/explain`, `src/utils`).
