@@ -23,7 +23,7 @@ import torch
 import torch.nn.functional as F
 from PIL import Image
 
-.venv/bin/streamlit run app/triage_app.pyfrom src.data.prepare_figshare import CLASS_NAMES, generate_synthetic_dataset
+from src.data.prepare_figshare import CLASS_NAMES, generate_synthetic_dataset
 from src.data.preprocess import letterbox_pad, slice_to_tensor
 from src.explain.gradcam import GradCAMPlusPlus, compute_mask_alignment_metrics
 from src.models.registry import build_model, enable_mc_dropout, get_gradcam_target_layer
