@@ -7,8 +7,13 @@ Launch with:
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from typing import Any, Dict, List
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -18,7 +23,7 @@ import torch
 import torch.nn.functional as F
 from PIL import Image
 
-from src.data.prepare_figshare import CLASS_NAMES, generate_synthetic_dataset
+.venv/bin/streamlit run app/triage_app.pyfrom src.data.prepare_figshare import CLASS_NAMES, generate_synthetic_dataset
 from src.data.preprocess import letterbox_pad, slice_to_tensor
 from src.explain.gradcam import GradCAMPlusPlus, compute_mask_alignment_metrics
 from src.models.registry import build_model, enable_mc_dropout, get_gradcam_target_layer
