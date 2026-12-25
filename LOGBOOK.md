@@ -62,3 +62,24 @@ Next:
 **Next:**
 - Review and approve copying `pdf` and `skill-creator` skills (then record in `.agents/skills/SOURCES.md` and `.gitignore`).
 - Complete ISEF/SRC approvals (Gates G1–G5 in `.agents/state/PLAN.md`) before downloading Figshare or BraTS.
+
+## 2026-12-25, Armen (with Antigravity) — Follow-up
+
+**Done:**
+- Copied approved `pdf` and `skill-creator` skills from `https://github.com/anthropics/skills` (commit `719bc4d770751e89b8937629f83a2f87bcdef070`) into `.agents/skills/`, recorded them in `.agents/skills/SOURCES.md`, and added them to `.gitignore`. Did not run any of their scripts.
+- Separated dependencies into `requirements.txt` (shared, no `torch` — safe for Kaggle/Colab), `requirements-cpu.txt` (`torch==2.16.0+cpu` with PyTorch CPU index), and `requirements-gpu.txt` (`torch==2.16.0`).
+- Documented CPU, local GPU, and Kaggle/Colab setup in `README.md`.
+- Added note to `.agents/state/PLAN.md` (Step 2) to check class balance across `train`/`val`/`test` after loading real data because `GroupShuffleSplit` does not stratify.
+
+**Why:** So teammates on CPU/GPU laptops and Kaggle/Colab can install dependencies cleanly, and to avoid forgetting that `GroupShuffleSplit` is not stratified.
+
+**Result:** Clean install of `requirements-cpu.txt` in a fresh temporary venv (`/tmp/doubtnet-cpu-test-venv`, removed after test) succeeded with `torch==2.16.0+cpu` and `pytest -v` passed (7 passed in 3.80s).
+
+**Problems:**
+- `uv pip install -r requirements-cpu.txt` initially failed because PyTorch's CPU index mirrors older versions of `filelock` and `uv` stops at the first index unless `--index-strategy unsafe-best-match` is passed. Documented the working flag in both `requirements-cpu.txt` and `README.md`.
+
+**AI help:** Antigravity (Gemini Helium (Medium)) copied the approved skills, split requirements, ran the temp-venv verification, and updated docs/state.
+
+**Next:**
+- Complete ISEF/SRC approvals (Gates G1–G5) before starting Step 2.
+- Ask before pushing local commits to GitHub.

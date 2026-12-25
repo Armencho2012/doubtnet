@@ -1,7 +1,10 @@
-# DoubtNet Step 1 dependencies (verified on Python 3.14.4, CPU-only)
-# Install CPU PyTorch with:
-#   uv pip install --python .venv/bin/python --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple --index-strategy unsafe-best-match -r requirements.txt
-# (Or pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu)
+# Shared exact-pinned DoubtNet dependencies (Step 1, no PyTorch).
+# On Kaggle/Colab, PyTorch (GPU) is already preinstalled — install only this file:
+#   pip install -r requirements.txt
+#
+# For local environments, install one of:
+#   CPU-only laptop: pip install -r requirements-cpu.txt
+#   Local NVIDIA GPU: pip install -r requirements-gpu.txt
 cloudpickle==3.1.3
 filelock==4.7.0
 fsspec==2026.9.0
@@ -24,6 +27,5 @@ scipy==1.18.1
 setuptools==84.2.1
 sympy==1.14.0
 threadpoolctl==3.8.0
-torch==2.16.0+cpu
 typing-extensions==4.16.0
 tzdata==2026.6

@@ -18,7 +18,7 @@ Allowed statuses: `todo` | `doing` | `done` | `blocked`.
 | Step | Description | Status | Notes |
 |---|---|---|---|
 | 1 | Environment, repo layout, seeds, logbook, synthetic split & tests | done | CPU-only `.venv` (Python 3.14.4), `pytest` 7/7 passed on synthetic data |
-| 2 | Data: Figshare `.mat` → `metadata.csv`, patient-level PID split, EDA | blocked | Waiting for ISEF approval (G1–G4) |
+| 2 | Data: Figshare `.mat` → `metadata.csv`, patient-level PID split, EDA | blocked | Waiting for ISEF approval (G1–G4). After loading real data, check class balance across `train`/`val`/`test`, because `GroupShuffleSplit` does not stratify (consider `StratifiedGroupKFold` if imbalanced). |
 | 3 | BraTS 2023 GLI & MEN: Synapse access, T1c slices (3 planes), preprocessing | blocked | Waiting for ISEF approval & Synapse access |
 | 4 | Leakage check: perceptual hash (`imagehash`) Figshare ↔ BraTS | blocked | Depends on Steps 2 & 3 |
 | 5 | Baseline ResNet-18, overfit sanity check on small subset | blocked | Depends on Step 2 |

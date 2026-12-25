@@ -63,8 +63,24 @@ data/        raw and processed data (not in Git)
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
 ```
+
+Choose the requirements file that matches your machine:
+
+- **Local CPU-only laptop** (installs CPU-only PyTorch from PyTorch's index):
+  ```bash
+  pip install -r requirements-cpu.txt
+  # or with uv:
+  uv pip install --python .venv/bin/python --index-strategy unsafe-best-match -r requirements-cpu.txt
+  ```
+- **Local NVIDIA GPU machine** (installs PyTorch with CUDA from PyPI):
+  ```bash
+  pip install -r requirements-gpu.txt
+  ```
+- **Kaggle / Colab** (keep the preinstalled GPU PyTorch; install shared packages only):
+  ```bash
+  pip install -r requirements.txt
+  ```
 
 Run the Step 1 tests (synthetic data only):
 

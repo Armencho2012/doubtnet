@@ -46,3 +46,7 @@ mlruns/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Downloaded third-party skills (tracked in .agents/skills/SOURCES.md)
+.agents/skills/pdf/
+.agents/skills/skill-creator/

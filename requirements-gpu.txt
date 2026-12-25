@@ -1,0 +1,6 @@
+# Local NVIDIA GPU setup (uses default PyPI/CUDA wheel for PyTorch).
+# On Kaggle/Colab, keep the preinstalled GPU PyTorch and install requirements.txt only.
+# Install locally with:
+#   pip install -r requirements-gpu.txt
+-r requirements.txt
+torch==2.16.0
