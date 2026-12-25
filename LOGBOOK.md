@@ -140,3 +140,23 @@ Next:
 
 **Next:**
 - Phase 3: Uncertainty suite (ECE, AURC/E-AURC, Temperature Scaling, Deep Ensemble decomposition), Grad-CAM++ + Pointing Game/IoU, and 300-DPI publication plots.
+
+## 2026-12-25, Armen (with Antigravity) — Phase 3: Uncertainty, Explainability & Visuals
+
+**Done:**
+- Built `src/uncertainty/metrics.py` (ECE equal/adaptive, Brier, NLL, AURC/E-AURC, Error AUROC, 3-tier clinical triage simulation, Predictive/Expected Entropy + Mutual Information decomposition).
+- Built `src/uncertainty/calibrate.py` (val-only Temperature Scaling + multi-seed comparison across Softmax, TS, MC Dropout, Deep Ensemble, and Deep Ensemble + TS).
+- Built `src/explain/gradcam.py` (Grad-CAM++, Energy-Based Pointing Game, CAM-vs-Mask IoU, tumor mask deletion shortcut check).
+- Built `src/utils/viz.py` (5 publication-grade 300-DPI colorblind-safe plots).
+- Added `tests/test_uncertainty_and_explain.py`.
+
+**Why:** Quantify calibration, selective triage trade-offs, epistemic vs. aleatoric uncertainty, and whether the model focuses on tumors rather than background artifacts.
+
+**Result:** `.venv/bin/python -m pytest -v` passed (22 passed in 19.20s).
+
+**Problems:** None (used `np.trapezoid` for NumPy 2.5 compatibility).
+
+**AI help:** Antigravity (Gemini Hydrogen (XHigh)) built and tested Phase 3 modules.
+
+**Next:**
+- Phase 4: Build evaluation runner, safe `.docx` report updater, Streamlit clinical triage app, Colab/Kaggle GPU runner notebook, and run end-to-end synthetic `--smoke-test`.
