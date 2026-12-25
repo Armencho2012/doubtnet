@@ -8,6 +8,7 @@ import numpy as np
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, roc_auc_score
 
 EPS = 1e-12
+_TRAPEZOID = getattr(np, "trapezoid", None) or getattr(np, "trapz")
 
 
 def softmax_np(logits: np.ndarray, temperature: float = 1.0) -> np.ndarray:
@@ -138,10 +139,10 @@ def risk_coverage_curve(
     coverages = k / n
     risks = np.cumsum(sorted_err) / k
 
-    aurc = float(np.trapezoid(risks, coverages))
+    aurc = float(_TRAPEZOID(risks, coverages))
     oracle_err = np.sort(errors)
     oracle_risks = np.cumsum(oracle_err) / k
-    oracle_aurc = float(np.trapezoid(oracle_risks, coverages))
+    oracle_aurc = float(_TRAPEZOID(oracle_risks, coverages))
     e_aurc = float(max(0.0, aurc - oracle_aurc))
 
     return {
