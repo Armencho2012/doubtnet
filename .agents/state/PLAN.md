@@ -21,7 +21,7 @@ Allowed statuses: `todo` | `doing` | `done` | `blocked`.
 | 2 | Data: Figshare `.mat` → `metadata.csv`, patient-level PID split, EDA | blocked | Waiting for ISEF approval (G1–G4). After loading real data, check class balance across `train`/`val`/`test`, because `GroupShuffleSplit` does not stratify (consider `StratifiedGroupKFold` if imbalanced). |
 | 3 | BraTS 2023 GLI & MEN: Synapse access, T1c slices (3 planes), preprocessing | blocked | Waiting for ISEF approval & Synapse access |
 | 4 | Leakage check: perceptual hash (`imagehash`) Figshare ↔ BraTS | blocked | Depends on Steps 2 & 3 |
-| 5 | Baseline ResNet-18, overfit sanity check on small subset | blocked | Depends on Step 2 |
+| 5 | Baseline ResNet-18, overfit sanity check on small subset | blocked | Depends on Step 2. Before running on cloud: create `requirements-cloud.txt` with exact pinned versions for the chosen runtime; ensure code runs on the cloud Python version; save `python --version` and `pip freeze` with every run. |
 | 6 | ResNet-50 (and EfficientNet-B0 comparison), 3+ seeds, internal test | blocked | Depends on Step 5 |
 | 7 | External test on BraTS-GLI & BraTS-MEN, measure generalization gap | blocked | Depends on Steps 3, 4, 6 |
 | 8 | Gap reduction and ablations (normalization, augmentation, domain adaptation) | blocked | Depends on Step 7 |
@@ -36,6 +36,8 @@ Allowed statuses: `todo` | `doing` | `done` | `blocked`.
 - All source code stays local in this Git repository.
 - Before closing a cloud session, download and verify locally: weights, logs, metrics, predictions, configs, and exact library versions.
 - Training scripts must save resumable checkpoints (model, optimizer, scheduler, epoch, seed/RNG state) so interrupted runs can resume.
+- When running long jobs via `google-colab-cli`, always set `--timeout` (the default command timeout is `30.0` seconds).
+- Each cloud run must save its Python version and `pip freeze` output alongside the run's logs/metrics.
 
 ## Layout Note
 
