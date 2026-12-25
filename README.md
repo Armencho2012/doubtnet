@@ -6,7 +6,7 @@ DoubtNet predicts a tumor type (glioma, meningioma or pituitary), estimates how 
 
 > **Research prototype only.** It is not a diagnostic tool and does not replace a doctor. It assumes a tumor is present: it cannot tell whether a scan is healthy.
 
-**Status:** Step 1 complete (agent memory, repo layout, CPU-only `.venv`, seed helper, patient-level split script, and synthetic tests passing). No real data downloaded and no models trained yet — waiting for ISEF approval.
+**Status:** End-to-end DoubtNet architecture & synthetic smoke pipeline complete (`24/24` tests passing on CPU; real Figshare/BraTS training runs on Colab/Kaggle GPU). No real data downloaded and no real models trained on laptop yet.
 
 ## Research question
 
@@ -86,13 +86,25 @@ Choose the requirements file that matches your machine:
   pip install -r requirements.txt
   ```
 
-Run the Step 1 tests (synthetic data only):
+Run all tests (synthetic data only, CPU-safe):
 
 ```bash
 .venv/bin/python -m pytest -v
 ```
 
-Training scripts will be added in later steps after ISEF approval.
+Launch the interactive Streamlit clinical triage demo:
+
+```bash
+.venv/bin/streamlit run app/triage_app.py
+```
+
+Run full 3-seed GPU training, calibration, Grad-CAM++, figure generation, and `.docx` export on **Google Colab or Kaggle GPU** (never on CPU laptop):
+
+- Open [notebooks/doubtnet_gpu_runner.ipynb](notebooks/doubtnet_gpu_runner.ipynb) in Colab/Kaggle with GPU enabled, or run:
+  ```bash
+  python -m notebooks.doubtnet_gpu_runner --config configs/resnet18_baseline.yaml --download-figshare
+  ```
+- Download `doubtnet_gpu_artifacts.zip` before closing your cloud session.
 
 ## Progress
 

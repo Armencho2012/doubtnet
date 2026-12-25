@@ -160,3 +160,24 @@ Next:
 
 **Next:**
 - Phase 4: Build evaluation runner, safe `.docx` report updater, Streamlit clinical triage app, Colab/Kaggle GPU runner notebook, and run end-to-end synthetic `--smoke-test`.
+
+## 2026-12-25, Armen (with Antigravity) — Phase 4: Evaluation, Triage App, Report Exporter & Cloud GPU Runner
+
+**Done:**
+- Built `src/uncertainty/evaluate.py` (orchestrates multi-seed comparison, Grad-CAM++ mask audit, failure/uncertainty gallery, and 5 300-DPI figures).
+- Built `src/utils/export_report.py` (LaTeX benchmark exporter + safe `update_docx_copy` creating `*_UPDATED.docx` with metrics and embedded PNGs).
+- Built `app/triage_app.py` (Streamlit interactive clinical triage workstation).
+- Built `notebooks/doubtnet_gpu_runner.py` and `notebooks/doubtnet_gpu_runner.ipynb` (Colab/Kaggle GPU runner with zip export).
+- Added `tests/test_end_to_end_smoke.py` and updated `README.md` usage instructions.
+
+**Why:** Deliver the full end-to-end DoubtNet architecture verified on synthetic data locally, ready for one-click 3-seed GPU execution on Colab/Kaggle.
+
+**Result:** `.venv/bin/python -m pytest -v` passed (**24 passed in 33.47s**). No real data downloaded and no real training run on the local laptop.
+
+**Problems:** None.
+
+**AI help:** Antigravity (Gemini Hydrogen (XHigh)) built and verified Phase 4 end-to-end.
+
+**Next:**
+- Run `notebooks/doubtnet_gpu_runner.ipynb` on Google Colab or Kaggle GPU to train 3 seeds on real Figshare data and download `doubtnet_gpu_artifacts.zip`.
+- Extract results locally, review generated figures and `*_UPDATED.docx`, and demo via `streamlit run app/triage_app.py`.
