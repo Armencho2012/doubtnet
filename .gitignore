@@ -1,0 +1,48 @@
+# Data (keep only the files needed to reproduce results)
+data/*
+!data/split.csv
+!data/DATA_LOG.md
+
+# Model weights and large arrays
+results/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+
+# Medical image files
+*.mat
+*.nii
+*.nii.gz
+
+# Signed forms and approvals (personal data)
+isef/forms/
+isef/approvals/
+
+# Secrets and tokens
+.env
+.env.*
+kaggle.json
+.synapseConfig
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Experiment tracking
+wandb/
+mlruns/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

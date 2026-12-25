@@ -1,0 +1,73 @@
+# DoubtNet
+
+Uncertainty-aware brain tumor classification on MRI.
+
+DoubtNet predicts a tumor type (glioma, meningioma or pituitary), estimates how uncertain it is, and flags doubtful cases for a radiologist.
+
+> **Research prototype only.** It is not a diagnostic tool and does not replace a doctor. It assumes a tumor is present: it cannot tell whether a scan is healthy.
+
+**Status:** planning. No models have been trained and there are no results yet.
+
+## Research question
+
+How much does performance drop on data from an independent source, and which uncertainty method (temperature scaling, MC Dropout, Deep Ensembles) best warns about likely errors?
+
+## Data
+
+| Role | Dataset | Classes |
+|---|---|---|
+| Train / validation / internal test | Figshare brain tumor dataset (Jun Cheng), DOI `10.6084/m9.figshare.1512427` | glioma, meningioma, pituitary |
+| External test | BraTS 2023 GLI and MEN, T1c slices (via Synapse) | glioma, meningioma |
+
+Access and license terms must be checked before use. Data is not included in this repository.
+
+**Not used as external tests:** Kaggle Brain Tumor MRI Dataset, BRISC-2025, Br35H, Bhuvaji. They overlap with Figshare (data leakage).
+
+## Method
+
+- **Models:** ResNet-18 (baseline), ResNet-50 (main), EfficientNet-B0 (comparison), pretrained on ImageNet
+- **Uncertainty:** temperature scaling, MC Dropout, Deep Ensembles
+- **Metrics:** per-class recall, macro-F1, AUC, ECE, AUROC for correct vs. wrong predictions, risk-coverage curves
+- **Explainability (secondary):** Grad-CAM compared with tumor masks
+
+## Evaluation rules
+
+1. Split by patient ID, so no patient appears in more than one set.
+2. Select models, hyperparameters and the triage threshold on validation data only.
+3. Report mean ± std over at least 3 seeds.
+4. Keep and report failed runs.
+5. Check Figshare against BraTS for duplicate images.
+
+## Limitations
+
+- BraTS has no pituitary class and no healthy scans.
+- BraTS scans are 3D and skull-stripped, so a performance drop mixes preprocessing differences with other domain shift.
+- Small-lesion detection is outside the core scope.
+
+## Repository layout
+
+```
+configs/     one YAML file per experiment
+src/         data, models, training, uncertainty, explain, utils
+notebooks/   exploratory data analysis
+tests/       checks, including patient-level split
+results/     tables, figures, failed runs
+app/         triage demo
+docs/        abstract, poster, report
+isef/        forms, research plan, approvals, licenses
+data/        raw and processed data (not in Git)
+```
+
+## Setup
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Run instructions will be added as the scripts are written.
+
+## Progress
+
+See [LOGBOOK.md](LOGBOOK.md).
