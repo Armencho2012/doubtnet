@@ -122,3 +122,21 @@ Next:
 
 **Next:**
 - Phase 2: Build model registry (`ResNet-18/50`, `EfficientNet-B0`, `ConvNeXt-Tiny`, MC Dropout) and resumable multi-seed training engine + tests, then push to GitHub.
+
+## 2026-12-25, Armen (with Antigravity) — Phase 2: Model Registry & Resumable Trainer
+
+**Done:**
+- Built `src/models/registry.py` supporting `resnet18`, `resnet50`, `efficientnet_b0`, and `convnext_tiny` with configurable Dropout heads and `enable_mc_dropout` (keeps BatchNorm/LayerNorm frozen in `eval`).
+- Built `src/training/train.py` with mixed-precision support, resumable `last.pt` & `best.pt` checkpoints (saving optimizer, scheduler, scaler, epoch, and Python/NumPy/PyTorch RNG states), `env_info.json` (`python --version` + `pip freeze`), MC Dropout prediction export, and a strict CPU guard preventing non-smoke training on the local laptop.
+- Added `tests/test_models_and_training.py`.
+
+**Why:** Ensure training can resume safely on Colab/Kaggle 12h limits, never mixes BatchNorm stats during MC Dropout, and strictly guards against accidental local CPU training.
+
+**Result:** `.venv/bin/python -m pytest -v` passed (19 passed in 17.43s).
+
+**Problems:** Fixed duplicate `labels` keyword argument during `np.savez_compressed` prediction saving.
+
+**AI help:** Antigravity (Gemini Hydrogen (XHigh)) wrote and verified Phase 2 modules and tests.
+
+**Next:**
+- Phase 3: Uncertainty suite (ECE, AURC/E-AURC, Temperature Scaling, Deep Ensemble decomposition), Grad-CAM++ + Pointing Game/IoU, and 300-DPI publication plots.
