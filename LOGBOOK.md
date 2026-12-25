@@ -1,0 +1,42 @@
+# DoubtNet Logbook
+
+Add one entry per work session, newest at the bottom. Do not rewrite old entries. If something was wrong, add a correction in a new entry. Record failures too.
+
+## Template
+
+```
+## YYYY-MM-DD, name
+Done:
+Why:
+Result:
+Problems:
+AI help:
+Next:
+```
+
+## 2026-12-25, Armen
+
+**Done:**
+- Reviewed the project goal: tumor type classification with uncertainty estimation and triage.
+- Added README.md, LICENSE, .gitignore, CONTRIBUTING.md, SECURITY.md and LOGBOOK.md.
+- Initialized the local Git repository and made the first commit.
+
+**Why:** To set up a reproducible, shared repository before coding.
+
+**Result:** Local commit created. Push to GitHub not yet successful.
+
+**Problems:**
+- `.gitignore` was first saved without the leading dot. Fixed by renaming it.
+- First push failed because there was no commit yet.
+- Later pushes failed with a hash algorithm error. The local repo is SHA-1, so the plan is to recreate the GitHub repo as SHA-1.
+
+**AI help:** Claude drafted the repository files and helped troubleshoot Git.
+
+**Open decisions:**
+- Team roles (proposed in CONTRIBUTING.md, not confirmed).
+- License (MIT drafted, team agreement needed).
+
+**Next:**
+- Push to GitHub.
+- Check ISEF forms and Research Plan status before starting experiments.
+- Check dataset pages, access and licenses.
