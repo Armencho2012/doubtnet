@@ -317,3 +317,18 @@ Next:
 **Problems:** None.
 
 **AI help:** Antigravity (Gemini Hydrogen (Low)) rewrote the report and embedded the figures.
+
+## 2026-12-25, Armen (with Antigravity) — Final Verification, Streamlit Inference Test & Annex 2.1 Research Plan
+
+**Done:**
+- Verified Figshare official citation via API (`Cheng, Jun (2017). brain tumor dataset. figshare. Dataset. https://doi.org/10.6084/m9.figshare.1512427.v8`, Version 8 published 2024-12-21).
+- Tested `app/triage_app.py` inference pipeline end-to-end on real test image `images/meningioma_107494_100_0002.png` using trained 3-seed ResNet-18 weights (`seed_42`, `seed_123`, `seed_2027` `best.pt`): predicted `meningioma` (`58.9%`), entropy `0.6961`, Grad-CAM++ `(224, 224)`, research-only warning confirmed.
+- Drafted `docs/submission/ASSF2027_Annex2_1_Research_Plan_hy.md` and `.docx` (≤3 pages, official headings, honestly noting it was written after ResNet-18 experiments, names/school/supervisor left blank).
+
+**Why:** Complete all pre-submission verification checks and Annex 2.1 draft.
+
+**Result:** All checks passed; LibreOffice is not installed locally so DOCX→PDF page count could not be rendered locally.
+
+**Problems:** None.
+
+**AI help:** Antigravity (Gemini Hydrogen (Low)) ran the verification checks and drafted Annex 2.1.
