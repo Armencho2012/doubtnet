@@ -1,0 +1,582 @@
+{
+  "num_images": 3064,
+  "num_patients": 233,
+  "class_image_counts": {
+    "glioma": 1426,
+    "pituitary": 930,
+    "meningioma": 708
+  },
+  "class_patient_counts": {
+    "glioma": 89,
+    "meningioma": 82,
+    "pituitary": 62
+  },
+  "slices_per_patient": {
+    "min": 1,
+    "median": 13.0,
+    "max": 38
+  },
+  "mean_intensity_avg": 467.3855984167393,
+  "tumor_area_frac_avg": 0.016920023761789308,
+  "duplicate_audit": {
+    "exact_cross_patient_duplicates": [],
+    "near_cross_patient_duplicates": [
+      {
+        "image_a": "images/meningioma_108945_116_0019.png",
+        "pid_a": "108945",
+        "image_b": "images/glioma_MR026175C_1997_1230.png",
+        "pid_b": "MR026175C",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_108945_116_0019.png",
+        "pid_a": "108945",
+        "image_b": "images/glioma_MR024780B_2240_1473.png",
+        "pid_b": "MR024780B",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_112552_144_0050.png",
+        "pid_a": "112552",
+        "image_b": "images/glioma_MR049453_1918_1151.png",
+        "pid_b": "MR049453",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_112552_146_0052.png",
+        "pid_a": "112552",
+        "image_b": "images/glioma_MR049453_1918_1151.png",
+        "pid_b": "MR049453",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_112552_147_0053.png",
+        "pid_a": "112552",
+        "image_b": "images/glioma_MR049453_1918_1151.png",
+        "pid_b": "MR049453",
+        "phash_distance": 2
+      },
+      {
+        "image_a": "images/meningioma_112552_148_0054.png",
+        "pid_a": "112552",
+        "image_b": "images/glioma_MR049453_1918_1151.png",
+        "pid_b": "MR049453",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_113435_154_0061.png",
+        "pid_a": "113435",
+        "image_b": "images/meningioma_113554_161_0069.png",
+        "pid_b": "113554",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_113435_158_0065.png",
+        "pid_a": "113435",
+        "image_b": "images/meningioma_105555_58_0533.png",
+        "pid_b": "105555",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_113435_159_0066.png",
+        "pid_a": "113435",
+        "image_b": "images/meningioma_97737_182_0092.png",
+        "pid_b": "97737",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_113554_160_0068.png",
+        "pid_a": "113554",
+        "image_b": "images/glioma_MR029209G_2222_1455.png",
+        "pid_b": "MR029209G",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_100360_212_0126.png",
+        "pid_a": "100360",
+        "image_b": "images/meningioma_113554_390_0323.png",
+        "pid_b": "113554",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_102675_240_0157.png",
+        "pid_a": "102675",
+        "image_b": "images/meningioma_102935_252_0170.png",
+        "pid_b": "102935",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_102714_244_0161.png",
+        "pid_a": "102714",
+        "image_b": "images/glioma_MR050687_2313_1546.png",
+        "pid_b": "MR050687",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_113554_391_0324.png",
+        "pid_a": "113554",
+        "image_b": "images/meningioma_105374_517_0464.png",
+        "pid_b": "105374",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_100920_454_0394.png",
+        "pid_a": "100920",
+        "image_b": "images/meningioma_101801_471_0413.png",
+        "pid_b": "101801",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_101082_459_0399.png",
+        "pid_a": "101082",
+        "image_b": "images/glioma_MR049453_2271_1504.png",
+        "pid_b": "MR049453",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_102446_476_0418.png",
+        "pid_a": "102446",
+        "image_b": "images/meningioma_99308_699_0665.png",
+        "pid_b": "99308",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_102446_476_0418.png",
+        "pid_a": "102446",
+        "image_b": "images/glioma_MR017260F_3052_2285.png",
+        "pid_b": "MR017260F",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_102446_476_0418.png",
+        "pid_a": "102446",
+        "image_b": "images/glioma_MR017260F_3053_2286.png",
+        "pid_b": "MR017260F",
+        "phash_distance": 2
+      },
+      {
+        "image_a": "images/meningioma_102446_477_0419.png",
+        "pid_a": "102446",
+        "image_b": "images/glioma_MR048994_2848_2081.png",
+        "pid_b": "MR048994",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_104281_52_0467.png",
+        "pid_a": "104281",
+        "image_b": "images/meningioma_106534_71_0678.png",
+        "pid_b": "106534",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_104281_53_0478.png",
+        "pid_a": "104281",
+        "image_b": "images/meningioma_106534_71_0678.png",
+        "pid_b": "106534",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_104281_54_0489.png",
+        "pid_a": "104281",
+        "image_b": "images/meningioma_106534_71_0678.png",
+        "pid_b": "106534",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_106914_548_0498.png",
+        "pid_a": "106914",
+        "image_b": "images/glioma_MR024780E_3040_2273.png",
+        "pid_b": "MR024780E",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_108550_570_0523.png",
+        "pid_a": "108550",
+        "image_b": "images/glioma_MR033420_2811_2044.png",
+        "pid_b": "MR033420",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_113435_630_0590.png",
+        "pid_a": "113435",
+        "image_b": "images/glioma_MR051651B_2955_2188.png",
+        "pid_b": "MR051651B",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_97737_669_0632.png",
+        "pid_a": "97737",
+        "image_b": "images/glioma_94731_893_2957.png",
+        "pid_b": "94731",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/meningioma_99308_699_0665.png",
+        "pid_a": "99308",
+        "image_b": "images/glioma_MR017260F_3053_2286.png",
+        "pid_b": "MR017260F",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_103257_1677_0910.png",
+        "pid_a": "103257",
+        "image_b": "images/pituitary_114040_1275_2573.png",
+        "pid_b": "114040",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_103257_1678_0911.png",
+        "pid_a": "103257",
+        "image_b": "images/pituitary_114040_1275_2573.png",
+        "pid_b": "114040",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_103257_1679_0912.png",
+        "pid_a": "103257",
+        "image_b": "images/pituitary_114040_1275_2573.png",
+        "pid_b": "114040",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_103257_1680_0913.png",
+        "pid_a": "103257",
+        "image_b": "images/pituitary_111075_1237_2535.png",
+        "pid_b": "111075",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_103257_1680_0913.png",
+        "pid_a": "103257",
+        "image_b": "images/pituitary_114040_1275_2573.png",
+        "pid_b": "114040",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_97461_1775_1008.png",
+        "pid_a": "97461",
+        "image_b": "images/pituitary_98992_1823_1056.png",
+        "pid_b": "98992",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_97461_1778_1011.png",
+        "pid_a": "97461",
+        "image_b": "images/pituitary_98992_1823_1056.png",
+        "pid_b": "98992",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_97481_1784_1017.png",
+        "pid_a": "97481",
+        "image_b": "images/pituitary_109471_1211_2509.png",
+        "pid_b": "109471",
+        "phash_distance": 2
+      },
+      {
+        "image_a": "images/pituitary_98874_1815_1048.png",
+        "pid_a": "98874",
+        "image_b": "images/pituitary_113274_1267_2565.png",
+        "pid_b": "113274",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_98874_1815_1048.png",
+        "pid_a": "98874",
+        "image_b": "images/pituitary_113274_1268_2566.png",
+        "pid_b": "113274",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR048994B_1887_1120.png",
+        "pid_a": "MR048994B",
+        "image_b": "images/glioma_MR051796_2038_1271.png",
+        "pid_b": "MR051796",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR049358_1902_1135.png",
+        "pid_a": "MR049358",
+        "image_b": "images/glioma_MR051461_1998_1231.png",
+        "pid_b": "MR051461",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR049358_1908_1141.png",
+        "pid_a": "MR049358",
+        "image_b": "images/glioma_MR036496B_2224_1457.png",
+        "pid_b": "MR036496B",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR024780G_1925_1158.png",
+        "pid_a": "MR024780G",
+        "image_b": "images/glioma_MR034694_2096_1329.png",
+        "pid_b": "MR034694",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR024780G_1926_1159.png",
+        "pid_a": "MR024780G",
+        "image_b": "images/glioma_MR034694_2096_1329.png",
+        "pid_b": "MR034694",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR026175C_1989_1222.png",
+        "pid_a": "MR026175C",
+        "image_b": "images/glioma_MR024780B_2240_1473.png",
+        "pid_b": "MR024780B",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR026175C_1997_1230.png",
+        "pid_a": "MR026175C",
+        "image_b": "images/glioma_MR024780B_2240_1473.png",
+        "pid_b": "MR024780B",
+        "phash_distance": 2
+      },
+      {
+        "image_a": "images/glioma_MR051461_1999_1232.png",
+        "pid_a": "MR051461",
+        "image_b": "images/glioma_MR033389B_2241_1474.png",
+        "pid_b": "MR033389B",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR051461_2000_1233.png",
+        "pid_a": "MR051461",
+        "image_b": "images/glioma_MR051651B_2049_1282.png",
+        "pid_b": "MR051651B",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR051651_2035_1268.png",
+        "pid_a": "MR051651",
+        "image_b": "images/glioma_MR017260F_2391_1624.png",
+        "pid_b": "MR017260F",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR051651B_2048_1281.png",
+        "pid_a": "MR051651B",
+        "image_b": "images/glioma_MR056144_2110_1343.png",
+        "pid_b": "MR056144",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR024780B_2237_1470.png",
+        "pid_a": "MR024780B",
+        "image_b": "images/glioma_MR024780E_2349_1582.png",
+        "pid_b": "MR024780E",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR033389B_2241_1474.png",
+        "pid_a": "MR033389B",
+        "image_b": "images/glioma_MR029209I_2399_1632.png",
+        "pid_b": "MR029209I",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR024780E_2498_1731.png",
+        "pid_a": "MR024780E",
+        "image_b": "images/glioma_MR024780D_2681_1914.png",
+        "pid_b": "MR024780D",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR051796_2574_1807.png",
+        "pid_a": "MR051796",
+        "image_b": "images/glioma_MR051796B_2586_1819.png",
+        "pid_b": "MR051796B",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR053110E_2739_1972.png",
+        "pid_a": "MR053110E",
+        "image_b": "images/glioma_MR048294B_2833_2066.png",
+        "pid_b": "MR048294B",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR024780D_2750_1983.png",
+        "pid_a": "MR024780D",
+        "image_b": "images/glioma_MR024780E_3039_2272.png",
+        "pid_b": "MR024780E",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR024780D_2751_1984.png",
+        "pid_a": "MR024780D",
+        "image_b": "images/glioma_MR050135B_2892_2125.png",
+        "pid_b": "MR050135B",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR024780D_2751_1984.png",
+        "pid_a": "MR024780D",
+        "image_b": "images/glioma_MR024780E_3040_2273.png",
+        "pid_b": "MR024780E",
+        "phash_distance": 2
+      },
+      {
+        "image_a": "images/glioma_MR024780D_2752_1985.png",
+        "pid_a": "MR024780D",
+        "image_b": "images/glioma_MR024780E_3040_2273.png",
+        "pid_b": "MR024780E",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR037458B_2770_2003.png",
+        "pid_a": "MR037458B",
+        "image_b": "images/glioma_MR051644_2943_2176.png",
+        "pid_b": "MR051644",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR037458B_2772_2005.png",
+        "pid_a": "MR037458B",
+        "image_b": "images/glioma_MR048294B_2832_2065.png",
+        "pid_b": "MR048294B",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR033420_2809_2042.png",
+        "pid_a": "MR033420",
+        "image_b": "images/glioma_MR048994B_2865_2098.png",
+        "pid_b": "MR048994B",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR033420_2812_2045.png",
+        "pid_a": "MR033420",
+        "image_b": "images/glioma_112105_864_2928.png",
+        "pid_b": "112105",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR033420_2814_2047.png",
+        "pid_a": "MR033420",
+        "image_b": "images/glioma_MR050135B_2898_2131.png",
+        "pid_b": "MR050135B",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR048994B_2862_2095.png",
+        "pid_a": "MR048994B",
+        "image_b": "images/glioma_MR024780E_3040_2273.png",
+        "pid_b": "MR024780E",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR048994B_2865_2098.png",
+        "pid_a": "MR048994B",
+        "image_b": "images/glioma_MR050135B_2892_2125.png",
+        "pid_b": "MR050135B",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR048994B_2865_2098.png",
+        "pid_a": "MR048994B",
+        "image_b": "images/glioma_MR050135B_2893_2126.png",
+        "pid_b": "MR050135B",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR048994B_2865_2098.png",
+        "pid_a": "MR048994B",
+        "image_b": "images/glioma_MR024780E_3040_2273.png",
+        "pid_b": "MR024780E",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR049453_2883_2116.png",
+        "pid_a": "MR049453",
+        "image_b": "images/glioma_MR051796_2953_2186.png",
+        "pid_b": "MR051796",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR049453_2883_2116.png",
+        "pid_a": "MR049453",
+        "image_b": "images/glioma_MR051796_2954_2187.png",
+        "pid_b": "MR051796",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR050135B_2892_2125.png",
+        "pid_a": "MR050135B",
+        "image_b": "images/glioma_MR024780E_3040_2273.png",
+        "pid_b": "MR024780E",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/glioma_MR054875_3011_2244.png",
+        "pid_a": "MR054875",
+        "image_b": "images/glioma_106494_850_2914.png",
+        "pid_b": "106494",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_112746_1005_2303.png",
+        "pid_a": "112746",
+        "image_b": "images/pituitary_103671_1328_2626.png",
+        "pid_b": "103671",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_107429_1183_2481.png",
+        "pid_a": "107429",
+        "image_b": "images/pituitary_109471_1208_2506.png",
+        "pid_b": "109471",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_107429_1188_2486.png",
+        "pid_a": "107429",
+        "image_b": "images/pituitary_109471_1208_2506.png",
+        "pid_b": "109471",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_107743_1194_2492.png",
+        "pid_a": "107743",
+        "image_b": "images/pituitary_109898_1220_2518.png",
+        "pid_b": "109898",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_107743_1194_2492.png",
+        "pid_a": "107743",
+        "image_b": "images/pituitary_109898_1221_2519.png",
+        "pid_b": "109898",
+        "phash_distance": 2
+      },
+      {
+        "image_a": "images/pituitary_107743_1195_2493.png",
+        "pid_a": "107743",
+        "image_b": "images/pituitary_109898_1220_2518.png",
+        "pid_b": "109898",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_107743_1195_2493.png",
+        "pid_a": "107743",
+        "image_b": "images/pituitary_109898_1221_2519.png",
+        "pid_b": "109898",
+        "phash_distance": 4
+      },
+      {
+        "image_a": "images/pituitary_107743_1196_2494.png",
+        "pid_a": "107743",
+        "image_b": "images/pituitary_109898_1221_2519.png",
+        "pid_b": "109898",
+        "phash_distance": 4
+      }
+    ],
+    "exact_duplicate_count": 0,
+    "near_duplicate_count": 79,
+    "max_phash_distance": 4
+  }
+}

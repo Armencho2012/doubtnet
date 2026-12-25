@@ -208,7 +208,9 @@ def prepare_figshare_dataset(
 ) -> pd.DataFrame:
     """Parse all .mat files in raw_dir (extracting local .zips first), preprocess to PNGs."""
     extract_local_zips(raw_dir)
-    mat_files = sorted(raw_dir.rglob("*.mat"))
+    mat_files = sorted(
+        p for p in raw_dir.rglob("*.mat") if p.name.lower() != "cvind.mat"
+    )
     if not mat_files:
         raise FileNotFoundError(f"No .mat files found under {raw_dir}")
 

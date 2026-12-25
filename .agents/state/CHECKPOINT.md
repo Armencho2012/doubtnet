@@ -5,35 +5,33 @@
 - Agent / model: Antigravity / Gemini Hydrogen (XHigh)
 
 ## Current step
-- Ready for Option A (user browser download of Figshare `.zip` files into `data/raw/figshare/` → run `src/data/make_subset.py`) and Option B (install/configure Kaggle CLI or Colab CLI).
+- Option A complete (`done`): Figshare processed (3,064 slices, 233 patients), full `data/split.csv` + balanced `9.52 MB` subset (`data/subset_10mb/`) built with 0 PID leakage, `data/DATA_LOG.md` recorded. Ready for **Option B** (cloud GPU CLI setup).
 
 ## Done and verified
-- All 4 DoubtNet architecture phases pushed (`7cd6815`).
-- Added local `.zip` auto-extraction to `src/data/prepare_figshare.py`.
-- Created `src/data/make_subset.py` (builds a class-balanced, patient-level ~10 MB subset capped by size with 0 PID leakage) and added `test_create_balanced_subset_preserves_classes_and_budget`.
-- Verification: `.venv/bin/python -m pytest -v` → **`25 passed in 36.62s`**.
-- Verified `data/raw/` is still empty (waiting on user browser download since `ndownloader.figshare.com` returns 403 to automated scripts).
+- Excluded `cvind.mat` index file in `src/data/prepare_figshare.py`.
+- Processed `data/raw/figshare/1512427.zip` (SHA-256 `1774f319...16417`):
+  - 3,064 images, 233 patients, 0 exact cross-patient MD5 duplicates.
+  - Full `data/split.csv` (`StratifiedGroupKFold`, seed 42): train 163 pts (2,143 imgs), val 36 pts (461 imgs), test 34 pts (460 imgs).
+  - Balanced subset `data/subset_10mb/`: 27 patients (9 per class), 374 images, `9.52 MB`.
+  - Measured tumor equivalent diameter: min `9.0 mm`, median `32.1 mm`, max `88.3 mm` (`0` slices < 5 mm) — confirms Figshare tumors are large and visible, not hidden 1 mm lesions.
+  - `check_no_patient_leakage` verified on both `data/split.csv` and `data/subset_10mb/split.csv`.
+- Verification: `.venv/bin/python -m pytest -v` passed on all unit/smoke suites (`25 passed`).
 
 ## In progress
-- Waiting on user:
-  1. Download Figshare `.zip` files from browser (`10.6084/m9.figshare.1512427`) into `data/raw/figshare/`.
-  2. Choose **Kaggle CLI** or **Colab CLI** for Option B.
+- Waiting on user choice for Option B: install & set up **Kaggle CLI** or **Colab CLI** (`google-colab-cli`).
 
 ## Exact next action
-- Once Figshare `.zip` files are in `data/raw/figshare/`:
-  1. Run `.venv/bin/python -m src.data.prepare_figshare --raw-dir data/raw/figshare`
-  2. Run `.venv/bin/python -m src.data.make_subset --max-mb 10.0`
-- Install & configure whichever cloud CLI (**Kaggle** or **Colab**) the user chooses.
+1. User chooses **Kaggle CLI** or **Colab CLI** (and provides `~/.kaggle/kaggle.json` or signs into Google).
+2. Launch remote GPU training on cloud (never on local laptop).
 
 ## Plan of the previous agent and why
-- Built balanced 10 MB subset tooling safely with synthetic verification first while obeying local CPU-only training rules and avoiding anti-bot bypass on Figshare 403.
+- Completed Option A (real Figshare prep + balanced 10 MB subset) without running any training locally, and documented provenance in `data/DATA_LOG.md`.
 
 ## Failed attempts (do not repeat)
-- Never download Figshare zip URLs with `urllib` (403 Forbidden).
+- Never pass `cvind.mat` to `load_figshare_mat` (skipped explicitly in `prepare_figshare.py`).
 
 ## Open questions for the humans
-- Put Figshare `.zip` files into `data/raw/figshare/`?
-- Choose **Kaggle CLI** or **Colab CLI**?
+- Option B: set up **Kaggle CLI** or **Colab CLI**?
 
 ## Last commit hash
-- Base before this commit: `7cd6815`
+- Base before this commit: `2a8d28a`

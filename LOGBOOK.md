@@ -199,3 +199,23 @@ Next:
 
 **Next:**
 - User places Figshare `.zip` files in `data/raw/figshare/` and chooses **Kaggle CLI** or **Colab CLI** for remote GPU training.
+
+## 2026-12-25, Armen (with Antigravity) — Option A: Figshare Ingestion, Split & Balanced 10 MB Subset
+
+**Done:**
+- Fixed `prepare_figshare.py` to skip `cvind.mat` (Figshare's fold index file).
+- Extracted and preprocessed `data/raw/figshare/1512427.zip` (3,064 slices, 233 patients; SHA-256 `1774f31923bf88e363857bc1ff362d39e4e85733e3e5079e8b2d0bc632716417`).
+- Generated `data/split.csv` (StratifiedGroupKFold, seed 42), `results/tables/data_audit.json`, and `data/DATA_LOG.md`.
+- Built balanced local subset `data/subset_10mb/` (27 patients — 9 per class, 374 images, 9.52 MB, 0 PID leakage).
+- Measured tumor sizes: min 9.0 mm, median 32.1 mm, max 88.3 mm (0 slices < 5 mm).
+
+**Why:** Complete Option A data preparation for ASSF 2027 prototype and verify tumor visibility and zero patient leakage before remote GPU training.
+
+**Result:** Both `data/split.csv` and `data/subset_10mb/split.csv` passed `check_no_patient_leakage`. Exact cross-patient MD5 duplicates: 0. No training run on laptop.
+
+**Problems:** `cvind.mat` lacked `cjdata` and caused a `KeyError` on the first pass; skipped explicitly.
+
+**AI help:** Antigravity (Gemini Hydrogen (XHigh)) ran data preparation, duplicate/tumor-size audit, and updated `DATA_LOG.md`.
+
+**Next:**
+- Option B: Set up **Kaggle CLI** or **Colab CLI** and run GPU training in the cloud.
