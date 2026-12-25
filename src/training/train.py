@@ -49,9 +49,11 @@ def _restore_rng_state(state: Dict[str, Any]) -> None:
     if "numpy" in state:
         np.random.set_state(state["numpy"])
     if "torch" in state:
-        torch.set_rng_state(state["torch"])
+        torch_rng = state["torch"].detach().to(device="cpu", dtype=torch.uint8)
+        torch.set_rng_state(torch_rng)
     if "cuda" in state and torch.cuda.is_available():
-        torch.cuda.set_rng_state_all(state["cuda"])
+        cuda_rngs = [t.detach().to(device="cpu", dtype=torch.uint8) for t in state["cuda"]]
+        torch.cuda.set_rng_state_all(cuda_rngs)
 
 
 def save_environment_info(out_dir: Path) -> None:

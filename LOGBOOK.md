@@ -219,3 +219,21 @@ Next:
 
 **Next:**
 - Option B: Set up **Kaggle CLI** or **Colab CLI** and run GPU training in the cloud.
+
+## 2026-12-25, Armen (with Antigravity) — Kaggle Run v1 Failure & Fix
+
+**Done:**
+- Uploaded private processed Figshare dataset (`armenaslikyan/doubtnet-figshare-processed`) and pushed private Tesla T4 GPU kernel (`armenaslikyan/doubtnet-resnet18-baseline` v1).
+- Diagnosed failure in Kaggle v1 (`Python 3.13.16`, `PyTorch 2.11.0+cu130`, `Tesla T4`): `23 passed, 1 failed` in `pytest`.
+- Fixed `_restore_rng_state` in `src/training/train.py` to move restored CPU/CUDA RNG state tensors explicitly to `cpu` (`dtype=torch.uint8`).
+
+**Why:** On GPU, `torch.load(..., map_location="cuda:0")` moved the saved `rng_state["torch"]` tensor onto `cuda:0`, causing `torch.set_rng_state()` to raise `TypeError: RNG state must be a torch.ByteTensor`.
+
+**Result:** Fixed locally; re-testing and pushing v2 to Kaggle GPU.
+
+**Problems:** Real GPU hardware caught a bug invisible on CPU-only tests (also worth noting in the ASSF 2027 Problems & Solutions section).
+
+**AI help:** Antigravity (Gemini Hydrogen (Medium)) diagnosed the Kaggle CUDA traceback and patched `_restore_rng_state`.
+
+**Next:**
+- Push fix to GitHub, re-run Kaggle kernel v2 on Tesla T4, and download verified outputs.
