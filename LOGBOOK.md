@@ -332,3 +332,23 @@ Next:
 **Problems:** None.
 
 **AI help:** Antigravity (Gemini Hydrogen (Low)) ran the verification checks and drafted Annex 2.1.
+
+## 2026-12-26, Armen (with Antigravity) — Cleanup & Launch ResNet-50 + EfficientNet-B0 on Kaggle GPU
+
+**Done:**
+- Deleted large local raw/processed dataset folders (`data/raw/figshare/`, `data/processed/`) while keeping `data/subset_10mb/` (9.52 MB), `data/split.csv`, and `data/DATA_LOG.md` (full dataset remains private on Kaggle: `armenaslikyan/doubtnet-figshare-processed`).
+- Added `configs/resnet50_main.yaml` and pushed to GitHub (`b081945`).
+- Pushed two private Kaggle Tesla T4 GPU kernels (3 seeds each: `42, 123, 2027`):
+  - `armenaslikyan/doubtnet-resnet50-main`
+  - `armenaslikyan/doubtnet-efficientnet-b0`
+
+**Why:** Free local disk space and run Step 6 (ResNet-50 & EfficientNet-B0 comparisons) unattended on Kaggle GPU overnight.
+
+**Result:** Both kernels queued/running on Kaggle GPU.
+
+**Problems:** None.
+
+**AI help:** Antigravity (Gemini Hydrogen (Low)) cleaned up local data, added `resnet50_main.yaml`, and pushed both Kaggle kernels.
+
+**Next:**
+- Check `kaggle kernels status` for both kernels in the morning, download `doubtnet_gpu_artifacts.zip` outputs, and compare against ResNet-18.
