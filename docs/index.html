@@ -1,178 +1,178 @@
 <!doctype html>
-<html lang="en">
+<html lang="hy">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DoubtNet — Uncertainty-Aware Brain Tumor MRI Classification</title>
+  <title>DoubtNet</title>
   <style>
-    :root {
-      --bg: #0b1020;
-      --surface: #121a30;
-      --border: #243052;
-      --text: #e8eefc;
-      --muted: #9fb0d6;
-      --accent: #5aa9ff;
-      --warn-bg: #2a1d12;
-      --warn-border: #8a5a2b;
-      --warn-text: #ffd6a5;
-    }
-    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #162347, var(--bg) 55%);
-      color: var(--text);
-      line-height: 1.6;
+      padding: 40px 20px 64px;
+      background: #ffffff;
+      color: #1a1a1a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Armenian", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
     }
-    .container { max-width: 900px; margin: 0 auto; padding: 28px 20px 64px; }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+    }
     header {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid #d9d9d9;
+      padding-bottom: 12px;
+      margin-bottom: 28px;
     }
-    .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.02em; }
-    .brand span { color: var(--accent); }
-    .lang-btn {
-      background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+    .title-small {
+      font-weight: 700;
+      font-size: 1.1rem;
     }
-    .lang-btn:hover { border-color: var(--accent); }
-    h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 12px; }
-    h2 { font-size: 1.25rem; margin: 0 0 10px; color: var(--accent); }
-    p { margin: 0 0 12px; color: var(--text); }
-    .subtitle { color: var(--muted); font-size: 1.05rem; margin-bottom: 20px; }
-    .badge {
-      display: inline-block; padding: 4px 10px; border-radius: 999px;
-      background: #17274a; border: 1px solid var(--border); color: var(--accent);
-      font-size: 0.85rem; margin-bottom: 14px;
+    button#langToggle {
+      background: none;
+      border: 1px solid #b5b5b5;
+      color: #1a1a1a;
+      padding: 4px 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
-    .warn {
-      background: var(--warn-bg); border: 1px solid var(--warn-border);
-      color: var(--warn-text); padding: 12px 16px; border-radius: 10px;
-      margin: 20px 0; font-size: 0.95rem;
+    button#langToggle:hover {
+      background: #f2f2f2;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 18px;
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.3;
+      margin: 0 0 12px;
+      font-weight: 700;
     }
-    ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
-    li { margin-bottom: 6px; }
-    li strong { color: var(--text); }
-    .actions { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn {
-      display: inline-block; text-decoration: none; font-weight: 600;
-      padding: 10px 16px; border-radius: 9px; border: 1px solid var(--accent);
-      color: #07101f; background: var(--accent);
+    h2 {
+      font-size: 1.15rem;
+      margin: 28px 0 8px;
+      font-weight: 600;
     }
-    .btn.secondary { background: transparent; color: var(--text); border-color: var(--border); }
+    p {
+      margin: 0 0 12px;
+    }
+    ul {
+      margin: 6px 0 12px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    .note {
+      border-left: 3px solid #666;
+      padding: 6px 14px;
+      background: #f7f7f7;
+      margin: 20px 0;
+      font-size: 0.95rem;
+    }
+    .meta {
+      color: #555;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+    a {
+      color: #1a4b8c;
+    }
     footer {
-      margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 0.9rem;
+      margin-top: 40px;
+      padding-top: 12px;
+      border-top: 1px solid #d9d9d9;
+      font-size: 0.9rem;
+      color: #555;
     }
-    [data-lang="hy"] { display: none; }
-    body.hy [data-lang="en"] { display: none; }
-    body.hy [data-lang="hy"] { display: block; }
-    body.hy span[data-lang="hy"], body.hy a[data-lang="hy"] { display: inline-block; }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="hy"] { display: none; }
+    body.en [data-lang="en"] { display: block; }
+    body.en span[data-lang="en"] { display: inline; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <main>
     <header>
-      <div class="brand">Doubt<span>Net</span></div>
-      <button class="lang-btn" id="langToggle" type="button">Հայերեն</button>
+      <div class="title-small">DoubtNet</div>
+      <button id="langToggle" type="button">English</button>
     </header>
 
-    <main>
-      <div class="badge" data-lang="en">ISEF / EUCYS Research Prototype · Status: Step 1 Complete (No Results Yet)</div>
-      <div class="badge" data-lang="hy">ISEF / EUCYS հետազոտական նախատիպ · Կարգավիճակ՝ Քայլ 1-ը ավարտված է (արդյունքներ դեռ չկան)</div>
+    <div class="meta" data-lang="hy">Աշակերտական հետազոտական նախագիծ (ISEF / EUCYS) · Կարգավիճակ՝ պլանավորում և նախնական փուլ</div>
+    <div class="meta" data-lang="en">Student research project (ISEF / EUCYS) · Status: planning and initial setup</div>
 
-      <h1 data-lang="en">Uncertainty-Aware Brain Tumor Classification on MRI Under Cross-Source Distribution Shift</h1>
-      <h1 data-lang="hy">Ուղեղի ուռուցքի MRI պատկերների անորոշության գնահատմամբ դասակարգում անկախ աղբյուրների պայմաններում</h1>
+    <h1 data-lang="hy">Ուղեղի ուռուցքի MRI պատկերների անորոշության գնահատմամբ դասակարգում անկախ աղբյուրների պայմաններում</h1>
+    <h1 data-lang="en">Uncertainty-Aware Brain Tumor Classification on MRI Under Cross-Source Distribution Shift</h1>
 
-      <p class="subtitle" data-lang="en">
-        DoubtNet classifies brain tumor type (glioma, meningioma, pituitary), estimates prediction uncertainty,
-        and flags doubtful scans for review by a radiologist.
-      </p>
-      <p class="subtitle" data-lang="hy">
-        DoubtNet-ը դասակարգում է ուղեղի ուռուցքի տիպը (գլիոմա, մենինգիոմա, հիպոֆիզ), գնահատում է սեփական
-        անորոշությունը և կասկածելի պատկերները նշում է ռադիոլոգի վերանայման համար։
-      </p>
+    <p data-lang="hy">
+      DoubtNet-ը կանխատեսում է ուղեղի ուռուցքի տիպը (գլիոմա, մենինգիոմա, հիպոֆիզ), գնահատում է սեփական անորոշությունը և կասկածելի դեպքերը նշում է ռադիոլոգի վերանայման համար։
+    </p>
+    <p data-lang="en">
+      DoubtNet classifies brain tumor type (glioma, meningioma, pituitary), estimates prediction uncertainty, and flags doubtful cases for review by a radiologist.
+    </p>
 
-      <div class="warn" data-lang="en">
-        <strong>Research prototype only:</strong> Not a diagnostic tool and does not replace a doctor.
-        No real MRI data has been downloaded and no models have been trained yet (awaiting ISEF/SRC approval).
-      </div>
-      <div class="warn" data-lang="hy">
-        <strong>Միայն հետազոտական նախատիպ․</strong> Ախտորոշիչ գործիք չէ և չի փոխարինում բժշկին։
-        Իրական MRI տվյալներ դեռ չեն ներբեռնվել և մոդելներ չեն վարժեցվել (սպասում ենք ISEF/SRC հաստատմանը)։
-      </div>
+    <div class="note" data-lang="hy">
+      <strong>Նշում․</strong> Սա միայն հետազոտական նախատիպ է, ոչ թե ախտորոշիչ գործիք։ Իրական MRI տվյալներ դեռ չեն ներբեռնվել, և մոդելներ չեն վարժեցվել․ սպասում ենք ISEF/SRC հաստատմանը։
+    </div>
+    <div class="note" data-lang="en">
+      <strong>Note:</strong> This is a research prototype only, not a diagnostic tool. No real MRI data has been downloaded and no models have been trained yet; waiting for ISEF/SRC approval.
+    </div>
 
-      <div class="card">
-        <h2 data-lang="en">Research Question</h2>
-        <h2 data-lang="hy">Հետազոտության հարց</h2>
-        <p data-lang="en">
-          When a brain tumor MRI classifier is tested on data from an independent source, how much does performance drop,
-          and which uncertainty method (temperature scaling, MC Dropout, Deep Ensembles) best warns about likely errors?
-        </p>
-        <p data-lang="hy">
-          Երբ ուղեղի ուռուցքի MRI դասակարգման մոդելը փորձարկվում է անկախ աղբյուրի տվյալների վրա, որքանո՞վ է նվազում
-          նրա ճշգրտությունը, և անորոշության գնահատման ո՞ր մեթոդն է (temperature scaling, MC Dropout, Deep Ensembles)
-          ամենալավը նախազգուշացնում հնարավոր սխալների մասին։
-        </p>
-      </div>
+    <h2 data-lang="hy">Հետազոտության հարց</h2>
+    <h2 data-lang="en">Research Question</h2>
+    <p data-lang="hy">
+      Երբ ուղեղի ուռուցքի MRI դասակարգման մոդելը փորձարկվում է անկախ աղբյուրի տվյալների վրա, որքանո՞վ է նվազում նրա ճշգրտությունը, և անորոշության գնահատման ո՞ր մեթոդն է (temperature scaling, MC Dropout, Deep Ensembles) ամենալավը նախազգուշացնում հնարավոր սխալների մասին։
+    </p>
+    <p data-lang="en">
+      When a brain tumor MRI classifier is tested on data from an independent source, how much does performance drop, and which uncertainty method (temperature scaling, MC Dropout, Deep Ensembles) best warns about likely errors?
+    </p>
 
-      <div class="grid">
-        <div class="card">
-          <h2 data-lang="en">Planned Data</h2>
-          <h2 data-lang="hy">Նախատեսվող տվյալներ</h2>
-          <ul data-lang="en">
-            <li><strong>Internal (train/val/test):</strong> Figshare brain tumor dataset (Jun Cheng), split strictly by patient ID (PID).</li>
-            <li><strong>External test:</strong> BraTS 2023 GLI and MEN, T1c slices (glioma &amp; meningioma).</li>
-            <li><strong>Excluded:</strong> Kaggle Brain Tumor MRI, BRISC-2025, Br35H, Bhuvaji (overlap with Figshare).</li>
-          </ul>
-          <ul data-lang="hy">
-            <li><strong>Ներքին (train/val/test)․</strong> Figshare ուղեղի ուռուցքների հավաքածու (Jun Cheng), բաժանում խիստ ըստ հիվանդի ID-ի (PID)։</li>
-            <li><strong>Արտաքին թեստ․</strong> BraTS 2023 GLI և MEN, T1c կտրվածքներ (գլիոմա և մենինգիոմա)։</li>
-            <li><strong>Բացառված․</strong> Kaggle Brain Tumor MRI, BRISC-2025, Br35H, Bhuvaji (համընկնում են Figshare-ի հետ)։</li>
-          </ul>
-        </div>
+    <h2 data-lang="hy">Նախատեսվող տվյալներ</h2>
+    <h2 data-lang="en">Planned Data</h2>
+    <ul data-lang="hy">
+      <li>Ներքին (train / val / test)․ Figshare ուղեղի ուռուցքների հավաքածու (Jun Cheng), բաժանում ըստ հիվանդի ID-ի (PID)։</li>
+      <li>Արտաքին թեստ․ BraTS 2023 GLI և MEN, T1c կտրվածքներ (գլիոմա և մենինգիոմա)։</li>
+      <li>Չօգտագործվողներ․ Kaggle Brain Tumor MRI, BRISC-2025, Br35H, Bhuvaji (համընկնում են Figshare-ի հետ)։</li>
+    </ul>
+    <ul data-lang="en">
+      <li>Internal (train / val / test): Figshare brain tumor dataset (Jun Cheng), split strictly by patient ID (PID).</li>
+      <li>External test: BraTS 2023 GLI and MEN, T1c slices (glioma and meningioma).</li>
+      <li>Excluded: Kaggle Brain Tumor MRI, BRISC-2025, Br35H, Bhuvaji (overlap with Figshare).</li>
+    </ul>
 
-        <div class="card">
-          <h2 data-lang="en">Planned Method</h2>
-          <h2 data-lang="hy">Նախատեսվող մեթոդ</h2>
-          <ul data-lang="en">
-            <li><strong>Models:</strong> ResNet-18 (baseline), ResNet-50 (main), EfficientNet-B0 (comparison).</li>
-            <li><strong>Uncertainty:</strong> Temperature scaling, MC Dropout, Deep Ensembles.</li>
-            <li><strong>Explainability:</strong> Grad-CAM compared with tumor masks + masking test.</li>
-            <li><strong>Rigor:</strong> Patient-level splits, ≥3 seeds (mean ± std), failed runs kept.</li>
-          </ul>
-          <ul data-lang="hy">
-            <li><strong>Մոդելներ․</strong> ResNet-18 (baseline), ResNet-50 (հիմնական), EfficientNet-B0 (համեմատություն)։</li>
-            <li><strong>Անորոշություն․</strong> Temperature scaling, MC Dropout, Deep Ensembles։</li>
-            <li><strong>Բացատրելիություն․</strong> Grad-CAM + ուռուցքի դիմակի համեմատություն։</li>
-            <li><strong>Ճշտություն․</strong> Patient-level բաժանում, ≥3 seed (միջին ± շեղում), ձախողված փորձերի պահպանում։</li>
-          </ul>
-        </div>
-      </div>
+    <h2 data-lang="hy">Մեթոդ</h2>
+    <h2 data-lang="en">Method</h2>
+    <ul data-lang="hy">
+      <li>Մոդելներ․ ResNet-18 (baseline), ResNet-50 (հիմնական), EfficientNet-B0 (համեմատություն)։</li>
+      <li>Անորոշություն․ temperature scaling, MC Dropout, Deep Ensembles։</li>
+      <li>Բացատրելիություն․ Grad-CAM և ուռուցքի դիմակի համեմատություն։</li>
+      <li>Կանոններ․ patient-level բաժանում, առնվազն 3 seed (միջին ± շեղում), ձախողված փորձերի պահպանում։</li>
+    </ul>
+    <ul data-lang="en">
+      <li>Models: ResNet-18 (baseline), ResNet-50 (main), EfficientNet-B0 (comparison).</li>
+      <li>Uncertainty: temperature scaling, MC Dropout, Deep Ensembles.</li>
+      <li>Explainability: Grad-CAM compared with tumor masks.</li>
+      <li>Evaluation: patient-level splits, at least 3 seeds (mean ± std), failed runs kept.</li>
+    </ul>
 
-      <div class="actions">
-        <a class="btn" href="https://github.com/Armencho2012/doubtnet" target="_blank" rel="noopener">GitHub Repository</a>
-        <a class="btn secondary" href="https://github.com/Armencho2012/doubtnet/blob/main/LOGBOOK.md" target="_blank" rel="noopener">Logbook</a>
-      </div>
-    </main>
+    <h2 data-lang="hy">Հղումներ</h2>
+    <h2 data-lang="en">Links</h2>
+    <p>
+      <a href="https://github.com/Armencho2012/doubtnet">GitHub</a> ·
+      <a href="https://github.com/Armencho2012/doubtnet/blob/main/LOGBOOK.md">Logbook</a>
+    </p>
 
     <footer>
-      <span data-lang="en">DoubtNet · Open-source student research prototype. No patient data is stored in this repository.</span>
-      <span data-lang="hy">DoubtNet · Բաց կոդով աշակերտական հետազոտական նախատիպ։ Հիվանդների տվյալներ այս ռեպոյում չեն պահվում։</span>
+      <span data-lang="hy">DoubtNet · Հիվանդների տվյալներ այս ռեպոյում չեն պահվում։</span>
+      <span data-lang="en">DoubtNet · No patient data is stored in this repository.</span>
     </footer>
-  </div>
+  </main>
 
   <script>
     const btn = document.getElementById('langToggle');
     btn.addEventListener('click', () => {
-      const isHy = document.body.classList.toggle('hy');
-      document.documentElement.lang = isHy ? 'hy' : 'en';
-      btn.textContent = isHy ? 'English' : 'Հայերեն';
+      const isEn = document.body.classList.toggle('en');
+      document.documentElement.lang = isEn ? 'en' : 'hy';
+      btn.textContent = isEn ? 'Հայերեն' : 'English';
     });
   </script>
 </body>
