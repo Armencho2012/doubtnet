@@ -259,3 +259,25 @@ Next:
 **Next:**
 - Demo live via `.venv/bin/streamlit run app/triage_app.py`.
 - Review `docs/submission/ASSF2027_Annex2_2_Project_Outline_hy_UPDATED.docx`.
+
+## 2026-12-25, Armen (with Antigravity) — Post-Run Audit (Pointing Game, Bootstrap 95% CIs, Leakage & DOCX Trace)
+
+**Done:**
+- **1. Pointing Game & 6 Grad-CAM++ overlays:** Inspected `gradcam_vs_mask_grid.png` and `src/explain/gradcam.py`. Visually, all 6 Grad-CAM++ heatmaps peak on the tumor, and masks are aligned. `pointing_game_mean = 0.0335` is small because `sum(cam * mask) / sum(cam)` divides a broad 7×7-upsampled heatmap (~30–40% of image) against a small tumor mask (~1–3% of image).
+- **2. Patient-level bootstrap 95% CIs (`1,000` resamples over `34` test patients):** Saved `results/runs/resnet18_baseline/tables/bootstrap_95ci.json`:
+  - Deep Ensemble: Acc `0.964` (`[0.936, 0.987]`), Macro-F1 `0.957` (`[0.925, 0.984]`), ECE `0.028` (`[0.014, 0.049]`), AURC `0.0035` (`[0.0004, 0.0103]`), Error AUROC `0.936` (`[0.865, 0.986]`).
+  - Deep Ensemble + TS: Acc `0.962` (`[0.931, 0.987]`), Macro-F1 `0.954` (`[0.918, 0.984]`), ECE `0.036` (`[0.022, 0.054]`), AURC `0.0035` (`[0.0004, 0.0101]`), Error AUROC `0.942` (`[0.876, 0.985]`).
+- **3. Val-only & Split consistency:** Confirmed `fit_temperature(val_logits, val_labels)` uses `val` only; triage thresholds (`0.25`, `0.65`) are fixed config values in `configs/resnet18_baseline.yaml` (never tuned on `test`); `pids` and `images` in `test_predictions.npz` are 100% identical across all 3 seeds (`42, 123, 2027`).
+- **4. DOCX traceability:** All ResNet-18 internal metrics and 5 figures in `ASSF2027_Annex2_2_Project_Outline_hy_UPDATED.docx` trace to `results_summary.json` / `explainability_summary.json`; remaining `[TBD]` slots (BraTS external test, ResNet-50, EfficientNet-B0) are explicitly marked `[TBD]`.
+- **5. Privacy & Git:** Confirmed `armenaslikyan/doubtnet-figshare-processed` is private on Kaggle (`is_private` default, `downloadCount=0`) and `git ls-files` contains zero `.mat`, `.pt`, `.npz`, `.zip`, or raw MRI images.
+
+**Why:** Independent audit of scientific rigor, calibration/triage validity, and data privacy before ASSF 2027 submission.
+
+**Result:** All 5 audit checks passed; `bootstrap_95ci.json` saved.
+
+**Problems:** None.
+
+**AI help:** Antigravity (Gemini Hydrogen (Low)) ran the bootstrap script and completed the 5-point audit.
+
+**Next:**
+- Commit `bootstrap_95ci.json` and `LOGBOOK.md` when ready.
