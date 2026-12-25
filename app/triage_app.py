@@ -134,7 +134,7 @@ col_left, col_right = st.columns([1.1, 1.0])
 
 with col_left:
     st.subheader("1. Select MRI Slice or Upload")
-    uploaded = st.file_uploader("Upload MRI slice (PNG/JPG)", type=["png", "jpg", "jpeg"])
+    uploaded = st.file_uploader("Upload MRI slice (PNG/JPG/WEBP)", type=["png", "jpg", "jpeg", "webp"])
     img_np: np.ndarray
     mask_np: np.ndarray | None = None
     true_label_str = "Unknown"
