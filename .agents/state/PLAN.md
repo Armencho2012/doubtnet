@@ -30,6 +30,13 @@ Allowed statuses: `todo` | `doing` | `done` | `blocked`.
 | 11 | Triage demo app (Streamlit/Gradio), threshold selected on val only | blocked | Depends on Step 9 |
 | 12 | Final tables, figures, abstract (≤250 words), report, poster | todo | Bonus phase (small lesions: UCSF-BMSR/Yale/BraTS-METS) only if time remains |
 
+## Cloud Training Rules
+
+- Training does **not** run on the local laptop (CPU-only). It runs on **Google Colab or Kaggle**, started by CLI where possible.
+- All source code stays local in this Git repository.
+- Before closing a cloud session, download and verify locally: weights, logs, metrics, predictions, configs, and exact library versions.
+- Training scripts must save resumable checkpoints (model, optimizer, scheduler, epoch, seed/RNG state) so interrupted runs can resume.
+
 ## Layout Note
 
 PDF 2 §9 shows a flat `src/` folder (`prepare_figshare.py`, `models.py`, etc.). This repository follows `README.md` (`src/data`, `src/models`, `src/training`, `src/uncertainty`, `src/explain`, `src/utils`).

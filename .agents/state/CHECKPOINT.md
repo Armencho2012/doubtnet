@@ -5,38 +5,39 @@
 - Agent / model: Antigravity / Gemini Helium (Medium)
 
 ## Current step
-- Step 1 complete (`done`). Third-party skills copied & gitignored. Requirements split for CPU/GPU/Colab. Waiting on ISEF approvals before Step 2.
+- Step 1 follow-up complete (`done`). Safe two-step CPU install verified, cloud-training rules recorded, CLI comparison & version check delivered. Waiting on ISEF approvals and user decision on a separate cloud requirements file.
 
 ## Done and verified
-- Step 1 code, tests, agent memory, and 3 local skills committed at `e82f5ee`.
-- Copied approved `pdf` and `skill-creator` skills from `https://github.com/anthropics/skills` commit `719bc4d770751e89b8937629f83a2f87bcdef070` into `.agents/skills/`; recorded source/commit/license in `.agents/skills/SOURCES.md`; added both folders to `.gitignore`. No scripts inside them were run.
-- Split requirements into:
-  - `requirements.txt` (shared exact-pinned deps, no `torch` — safe for Kaggle/Colab preinstalled GPU PyTorch)
-  - `requirements-cpu.txt` (`--extra-index-url https://download.pytorch.org/whl/cpu` + `torch==2.16.0+cpu`)
-  - `requirements-gpu.txt` (`torch==2.16.0` for local NVIDIA GPU machines)
-- Tested clean CPU install from scratch in `/tmp/doubtnet-cpu-test-venv` (deleted afterwards):
-  - `uv pip install --python "$TMPVENV/bin/python" --index-strategy unsafe-best-match -r requirements-cpu.txt` → installed 25 packages (`torch==2.16.0+cpu`, `cuda: False`).
-  - `"$TMPVENV/bin/python" -m pytest -v` → `7 passed in 3.80s`.
-- Documented CPU / GPU / Kaggle-Colab setup in `README.md`.
-- Added note to `PLAN.md` Step 2: check class balance across `train`/`val`/`test` after loading real data, because `GroupShuffleSplit` does not stratify.
+- Removed duplicate skill ignore lines in `.gitignore`.
+- Replaced `unsafe-best-match` CPU install with a safe two-step install in `requirements-cpu.txt` and `README.md`:
+  1. `uv pip install --python <venv>/bin/python -r requirements.txt` (PyPI only, 24 packages)
+  2. `uv pip install --python <venv>/bin/python --index-url https://download.pytorch.org/whl/cpu --no-deps -r requirements-cpu.txt` (PyTorch CPU index only, `torch==2.16.0+cpu`)
+- Tested from scratch in `/tmp/doubtnet-cpu-safe-test` (removed afterwards):
+  - `uv pip check --python "$TMPVENV/bin/python"` → `Checked 25 packages in 0.92ms — All installed packages are compatible`.
+  - Import check → `python: 3.14.4 torch: 2.16.0+cpu cuda: False`.
+  - `pytest -v` → `7 passed in 4.22s`.
+- Recorded cloud-training rules (Colab/Kaggle via CLI where possible, code stays local, download & verify outputs before closing session, resumable checkpoints) in `AGENTS.md` and `PLAN.md`.
+- Compared official `google-colab-cli` and Kaggle CLI from docs only (no install, login, or upload).
+- Checked pinned versions vs. published Colab runtime snapshots and Kaggle `docker-python` (no downgrades made).
 
 ## In progress
 - None.
 
 ## Exact next action
-- Do NOT start Step 2 (real Figshare data) until the user confirms ISEF approval (Gates G1–G4 in `PLAN.md`).
-- When ready, ask before pushing local commits to GitHub.
+- Wait for user approval on proposing/creating a separate cloud requirements file (e.g., `requirements-cloud.txt`) if targeting Colab Python 3.12/3.13 or Kaggle's preinstalled stack.
+- Do NOT install/log in/upload to Colab or Kaggle, and do NOT start Step 2 (real Figshare data), until the user approves and confirms ISEF approval (Gates G1–G4).
 
 ## Plan of the previous agent and why
-- Completed user follow-ups: installed approved skills without executing their scripts, split CPU/GPU/Colab requirements so teammates and Kaggle/Colab can install cleanly, verified CPU install in a fresh temp venv, and documented the `GroupShuffleSplit` stratification caveat in `PLAN.md`.
+- Eliminated `unsafe-best-match` per user request, verified dependency consistency with `uv pip check`, recorded cloud-training policy, and documented Colab vs. Kaggle CLI + version differences honestly without downgrading local pins.
 
 ## Failed attempts (do not repeat)
-- Running `uv pip install -r requirements-cpu.txt` without `--index-strategy unsafe-best-match` fails because PyTorch's CPU index mirrors older versions of `filelock` and `uv` defaults to `first-index` precedence. Always pass `--index-strategy unsafe-best-match` with `uv` when installing `requirements-cpu.txt`.
+- Earlier `uv pip install -r requirements-cpu.txt` using `--extra-index-url` without `--index-strategy unsafe-best-match` failed on `filelock==4.7.0`. Replaced permanently with the two-step `--no-deps` install.
 
 ## Open questions for the humans
-- When will ISEF/SRC approvals (Gates G1–G5) be ready to unblock Step 2?
-- Should we push local commits (`e82f5ee` and this commit) to GitHub?
-- Team roles in `CONTRIBUTING.md` and MIT `LICENSE` confirmation (from earlier logbook entry).
+- Approve creating a separate `requirements-cloud.txt` (unpinned or aligned to Colab/Kaggle runtime) without touching local pins?
+- Check live Kaggle container versions once approved/logged in (exact current Kaggle `python`/`torch`/`numpy` pins could not be verified from search snippets alone).
+- ISEF/SRC approvals (Gates G1–G5) before any real data download or training.
+- Team roles in `CONTRIBUTING.md` and MIT `LICENSE` confirmation.
 
 ## Last commit hash
-- Base before this commit: `e82f5ee` (`Set up agent memory, local skills, and Step 1 (synthetic split)`)
+- Base before this commit: `81ee1a4` (`Add approved skills (gitignored), split CPU/GPU requirements, update PLAN`)

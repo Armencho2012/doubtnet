@@ -25,6 +25,13 @@ Read this file at the start of every session before making changes.
 7. This is a research prototype, not a diagnostic tool.
 8. Do not download datasets or train on real data until the user confirms ISEF approval.
 
+## Cloud Training Rules
+
+- Training does **not** run on the local laptop (CPU-only). It runs on **Google Colab or Kaggle**, started by CLI where possible.
+- All source code stays local in this Git repository.
+- Before closing any cloud session, download and verify locally: weights, logs, metrics, predictions, configs, and exact library versions.
+- Training scripts must save resumable checkpoints (model, optimizer, scheduler, epoch, seed/RNG state) so interrupted runs can resume.
+
 ## Session Protocol
 
 - Start: read `AGENTS.md`, `.agents/state/CHECKPOINT.md`, `.agents/state/PLAN.md`, `git status` and `git log -5`. Tell the user where we are before editing.

@@ -83,3 +83,23 @@ Next:
 **Next:**
 - Complete ISEF/SRC approvals (Gates G1–G5) before starting Step 2.
 - Ask before pushing local commits to GitHub.
+
+## 2026-12-25, Armen (with Antigravity) — Safe CPU install & cloud rules
+
+**Done:**
+- Removed the duplicate `.agents/skills/pdf/` and `.agents/skills/skill-creator/` lines in `.gitignore`.
+- Replaced `--extra-index-url` / `unsafe-best-match` with a safe two-step CPU install in `requirements-cpu.txt` and `README.md` (`requirements.txt` from PyPI, then `torch==2.16.0+cpu` from `--index-url https://download.pytorch.org/whl/cpu` with `--no-deps`).
+- Recorded cloud-training rules in `AGENTS.md` and `.agents/state/PLAN.md` (no training on laptop; Colab/Kaggle via CLI where possible; local Git stays source of truth; download & verify weights, logs, metrics, predictions, configs, and library versions before closing session; resumable checkpoints).
+- Researched official `google-colab-cli` vs. Kaggle CLI docs (no install, login, or upload) and compared our pinned versions against published Colab runtime snapshots and Kaggle `docker-python`.
+
+**Why:** Avoid `unsafe-best-match` dependency-confusion risk, document cloud execution safety rules before any training code is written, and check cloud environment compatibility without guessing or downgrading.
+
+**Result:** Fresh temp-venv install (`/tmp/doubtnet-cpu-safe-test`, removed after test) succeeded: `uv pip check` reported `Checked 25 packages in 0.92ms / All installed packages are compatible`, and `pytest -v` passed (`7 passed in 4.22s`).
+
+**Problems:** None. Exact live Kaggle container package versions could not be verified without running a Kaggle notebook.
+
+**AI help:** Antigravity (Gemini Helium (Medium)) updated configs/docs, ran the temp-venv verification, and summarized official CLI docs and version snapshots.
+
+**Next:**
+- Decide whether to add a separate cloud requirements file (no local downgrades).
+- Complete ISEF/SRC approvals (Gates G1–G5) before Step 2 or any cloud login/data upload.

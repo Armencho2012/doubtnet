@@ -67,12 +67,16 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 
 Choose the requirements file that matches your machine:
 
-- **Local CPU-only laptop** (installs CPU-only PyTorch from PyTorch's index):
+- **Local CPU-only laptop** (safe two-step install — no mixed indexes, no `unsafe-best-match`):
   ```bash
-  pip install -r requirements-cpu.txt
-  # or with uv:
-  uv pip install --python .venv/bin/python --index-strategy unsafe-best-match -r requirements-cpu.txt
+  # 1. Shared dependencies from PyPI only
+  uv pip install --python .venv/bin/python -r requirements.txt
+  # 2. Only torch from the PyTorch CPU index, with --no-deps
+  uv pip install --python .venv/bin/python --index-url https://download.pytorch.org/whl/cpu --no-deps -r requirements-cpu.txt
+  # 3. Verify dependency consistency
+  uv pip check --python .venv/bin/python
   ```
+  *(With `pip`, replace `uv pip install --python .venv/bin/python` with `pip install`.)*
 - **Local NVIDIA GPU machine** (installs PyTorch with CUDA from PyPI):
   ```bash
   pip install -r requirements-gpu.txt

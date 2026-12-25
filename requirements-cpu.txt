@@ -1,9 +1,11 @@
-# Local CPU-only setup (tested on Linux, Python 3.14.4).
-# Install with pip:
-#   pip install -r requirements-cpu.txt
-# Install with uv (needed because PyTorch's CPU index mirrors older versions of some packages like filelock):
-#   uv pip install --python .venv/bin/python --index-strategy unsafe-best-match -r requirements-cpu.txt
---extra-index-url https://download.pytorch.org/whl/cpu
--r requirements.txt
+# CPU-only PyTorch pin (tested on Linux, Python 3.14.4).
+# Safe two-step install (no mixed package indexes, no unsafe-best-match):
+#   1. Install shared packages from PyPI only:
+#      uv pip install --python .venv/bin/python -r requirements.txt
+#      (or: pip install -r requirements.txt)
+#   2. Install only torch from the PyTorch CPU index, with --no-deps:
+#      uv pip install --python .venv/bin/python --index-url https://download.pytorch.org/whl/cpu --no-deps -r requirements-cpu.txt
+#      (or: pip install --index-url https://download.pytorch.org/whl/cpu --no-deps -r requirements-cpu.txt)
+#   3. Verify dependencies:
+#      uv pip check --python .venv/bin/python
 torch==2.16.0+cpu
-
