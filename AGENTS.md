@@ -59,8 +59,6 @@ isef/        forms, research plan, approvals, licenses (signed forms gitignored)
 data/        raw and processed data (gitignored except split.csv, DATA_LOG.md)
 ```
 
-Leave the existing empty `Code/` folder untouched unless the user asks to remove it.
-
 ## Skills
 
 - Project skills live in `.agents/skills/`: `session-handoff`, `leakage-check`, `explain-to-judges`.
