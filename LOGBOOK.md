@@ -303,3 +303,17 @@ Next:
 
 **Next:**
 - Demo via `.venv/bin/streamlit run app/triage_app.py`.
+
+## 2026-12-25, Armen (with Antigravity) — Rewrote ASSF 2027 DOCX Around Actual Study
+
+**Done:**
+- Rewrote `docs/submission/ASSF2027_Annex2_2_Project_Outline_hy.md` and regenerated `docs/submission/ASSF2027_Annex2_2_Project_Outline_hy_UPDATED.docx` around the actual completed study (ResNet-18, 3 seeds, Figshare internal test only, 5 uncertainty methods, val-only triage thresholds, full-test Grad-CAM++, zero `[TBD]` placeholders).
+- Placed all results and 5 figures inside the official Results and Discussion sections (no appendix), disclosed AI help, and noted narrowed scope + future work (ResNet-50, EfficientNet-B0, BraTS).
+
+**Why:** Ensure the submission matches only verified results and official ASSF 2027 sections with zero unsupported claims.
+
+**Result:** `ASSF2027_Annex2_2_Project_Outline_hy_UPDATED.docx` built (`2.2 MB`, `0` `[TBD]` placeholders).
+
+**Problems:** None.
+
+**AI help:** Antigravity (Gemini Hydrogen (Low)) rewrote the report and embedded the figures.
