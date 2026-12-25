@@ -180,6 +180,19 @@ def build_data_audit(df: pd.DataFrame, max_phash_distance: int = 4) -> Dict[str,
     }
 
 
+def extract_local_zips(raw_dir: Path) -> list[Path]:
+    """Extract any .zip archives already placed in raw_dir (e.g. via browser download)."""
+    extracted: list[Path] = []
+    for zpath in sorted(raw_dir.glob("*.zip")):
+        dest_dir = raw_dir / zpath.stem
+        if not dest_dir.exists() or not any(dest_dir.rglob("*.mat")):
+            dest_dir.mkdir(parents=True, exist_ok=True)
+            with zipfile.ZipFile(zpath, "r") as zf:
+                zf.extractall(dest_dir)
+        extracted.append(dest_dir)
+    return extracted
+
+
 def prepare_figshare_dataset(
     raw_dir: Path,
     processed_dir: Path,
@@ -187,7 +200,8 @@ def prepare_figshare_dataset(
     audit_out: Path,
     target_size: int = 224,
 ) -> pd.DataFrame:
-    """Parse all .mat files in raw_dir, preprocess to PNGs, and write metadata + audit."""
+    """Parse all .mat files in raw_dir (extracting local .zips first), preprocess to PNGs."""
+    extract_local_zips(raw_dir)
     mat_files = sorted(raw_dir.rglob("*.mat"))
     if not mat_files:
         raise FileNotFoundError(f"No .mat files found under {raw_dir}")

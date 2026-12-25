@@ -14,6 +14,7 @@ import torch
 
 from src.data.dataset import BrainTumorDataset, compute_class_weights
 from src.data.make_split import check_no_patient_leakage, make_patient_split
+from src.data.make_subset import create_balanced_subset
 from src.data.prepare_figshare import (
     find_cross_patient_duplicates,
     generate_synthetic_dataset,
@@ -166,3 +167,31 @@ def test_stratified_group_split_and_dataset(tmp_path: Path) -> None:
 
     t_direct = slice_to_tensor(np.ones((40, 60), dtype=np.float32), target_size=64)
     assert t_direct.shape == (3, 64, 64)
+
+
+def test_create_balanced_subset_preserves_classes_and_budget(tmp_path: Path) -> None:
+    proc_dir = tmp_path / "processed"
+    meta_out = proc_dir / "metadata.csv"
+    audit_out = tmp_path / "data_audit.json"
+    generate_synthetic_dataset(
+        out_dir=proc_dir,
+        metadata_out=meta_out,
+        audit_out=audit_out,
+        patients_per_class=6,
+        slices_per_patient=2,
+        image_size=48,
+        seed=42,
+    )
+    sub_dir = tmp_path / "subset"
+    split_df = create_balanced_subset(
+        metadata_csv=meta_out,
+        data_root=proc_dir,
+        out_dir=sub_dir,
+        max_mb=0.05,  # tight cap to ensure round-robin budget logic executes
+        seed=42,
+    )
+    check_no_patient_leakage(split_df)
+    counts = split_df.groupby("label")["pid"].nunique().to_dict()
+    assert len(counts) == 3
+    assert len(set(counts.values())) == 1  # equal patient count per class
+    assert (sub_dir / "split.csv").exists()

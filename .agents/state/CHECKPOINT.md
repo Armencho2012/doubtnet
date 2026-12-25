@@ -5,39 +5,35 @@
 - Agent / model: Antigravity / Gemini Hydrogen (XHigh)
 
 ## Current step
-- Phase 4 complete (`done`). All code, tests, figures, report updater, Streamlit clinical triage app, and Colab/Kaggle GPU runner verified end-to-end on synthetic data. Ready for GPU execution on Colab/Kaggle.
+- Ready for Option A (user browser download of Figshare `.zip` files into `data/raw/figshare/` → run `src/data/make_subset.py`) and Option B (install/configure Kaggle CLI or Colab CLI).
 
 ## Done and verified
-- Phase 1 pushed (`eae7a51`), Phase 2 pushed (`6b73f87`), Phase 3 pushed (`869dde8`).
-- Built Phase 4 modules:
-  - `src/uncertainty/evaluate.py`: multi-seed uncertainty comparison + Grad-CAM++ forensics + all 5 300-DPI figures (`reliability_diagram.png`, `risk_coverage_curve.png`, `uncertainty_separation_kde.png`, `gradcam_vs_mask_grid.png`, `confusion_and_triage_matrix.png`).
-  - `src/utils/export_report.py`: LaTeX table exporter + safe `update_docx_copy(...)` producing `ASSF2027_Annex2_2_Project_Outline_hy_UPDATED.docx` with metrics & embedded figures without touching the original.
-  - `app/triage_app.py`: Streamlit clinical workstation with live threshold slider, Risk-Coverage dot update, traffic-light decision card (`AUTO-READ` / `STANDARD REVIEW` / `ESCALATE / ABSTAIN`), epistemic/aleatoric decomposition, and Grad-CAM++ + tumor mask overlay.
-  - `notebooks/doubtnet_gpu_runner.py` & `notebooks/doubtnet_gpu_runner.ipynb`: Cloud GPU runner packaging weights, logs, metrics, predictions, configs, figures, and updated `.docx` into `doubtnet_gpu_artifacts.zip`.
-  - `tests/test_end_to_end_smoke.py`: Full end-to-end synthetic smoke test (`data -> split -> 2-seed train -> eval -> 5 plots -> docx copy -> compile checks`).
-- Verification:
-  - `.venv/bin/python -m pytest -v` → **`24 passed in 33.47s`**.
-  - Zero real data downloaded and zero real training run on local laptop.
+- All 4 DoubtNet architecture phases pushed (`7cd6815`).
+- Added local `.zip` auto-extraction to `src/data/prepare_figshare.py`.
+- Created `src/data/make_subset.py` (builds a class-balanced, patient-level ~10 MB subset capped by size with 0 PID leakage) and added `test_create_balanced_subset_preserves_classes_and_budget`.
+- Verification: `.venv/bin/python -m pytest -v` → **`25 passed in 36.62s`**.
+- Verified `data/raw/` is still empty (waiting on user browser download since `ndownloader.figshare.com` returns 403 to automated scripts).
 
 ## In progress
-- None (awaiting cloud GPU run by user).
+- Waiting on user:
+  1. Download Figshare `.zip` files from browser (`10.6084/m9.figshare.1512427`) into `data/raw/figshare/`.
+  2. Choose **Kaggle CLI** or **Colab CLI** for Option B.
 
 ## Exact next action
-1. User opens `notebooks/doubtnet_gpu_runner.ipynb` on **Google Colab** or **Kaggle** (GPU enabled) when ready to run real Figshare 3-seed training (note ASSF 2027 vs. ISEF date rule in `LOGBOOK.md` / `PLAN.md`).
-2. Download `doubtnet_gpu_artifacts.zip`, extract into `results/runs/`, and launch `.venv/bin/streamlit run app/triage_app.py`.
-3. When BraTS access via Synapse is ready, add `src/data/prepare_brats.py` and cross-dataset `imagehash` check (Steps 3–4 & 7–8).
+- Once Figshare `.zip` files are in `data/raw/figshare/`:
+  1. Run `.venv/bin/python -m src.data.prepare_figshare --raw-dir data/raw/figshare`
+  2. Run `.venv/bin/python -m src.data.make_subset --max-mb 10.0`
+- Install & configure whichever cloud CLI (**Kaggle** or **Colab**) the user chooses.
 
 ## Plan of the previous agent and why
-- Completed all 4 architecture phases cleanly with checkpoints and GitHub pushes after every phase, preserving `README.md` folder layout and local CPU-only guard.
+- Built balanced 10 MB subset tooling safely with synthetic verification first while obeying local CPU-only training rules and avoiding anti-bot bypass on Figshare 403.
 
 ## Failed attempts (do not repeat)
-- Never use `--index-strategy unsafe-best-match` (use two-step PyPI + `--no-deps` PyTorch CPU index).
-- NumPy 2.5 removed `np.trapz` (use `np.trapezoid`).
-- Do not unpack `**val_payload, **val_mc` into `np.savez_compressed` (overlapping keys).
+- Never download Figshare zip URLs with `urllib` (403 Forbidden).
 
 ## Open questions for the humans
-- Run `notebooks/doubtnet_gpu_runner.ipynb` on **Google Colab** or **Kaggle** GPU next?
-- Confirm ISEF/SRC form status if advancing beyond ASSF 2027.
+- Put Figshare `.zip` files into `data/raw/figshare/`?
+- Choose **Kaggle CLI** or **Colab CLI**?
 
 ## Last commit hash
-- Base before Phase 4 commit: `869dde8`
+- Base before this commit: `7cd6815`

@@ -181,3 +181,21 @@ Next:
 **Next:**
 - Run `notebooks/doubtnet_gpu_runner.ipynb` on Google Colab or Kaggle GPU to train 3 seeds on real Figshare data and download `doubtnet_gpu_artifacts.zip`.
 - Extract results locally, review generated figures and `*_UPDATED.docx`, and demo via `streamlit run app/triage_app.py`.
+
+## 2026-12-25, Armen (with Antigravity) — Balanced 10 MB Subset Builder
+
+**Done:**
+- Updated `src/data/prepare_figshare.py` (`extract_local_zips`) to automatically unzip browser-downloaded archives in `data/raw/figshare/`.
+- Created `src/data/make_subset.py` (`create_balanced_subset`) to build a class-balanced, patient-level ~10 MB subset (`data/subset_10mb/`) with zero PID overlap.
+- Added `test_create_balanced_subset_preserves_classes_and_budget` in `tests/test_data.py`.
+
+**Why:** Prepare seamless creation of a balanced ~10 MB local subset once the user downloads Figshare `.zip` archives via browser (since `ndownloader.figshare.com` returns 403 to automated scripts).
+
+**Result:** `.venv/bin/python -m pytest -v` passed (**25 passed in 36.62s**). `data/raw/` remains empty until user download.
+
+**Problems:** Figshare `.zip` URLs returned `HTTP 403 Forbidden` to automated `HEAD`/`GET Range` checks.
+
+**AI help:** Antigravity (Gemini Hydrogen (XHigh)) built and tested the subset builder.
+
+**Next:**
+- User places Figshare `.zip` files in `data/raw/figshare/` and chooses **Kaggle CLI** or **Colab CLI** for remote GPU training.
