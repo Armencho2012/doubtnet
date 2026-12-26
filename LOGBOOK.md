@@ -402,3 +402,13 @@ Next:
 **Problems:** v12 is CPU-only and still running. The Kaggle CLI has no stop command; stopping requires the Kaggle UI. MC Dropout and temperature scaling are not implemented in this external evaluator, and per-seed predictions are not saved.
 
 **Next:** Stop v12 in the UI if desired. After ISEF approval confirmation, produce an orientation/mask grid for 5 Figshare and 5 BraTS cases across all three planes, get user review, then decide whether to fix and rerun. Do not use these provisional external results for model selection.
+
+## 2026-12-26, Codex — Saved User-Provided BraTS Pre-Fix Table
+
+**Done:** Saved the complete Kaggle v12 table supplied by the user to `results/tables/brats_pre_fix_results.json` and `.md`; updated CHECKPOINT.md and PLAN.md. Confirmed v12 status is `COMPLETE`.
+
+**Result:** Preserved the displayed metrics for all three backbones at their reported precision, with 13,445 slices, GPU disabled, and orientation explicitly marked unverified. No confidence intervals were added.
+
+**Problems:** Results remain provisional until the NIfTI orientation is checked against Figshare.
+
+**Next:** Confirm ISEF/SRC approval before any new BraTS data access. Prepare the 5+5 visual orientation and mask audit, then pause for user review before changing orientation or rerunning evaluation.
