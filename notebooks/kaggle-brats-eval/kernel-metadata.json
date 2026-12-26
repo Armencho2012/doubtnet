@@ -1,0 +1,22 @@
+{
+  "id": "armenaslikyan/doubtnet-brats-eval",
+  "title": "doubtnet-brats-eval",
+  "code_file": "doubtnet-brats-eval.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "armenaslikyan/doubtnet-figshare-processed"
+  ],
+  "kernel_sources": [
+    "armenaslikyan/doubtnet-resnet18-baseline",
+    "armenaslikyan/doubtnet-resnet50-main",
+    "armenaslikyan/doubtnet-efficientnet-b0"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

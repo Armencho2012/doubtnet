@@ -372,3 +372,13 @@ Next:
 **Problems:** Current kernel workflow keeps the processed GLI slice output while extracting MEN data, exceeding available Kaggle disk space.
 
 **Next:** Reduce peak disk use in the Kaggle workflow and rerun the frozen evaluation; then retrieve and inspect the JSON outputs.
+
+## 2026-12-26, Codex — Disk-Safe BraTS Evaluation Code
+
+**Done:** Added one-case-at-a-time extraction directly from the archive, omitted unused mask PNGs in the external classification workflow, changed inference to bounded image batches, and vectorized pHash distance comparisons. Prepared a private GPU-enabled Kaggle script and metadata.
+
+**Result:** Python syntax compilation, Kaggle metadata JSON parsing, and `git diff --check` passed. No training or data download was run locally.
+
+**Problems:** The earlier Kaggle failure is addressed in code, but the new version has not yet run. Project approval for BraTS data access is still unconfirmed.
+
+**Next:** Commit and push source, then save the Kaggle version with `--no-run`. Run only after ISEF approval is confirmed.
