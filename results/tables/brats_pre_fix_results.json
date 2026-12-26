@@ -1,0 +1,37 @@
+{
+  "status": "pre-fix; provisional; not for final claims or model selection",
+  "kernel": "armenaslikyan/doubtnet-brats-eval",
+  "kernel_version": 12,
+  "gpu_enabled": false,
+  "num_slices": 13445,
+  "orientation_verified": false,
+  "metrics_are_rounded_as_reported": true,
+  "metrics": {
+    "resnet18": {
+      "accuracy": 0.538,
+      "glioma_recall": 0.189,
+      "meningioma_recall": 0.980,
+      "ece": 0.322,
+      "error_auroc": 0.681
+    },
+    "resnet50": {
+      "accuracy": 0.669,
+      "glioma_recall": 0.531,
+      "meningioma_recall": 0.844,
+      "ece": 0.173,
+      "error_auroc": 0.629
+    },
+    "efficientnet_b0": {
+      "accuracy": 0.578,
+      "glioma_recall": 0.376,
+      "meningioma_recall": 0.834,
+      "ece": 0.117,
+      "error_auroc": 0.705
+    }
+  },
+  "notes": [
+    "Values were supplied by the user from Kaggle v12 and are rounded to the displayed precision.",
+    "The NIfTI orientation has not been visually verified against Figshare; these values are retained only as pre-fix results.",
+    "No confidence intervals are included in this summary."
+  ]
+}
