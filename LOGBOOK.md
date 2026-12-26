@@ -363,22 +363,12 @@ Next:
 
 **Next:** Recheck status; after completion, download and inspect the two requested JSON outputs, then update results and report only verified metrics.
 
-## 2026-12-26, Armen (with Copilot CLI)
+## 2026-12-26, Codex — BraTS Kernel Disk Space Failure
 
-**Done:**
-- Read `AGENTS.md`, the session handoff state, the project plan, and the latest log entries.
-- Checked repository status and recent history without changing unrelated work.
-- Checked `kaggle kernels status armenaslikyan/doubtnet-brats-eval`; the kernel is still `RUNNING`.
-- Updated the checkpoint to record the live `RUNNING` status and exact next action.
+**Done:** Inspected the completed Kaggle logs for `armenaslikyan/doubtnet-brats-eval` and updated CHECKPOINT.md and PLAN.md.
 
-**Why:** Continue the BraTS external-evaluation handoff without guessing missing results or changing thresholds/models.
+**Result:** The GLI archive downloaded and produced 7,506 slices. The MEN archive downloaded, but extraction stopped with `OSError: [Errno 28] No space left on device` about 27 minutes 49 seconds into the run. The later notebook-output write also failed from the exhausted disk. No external evaluation or leakage JSON was produced.
 
-**Result:** No BraTS JSON artifacts are available locally yet. The live status is `RUNNING`, and no external metrics or leakage findings have been claimed.
+**Problems:** Current kernel workflow keeps the processed GLI slice output while extracting MEN data, exceeding available Kaggle disk space.
 
-**Problems:** External recall and imagehash leakage cannot be analyzed until Kaggle reports `COMPLETE` and the two JSON outputs are downloadable.
-
-**AI help:** Copilot CLI verified the handoff state and Kaggle status, and protected unrelated dirty work from the small state update.
-
-**Next:**
-- Recheck Kaggle status and download `brats_external_eval.json` plus `brats_figshare_leakage.json` only after `COMPLETE`.
-- Compare external recall to the three verified backbone runs without tuning.
+**Next:** Reduce peak disk use in the Kaggle workflow and rerun the frozen evaluation; then retrieve and inspect the JSON outputs.
