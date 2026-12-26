@@ -5,7 +5,7 @@
 - Agent / model: Antigravity / Gemini Hydrogen (Low)
 
 ## Current step
-- Step 7/8 (`doing`): Monitor the already-submitted BraTS external evaluation kernel; last live Kaggle status check on 2026-12-26 reported `RUNNING`.
+- Step 7/8 (`doing`): Monitor the already-submitted BraTS external evaluation kernel. Live status checked 2026-12-26: `RUNNING`; no external JSON artifacts are available yet.
 
 ## Done and verified
 - Step 6 (`done`): `resnet18_baseline`, `resnet50_main`, `efficientnet_b0` trained (3 seeds each) on Kaggle GPU; all 9 `best.pt` weights verified locally; paired backbone bootstrap CIs in `results/tables/backbone_paired_bootstrap_95ci.json`.

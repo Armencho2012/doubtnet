@@ -362,3 +362,23 @@ Next:
 **Problems:** BraTS recall, leakage results, and generalization gaps remain unknown until the kernel completes.
 
 **Next:** Recheck status; after completion, download and inspect the two requested JSON outputs, then update results and report only verified metrics.
+
+## 2026-12-26, Armen (with Copilot CLI)
+
+**Done:**
+- Read `AGENTS.md`, the session handoff state, the project plan, and the latest log entries.
+- Checked repository status and recent history without changing unrelated work.
+- Checked `kaggle kernels status armenaslikyan/doubtnet-brats-eval`; the kernel is still `RUNNING`.
+- Updated the checkpoint to record the live `RUNNING` status and exact next action.
+
+**Why:** Continue the BraTS external-evaluation handoff without guessing missing results or changing thresholds/models.
+
+**Result:** No BraTS JSON artifacts are available locally yet. The live status is `RUNNING`, and no external metrics or leakage findings have been claimed.
+
+**Problems:** External recall and imagehash leakage cannot be analyzed until Kaggle reports `COMPLETE` and the two JSON outputs are downloadable.
+
+**AI help:** Copilot CLI verified the handoff state and Kaggle status, and protected unrelated dirty work from the small state update.
+
+**Next:**
+- Recheck Kaggle status and download `brats_external_eval.json` plus `brats_figshare_leakage.json` only after `COMPLETE`.
+- Compare external recall to the three verified backbone runs without tuning.
