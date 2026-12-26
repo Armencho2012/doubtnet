@@ -382,3 +382,13 @@ Next:
 **Problems:** The earlier Kaggle failure is addressed in code, but the new version has not yet run. Project approval for BraTS data access is still unconfirmed.
 
 **Next:** Commit and push source, then save the Kaggle version with `--no-run`. Run only after ISEF approval is confirmed.
+
+## 2026-12-26, Codex — Saved Disk-Safe Kaggle Kernel v10
+
+**Done:** Committed and pushed the disk-safe code (`b97d988`), saved private Kaggle kernel version 10 with GPU enabled and `--no-run`, then pulled the saved source back and confirmed it matches the local script.
+
+**Result:** Kaggle has the updated code, and no BraTS download or evaluation was started.
+
+**Problems:** Running the kernel would download BraTS data; ISEF approval confirmation is still missing.
+
+**Next:** Confirm the approval gate, then run v10 and retrieve the evaluation and leakage JSON outputs.
