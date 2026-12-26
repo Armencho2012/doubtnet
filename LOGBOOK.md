@@ -392,3 +392,13 @@ Next:
 **Problems:** Running the kernel would download BraTS data; ISEF approval confirmation is still missing.
 
 **Next:** Confirm the approval gate, then run v10 and retrieve the evaluation and leakage JSON outputs.
+
+## 2026-12-26, Codex — BraTS v12 Provisional Results and Orientation Concern
+
+**Done:** Inspected the live v12 stream. It prepared 7,506 glioma and 5,939 meningioma slices, reported 0 exact MD5 overlaps and 1 near-pHash overlap, and completed ResNet-18 and ResNet-50 inference. At the latest check, EfficientNet-B0 was at 4,800/13,445 slices. v12 metadata has GPU disabled.
+
+**Provisional pre-fix results:** ResNet-18 accuracy `0.5383`, macro-F1 `0.4827`, glioma recall `0.1886`, meningioma recall `0.9801`, ECE `0.3220`, AURC `0.2969`, error AUROC `0.6811`. ResNet-50 accuracy `0.6695`, macro-F1 `0.6705`, glioma recall `0.5312`, meningioma recall `0.8442`, ECE `0.1732`, AURC `0.2406`, error AUROC `0.6290`. Treat these as provisional because NIfTI orientation has not been checked against Figshare.
+
+**Problems:** v12 is CPU-only and still running. The Kaggle CLI has no stop command; stopping requires the Kaggle UI. MC Dropout and temperature scaling are not implemented in this external evaluator, and per-seed predictions are not saved.
+
+**Next:** Stop v12 in the UI if desired. After ISEF approval confirmation, produce an orientation/mask grid for 5 Figshare and 5 BraTS cases across all three planes, get user review, then decide whether to fix and rerun. Do not use these provisional external results for model selection.
