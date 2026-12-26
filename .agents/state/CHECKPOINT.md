@@ -2,20 +2,20 @@
 
 ## Last updated
 - Date: 2026-12-26
-- Agent / model: Antigravity / Gemini Helium (Low)
+- Agent / model: Antigravity / Gemini Hydrogen (Low)
 
 ## Current step
-- Step 6 (`done`): Pulled full artifacts for `resnet50_main` & `efficientnet_b0`, verified all 9 `best.pt` weights load, and computed paired patient-level bootstrap 95% CIs (`results/tables/backbone_paired_bootstrap_95ci.json`).
+- Step 3/7 (`doing`): BraTS 2023 GLI/MEN discovery kernel (`armenaslikyan/doubtnet-brats-eval`) pushed on Kaggle CPU to inspect `syn64952532` archive structure & disk space before downloading.
 
 ## Done and verified
-- All 3×3 `best.pt` weights load; `test` split (`34` patients, `460` slices) identical across all 3 backbones × 3 seeds.
-- `resnet50 - resnet18`: all 95% CIs cross 0 (Acc `+0.0043`, ECE `-0.0045`, AURC `-0.0011`, Error AUROC `+0.0171`).
-- `efficientnet_b0 - resnet18`: Error AUROC `-0.0679 [-0.1246, -0.0077]` (sig. worse).
-- `resnet50 - efficientnet_b0`: AURC `-0.0036 [-0.0097, -0.0002]` & Error AUROC `+0.0851 [+0.0188, +0.1568]` (sig. better).
-- Phase 1 DOCX untouched; no BraTS yet.
+- Step 6 (`done`): `resnet18_baseline`, `resnet50_main`, `efficientnet_b0` trained (3 seeds each) on Kaggle GPU; all 9 `best.pt` weights verified locally; paired backbone bootstrap CIs in `results/tables/backbone_paired_bootstrap_95ci.json`.
+- `src/data/prepare_brats.py` + `tests/test_prepare_brats.py` (1 passed) + `src/uncertainty/eval_brats.py` pushed (`94019b8`).
+- `armenaslikyan/doubtnet-brats-eval` pushed on CPU with `SYNAPSE_AUTH_TOKEN` secret.
 
 ## Exact next action
-- Push `src/data/prepare_brats.py` & `results/tables/backbone_paired_bootstrap_95ci.json`, then run BraTS GLI/MEN extraction on Kaggle using `SYNAPSE_AUTH_TOKEN` secret.
+1. Check `kaggle kernels status armenaslikyan/doubtnet-brats-eval` and read logs to see `syn64952532` (BraTS-GLI / BraTS-MEN) file layout.
+2. Push full BraTS GLI then MEN extraction + `imagehash` leakage check + frozen `eval_brats.py` on Kaggle GPU.
+3. Download `brats_external_eval.json` and `brats_figshare_leakage.json` locally.
 
 ## Last commit hash
-- `b28e967`
+- `94019b8`
