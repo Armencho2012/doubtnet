@@ -2,21 +2,20 @@
 
 ## Last updated
 - Date: 2026-12-26
-- Agent / model: Antigravity / Gemini Hydrogen (Low)
+- Agent / model: Antigravity / Gemini Helium (Low)
 
 ## Current step
-- Step 6 (`doing`): `armenaslikyan/doubtnet-resnet50-main` and `armenaslikyan/doubtnet-efficientnet-b0` launched on Kaggle Tesla T4 GPU (3 seeds each). Local `data/raw/figshare/` and `data/processed/` deleted; `data/subset_10mb/` kept.
+- Step 6 (`done`): Pulled full artifacts for `resnet50_main` & `efficientnet_b0`, verified all 9 `best.pt` weights load, and computed paired patient-level bootstrap 95% CIs (`results/tables/backbone_paired_bootstrap_95ci.json`).
 
 ## Done and verified
-- ResNet-18 3-seed baseline complete & audited (`43b76ac` / `b59d9fa`).
-- `configs/resnet50_main.yaml` added and pushed (`b081945`).
-- Deleted `data/raw/figshare/` and `data/processed/` locally; kept `data/subset_10mb/`, `data/split.csv`, `data/DATA_LOG.md`.
-- Pushed `armenaslikyan/doubtnet-resnet50-main` and `armenaslikyan/doubtnet-efficientnet-b0` to Kaggle GPU.
+- All 3×3 `best.pt` weights load; `test` split (`34` patients, `460` slices) identical across all 3 backbones × 3 seeds.
+- `resnet50 - resnet18`: all 95% CIs cross 0 (Acc `+0.0043`, ECE `-0.0045`, AURC `-0.0011`, Error AUROC `+0.0171`).
+- `efficientnet_b0 - resnet18`: Error AUROC `-0.0679 [-0.1246, -0.0077]` (sig. worse).
+- `resnet50 - efficientnet_b0`: AURC `-0.0036 [-0.0097, -0.0002]` & Error AUROC `+0.0851 [+0.0188, +0.1568]` (sig. better).
+- Phase 1 DOCX untouched; no BraTS yet.
 
 ## Exact next action
-1. Check `kaggle kernels status armenaslikyan/doubtnet-resnet50-main` and `kaggle kernels status armenaslikyan/doubtnet-efficientnet-b0` until both are `COMPLETE`.
-2. Download `doubtnet_gpu_artifacts.zip` from each into `results/runs/resnet50_main/` and `results/runs/efficientnet_b0/`.
-3. Compare ResNet-18 vs. ResNet-50 vs. EfficientNet-B0.
+- Push `src/data/prepare_brats.py` & `results/tables/backbone_paired_bootstrap_95ci.json`, then run BraTS GLI/MEN extraction on Kaggle using `SYNAPSE_AUTH_TOKEN` secret.
 
 ## Last commit hash
-- `b081945`
+- `b28e967`

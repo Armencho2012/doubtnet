@@ -13,6 +13,7 @@ Read this file at the start of every session before making changes.
   - `DoubtNet_2_Training_Plan_hy.pdf` (data, models, uncertainty, 12-step plan)
   - `DoubtNet_3_Problems_and_Solutions_hy.pdf` (known pitfalls and decisions)
 - **Team context:** High-school students who know Python and are learning PyTorch. Explain code simply so they can defend it to judges. Respond in the language the user writes in.
+- **Reply style (token budget):** Keep replies under 10 lines, no recaps, no full file dumps. Always update `CHECKPOINT.md` and report failures.
 
 ## Non-Negotiable Project Rules
 
