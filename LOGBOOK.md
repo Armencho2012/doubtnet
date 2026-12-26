@@ -352,3 +352,13 @@ Next:
 
 **Next:**
 - Check `kaggle kernels status` for both kernels in the morning, download `doubtnet_gpu_artifacts.zip` outputs, and compare against ResNet-18.
+
+## 2026-12-26, Codex — BraTS Kernel Monitor Check
+
+**Done:** Checked `kaggle kernels status armenaslikyan/doubtnet-brats-eval` and its saved logs; corrected the checkpoint and plan to reflect the completed three-backbone runs and current external-evaluation state.
+
+**Result:** Kernel status is `RUNNING`; Kaggle reports no saved log while it is queued or running. No external evaluation artifacts were available to download or analyze.
+
+**Problems:** BraTS recall, leakage results, and generalization gaps remain unknown until the kernel completes.
+
+**Next:** Recheck status; after completion, download and inspect the two requested JSON outputs, then update results and report only verified metrics.

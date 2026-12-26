@@ -22,8 +22,8 @@ Allowed statuses: `todo` | `doing` | `done` | `blocked`.
 | 3 | BraTS 2023 GLI & MEN: Synapse access, T1c slices (3 planes), preprocessing | blocked | Waiting for ISEF approval & Synapse access |
 | 4 | Leakage check: perceptual hash (`imagehash`) Figshare ↔ BraTS | blocked | Depends on Steps 2 & 3 |
 | 5 | Baseline ResNet-18, overfit sanity check on small subset | done | Trained 3 seeds (`42, 123, 2027`) on Kaggle Tesla T4 (`armenaslikyan/doubtnet-resnet18-baseline` v4). Deep Ensemble: `96.52%` Acc, `0.9604` Macro-F1, `0.0195` ECE. |
-| 6 | ResNet-50 (and EfficientNet-B0 comparison), 3+ seeds, internal test | blocked | Depends on Step 5 |
-| 7 | External test on BraTS-GLI & BraTS-MEN, measure generalization gap | blocked | Depends on Steps 3, 4, 6 |
+| 6 | ResNet-50 (and EfficientNet-B0 comparison), 3+ seeds, internal test | done | Three-seed Kaggle runs completed for ResNet-18, ResNet-50, and EfficientNet-B0; all 9 weights were verified locally. Deep Ensemble accuracy: 0.9652, 0.9696, and 0.9696, respectively. |
+| 7 | External test on BraTS-GLI & BraTS-MEN, measure generalization gap | doing | Kaggle kernel `armenaslikyan/doubtnet-brats-eval` is running (checked 2026-12-26); no saved log or output artifacts are available yet. External results remain pending. |
 | 8 | Gap reduction and ablations (normalization, augmentation, domain adaptation) | blocked | Depends on Step 7 |
 | 9 | Uncertainty: temperature scaling, MC Dropout (BN in eval), Deep Ensembles (5 models) | done | Evaluated on Figshare internal test (3-seed ResNet-18): Deep Ensemble ECE `0.0195`, AURC `0.0031`; Deep Ensemble+TS Error AUROC `0.9409`. |
 | 10 | Explainability: Grad-CAM inside tumor mask + tumor masking/deletion test | done | Grad-CAM++ & mask deletion run on 6 gallery samples (`pointing_game_mean=0.0335`, `mask_deletion_drop_mean=-0.0032` — honest shortcut-learning warning). |
