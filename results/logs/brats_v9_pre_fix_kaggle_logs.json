@@ -1,0 +1,64 @@
+[{"stream_name":"stderr","time":3.708960905,"data":"Cloning into '/kaggle/working/doubtnet'...\n"}
+,{"stream_name":"stderr","time":16.254803769,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":16.254838556,"data":"google-adk 2.7.1 requires opentelemetry-api\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-api 1.46.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":16.2548444,"data":"google-adk 2.7.1 requires opentelemetry-sdk\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-sdk 1.46.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":35.284142823,"data":"Synapse login OK.\n"}
+,{"stream_name":"stdout","time":37.143840889,"data":"=== Downloading \u0026 extracting glioma (syn51514132) ===\n"}
+,{"stream_name":"stderr","time":37.144387691,"data":"[WARNING] /kaggle/src/script.py:54: DeprecationWarning: Call to deprecated method get. (To be removed in 5.0.0. Use `from synapseclient.operations import get` instead.) -- Deprecated since version 4.11.0.\n"}
+,{"stream_name":"stderr","time":37.144409063,"data":"  ent = syn.get(syn_id, downloadLocation=str(tmp_dl))\n"}
+,{"stream_name":"stderr","time":37.144414617,"data":"\n"}
+,{"stream_name":"stdout","time":199.760678121,"data":"[syn51514132]: Downloaded to /kaggle/working/brats_tmp/ASNR-MICCAI-BraTS2023-GLI-Challenge-TrainingData.zip\n"}
+,{"stream_name":"stdout","time":199.834790668,"data":"Extracting 2502 t1c/seg files from ASNR-MICCAI-BraTS2023-GLI-Challenge-TrainingData.zip...\n"}
+,{"stream_name":"stdout","time":1355.544086756,"data":"Done glioma: 7506 slices extracted, temp NIfTI deleted.\n"}
+,{"stream_name":"stdout","time":1355.544356855,"data":"=== Downloading \u0026 extracting meningioma (syn51514055) ===\n"}
+,{"stream_name":"stderr","time":1355.546324626,"data":"[WARNING] /kaggle/src/script.py:54: DeprecationWarning: Call to deprecated method get. (To be removed in 5.0.0. Use `from synapseclient.operations import get` instead.) -- Deprecated since version 4.11.0.\n"}
+,{"stream_name":"stderr","time":1355.546370749,"data":"  ent = syn.get(syn_id, downloadLocation=str(tmp_dl))\n"}
+,{"stream_name":"stderr","time":1355.546403059,"data":"\n"}
+,{"stream_name":"stdout","time":1664.86082841,"data":"[syn51514055]: Downloaded to /kaggle/working/brats_tmp/ASNR-MICCAI-BraTS2023-MEN-Challenge-TrainingData.zip\n"}
+,{"stream_name":"stdout","time":1664.912859821,"data":"Extracting 2000 t1c/seg files from ASNR-MICCAI-BraTS2023-MEN-Challenge-TrainingData.zip...\n"}
+,{"stream_name":"stderr","time":1668.684136292,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1668.685209745,"data":"  File \"/kaggle/src/script.py\", line 61, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1668.685349243,"data":"    zf.extractall(extract_dir, members=members)\n"}
+,{"stream_name":"stderr","time":1668.68535844,"data":"    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1668.68536352,"data":"  File \"/usr/lib/python3.13/zipfile/__init__.py\", line 1832, in extractall\n"}
+,{"stream_name":"stderr","time":1668.685368821,"data":"    self._extract_member(zipinfo, path, pwd)\n"}
+,{"stream_name":"stderr","time":1668.685372987,"data":"    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1668.685377112,"data":"  File \"/usr/lib/python3.13/zipfile/__init__.py\", line 1904, in _extract_member\n"}
+,{"stream_name":"stderr","time":1668.68538166,"data":"    shutil.copyfileobj(source, target)\n"}
+,{"stream_name":"stderr","time":1668.685385907,"data":"    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1668.685390285,"data":"  File \"/usr/lib/python3.13/shutil.py\", line 204, in copyfileobj\n"}
+,{"stream_name":"stderr","time":1668.68541851,"data":"    fdst_write(buf)\n"}
+,{"stream_name":"stderr","time":1668.685422714,"data":"    ~~~~~~~~~~^^^^^\n"}
+,{"stream_name":"stderr","time":1668.685426036,"data":"OSError: [Errno 28] No space left on device\n"}
+,{"stream_name":"stderr","time":1674.878961938,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1674.879005783,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1675.34679822,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1675.346835796,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1677.069792732,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1678.7443959,"data":"[NbConvertApp] Writing 292882 bytes to __results__.html\n"}
+,{"stream_name":"stderr","time":1678.748487196,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1678.749923198,"data":"  File \"/usr/local/bin/jupyter-nbconvert\", line 10, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1678.749969271,"data":"    sys.exit(main())\n"}
+,{"stream_name":"stderr","time":1678.749975418,"data":"             ~~~~^^\n"}
+,{"stream_name":"stderr","time":1678.749979712,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jupyter_core/application.py\", line 284, in launch_instance\n"}
+,{"stream_name":"stderr","time":1678.749984472,"data":"    super().launch_instance(argv=argv, **kwargs)\n"}
+,{"stream_name":"stderr","time":1678.749988791,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1678.749993032,"data":"  File \"/usr/local/lib/python3.13/dist-packages/traitlets/config/application.py\", line 1080, in launch_instance\n"}
+,{"stream_name":"stderr","time":1678.749998007,"data":"    app.start()\n"}
+,{"stream_name":"stderr","time":1678.750001999,"data":"    ~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":1678.750006021,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 369, in start\n"}
+,{"stream_name":"stderr","time":1678.750010968,"data":"    self.convert_notebooks()\n"}
+,{"stream_name":"stderr","time":1678.750015327,"data":"    ~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":1678.750019635,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 541, in convert_notebooks\n"}
+,{"stream_name":"stderr","time":1678.75002412,"data":"    self.convert_single_notebook(notebook_filename)\n"}
+,{"stream_name":"stderr","time":1678.750028695,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1678.750032912,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 507, in convert_single_notebook\n"}
+,{"stream_name":"stderr","time":1678.750037272,"data":"    write_results = self.write_single_notebook(output, resources)\n"}
+,{"stream_name":"stderr","time":1678.750041549,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 467, in write_single_notebook\n"}
+,{"stream_name":"stderr","time":1678.750046322,"data":"    write_results = self.writer.write(\n"}
+,{"stream_name":"stderr","time":1678.750050512,"data":"        output, resources, notebook_name=notebook_name)\n"}
+,{"stream_name":"stderr","time":1678.750054414,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/writers/files.py\", line 129, in write\n"}
+,{"stream_name":"stderr","time":1678.750105773,"data":"    f.write(output)\n"}
+,{"stream_name":"stderr","time":1678.750110158,"data":"    ~~~~~~~^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1678.750114138,"data":"OSError: [Errno 28] No space left on device\n"}
+]

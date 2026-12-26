@@ -5,7 +5,7 @@
 - Agent / model: Antigravity / Gemini Hydrogen (Low)
 
 ## Current step
-- Step 7 (`blocked`): Kaggle v12 completed with GPU disabled. The user supplied the complete 3-backbone summary; it is being saved as pre-fix/provisional because NIfTI orientation remains unverified.
+- Step 7 (`blocked`): Kaggle v9 failure logs and summary are saved as pre-fix. No BraTS NIfTI or Figshare sample images are present locally, so the requested orientation grid cannot be generated without approved data access.
 
 ## Done and verified
 - Step 6 (`done`): `resnet18_baseline`, `resnet50_main`, `efficientnet_b0` trained (3 seeds each) on Kaggle GPU; all 9 `best.pt` weights verified locally; paired backbone bootstrap CIs in `results/tables/backbone_paired_bootstrap_95ci.json`.
@@ -13,9 +13,9 @@
 - `armenaslikyan/doubtnet-brats-eval` pushed on CPU with `SYNAPSE_AUTH_TOKEN` secret.
 
 ## Exact next action
-1. Save the provided v12 metric table as a pre-fix artifact and update PLAN.md / LOGBOOK.md.
-2. Confirm ISEF approval before any new BraTS data access. Then generate a 5+5 Figshare/BraTS orientation-and-mask grid across axial/coronal/sagittal planes for review.
-3. Only after review approval, fix orientation and extend evaluation with per-seed predictions, val-fitted TS, MC Dropout, and patient-level CIs; never tune on the external test.
+1. Confirm ISEF/SRC approval for BraTS data access, or have the user provide approved local sample files; no dataset downloads until then.
+2. Generate a CPU-only 5-GLI + 5-MEN, three-plane image/mask comparison beside Figshare, with raw and proposed canonical orientation side by side.
+3. Stop for the user's review before changing the production orientation code. No training or full evaluation.
 
 ## Last commit hash
-- `0c25dbb`
+- `9c1abb6`

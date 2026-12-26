@@ -412,3 +412,13 @@ Next:
 **Problems:** Results remain provisional until the NIfTI orientation is checked against Figshare.
 
 **Next:** Confirm ISEF/SRC approval before any new BraTS data access. Prepare the 5+5 visual orientation and mask audit, then pause for user review before changing orientation or rerunning evaluation.
+
+## 2026-12-26, Codex — Archived Kaggle v9 Pre-Fix Failure
+
+**Done:** Retrieved and saved the full Kaggle v9 log to `results/logs/brats_v9_pre_fix_kaggle_logs.json`; saved a failure summary in `results/tables/brats_v9_pre_fix_summary.json` and `.md`.
+
+**Result:** v9 ended `ERROR` after about 28 minutes. It prepared 7,506 GLI slices, then failed during MEN archive extraction with `OSError: [Errno 28] No space left on device`. Model evaluation never started, so v9 has no metrics. The later notebook HTML write also failed from full disk.
+
+**Problems:** The repository contains no BraTS NIfTI/sample images and no Figshare sample images, so a 5+5 orientation/mask grid cannot be produced from available local assets. Downloading new data is gated on ISEF/SRC approval.
+
+**Next:** After approval or user-provided approved samples, make the CPU-only raw-versus-canonical orientation grid and stop for user review before code changes. No training or full evaluation.

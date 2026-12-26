@@ -1,0 +1,18 @@
+{
+  "status": "pre-fix failed run",
+  "kernel": "armenaslikyan/doubtnet-brats-eval",
+  "kernel_version": 9,
+  "kaggle_status": "ERROR",
+  "gpu_enabled": false,
+  "runtime_seconds": 1678.75,
+  "orientation_verified": false,
+  "glioma_slices_prepared": 7506,
+  "meningioma_archive_downloaded": true,
+  "meningioma_extraction_completed": false,
+  "evaluation_started": false,
+  "metrics": null,
+  "failure": "OSError: [Errno 28] No space left on device during MEN archive extraction",
+  "secondary_failure": "Notebook HTML output write also failed because the disk was full",
+  "raw_kaggle_log": "results/logs/brats_v9_pre_fix_kaggle_logs.json",
+  "note": "No BraTS model metrics were produced by v9. Keep this failed run as pre-fix history; do not infer performance from its 7,506 prepared glioma slices."
+}
