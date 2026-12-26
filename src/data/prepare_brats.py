@@ -12,10 +12,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
+import tempfile
+import zipfile
 from pathlib import Path
+from pathlib import PurePosixPath
 from typing import Any, Dict, List, Sequence
 
-import imagehash
 import numpy as np
 import pandas as pd
 from PIL import Image
@@ -40,6 +43,7 @@ def _extract_case_slices(
     min_tumor_pixels: int = 25,
     max_slices_per_plane: int = 3,
     planes: Sequence[str] = PLANES,
+    save_masks: bool = True,
 ) -> List[Dict[str, Any]]:
     """Extract top tumor-containing T1c slices per plane from one 3D NIfTI case."""
     import nibabel as nib  # imported lazily so local CPU env doesn't require nibabel
@@ -76,13 +80,14 @@ def _extract_case_slices(
             img_rel = f"images/{stem}.png"
             mask_rel = f"masks/{stem}_mask.png"
             Image.fromarray(img_lb_u8, mode="L").save(out_dir / img_rel)
-            Image.fromarray(mask_lb * 255, mode="L").save(out_dir / mask_rel)
+            if save_masks:
+                Image.fromarray(mask_lb * 255, mode="L").save(out_dir / mask_rel)
 
             md5_hex, phash_hex = compute_image_hashes(img_u8)
             rows.append(
                 {
                     "image": img_rel,
-                    "mask_path": mask_rel,
+                    "mask_path": mask_rel if save_masks else "",
                     "label": label,
                     "pid": case_id,
                     "plane": plane,
@@ -106,18 +111,28 @@ def check_figshare_brats_leakage(
     fig_md5 = set(fig_df["md5"].astype(str))
     exact_overlap = brats_df[brats_df["md5"].astype(str).isin(fig_md5)]
 
-    fig_hashes = [imagehash.hex_to_hash(h) for h in fig_df["phash"]]
-    brats_hashes = [imagehash.hex_to_hash(h) for h in brats_df["phash"]]
+    fig_values = np.fromiter((int(str(h), 16) for h in fig_df["phash"]), dtype=np.uint64)
+    brats_values = np.fromiter((int(str(h), 16) for h in brats_df["phash"]), dtype=np.uint64)
+    bit_count = np.fromiter((i.bit_count() for i in range(256)), dtype=np.uint8)
+    near_match_count = 0
     near_matches: List[Dict[str, Any]] = []
-    for bi, bh in enumerate(brats_hashes):
-        for fi, fh in enumerate(fig_hashes):
-            dist = int(bh - fh)
-            if dist <= max_phash_distance:
+    fig_images = fig_df["image"].astype(str).to_numpy()
+    brats_images = brats_df["image"].astype(str).to_numpy()
+    # Compare in small vectorized blocks: much faster than tens of millions of
+    # Python-level imagehash subtraction calls, with bounded temporary memory.
+    block_size = 128
+    for start in range(0, len(brats_values), block_size):
+        stop = min(start + block_size, len(brats_values))
+        xor = np.bitwise_xor(brats_values[start:stop, None], fig_values[None, :])
+        distances = bit_count[xor.view(np.uint8).reshape(stop - start, len(fig_values), 8)].sum(axis=2)
+        for bi, fi in np.argwhere(distances <= max_phash_distance):
+            near_match_count += 1
+            if len(near_matches) < 200:
                 near_matches.append(
                     {
-                        "brats_image": str(brats_df.iloc[bi]["image"]),
-                        "figshare_image": str(fig_df.iloc[fi]["image"]),
-                        "phash_distance": dist,
+                        "brats_image": str(brats_images[start + int(bi)]),
+                        "figshare_image": str(fig_images[int(fi)]),
+                        "phash_distance": int(distances[bi, fi]),
                     }
                 )
 
@@ -125,7 +140,7 @@ def check_figshare_brats_leakage(
         "figshare_count": int(len(fig_df)),
         "brats_count": int(len(brats_df)),
         "exact_md5_overlaps": int(len(exact_overlap)),
-        "near_phash_overlaps": int(len(near_matches)),
+        "near_phash_overlaps": near_match_count,
         "max_phash_distance": max_phash_distance,
         "matches": near_matches[:200],
     }
@@ -171,6 +186,84 @@ def prepare_brats_dir(
     out_dir.mkdir(parents=True, exist_ok=True)
     meta_path = out_dir / f"brats_{label}_metadata.csv"
     df.to_csv(meta_path, index=False)
+    return df
+
+
+def prepare_brats_zip(
+    zip_path: Path,
+    label: str,
+    out_dir: Path,
+    target_size: int = 224,
+    max_slices_per_plane: int = 3,
+) -> pd.DataFrame:
+    """Process one case at a time from a BraTS archive to cap temporary disk use.
+
+    The outer archive stays in place, but only one case's T1c and segmentation
+    files are expanded at once. This avoids extracting thousands of NIfTI files
+    beside already-prepared PNG slices on disk-limited Kaggle workers.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "images").mkdir(parents=True, exist_ok=True)
+    (out_dir / "masks").mkdir(parents=True, exist_ok=True)
+
+    case_files: Dict[str, Dict[str, str]] = {}
+    with zipfile.ZipFile(zip_path) as archive:
+        for member in archive.namelist():
+            if member.endswith("/"):
+                continue
+            filename = PurePosixPath(member).name.lower()
+            kind = None
+            if filename.endswith(("t1c.nii.gz", "t1c.nii")):
+                kind = "t1c"
+            elif filename.endswith(("seg.nii.gz", "seg.nii")):
+                kind = "seg"
+            if kind is not None:
+                case_key = str(PurePosixPath(member).parent)
+                case_files.setdefault(case_key, {})[kind] = member
+
+        complete_cases = [
+            (case_key, files)
+            for case_key, files in sorted(case_files.items())
+            if "t1c" in files and "seg" in files
+        ]
+        if not complete_cases:
+            raise ValueError(f"No paired T1c/seg cases found in {zip_path}")
+
+        rows: List[Dict[str, Any]] = []
+        with tempfile.TemporaryDirectory(prefix=f"brats_{label}_", dir=out_dir.parent) as temp_name:
+            temp_root = Path(temp_name)
+            for case_index, (case_key, files) in enumerate(complete_cases, start=1):
+                case_id = PurePosixPath(case_key).name
+                case_tmp = temp_root / f"case_{case_index:05d}"
+                case_tmp.mkdir()
+                paths: Dict[str, Path] = {}
+                for kind in ("t1c", "seg"):
+                    member = files[kind]
+                    case_file = case_tmp / PurePosixPath(member).name
+                    with archive.open(member) as source, case_file.open("wb") as destination:
+                        shutil.copyfileobj(source, destination, length=1024 * 1024)
+                    paths[kind] = case_file
+
+                rows.extend(
+                    _extract_case_slices(
+                        t1c_path=paths["t1c"],
+                        seg_path=paths["seg"],
+                        label=label,
+                        case_id=case_id,
+                        out_dir=out_dir,
+                        target_size=target_size,
+                        max_slices_per_plane=max_slices_per_plane,
+                        save_masks=False,
+                    )
+                )
+                shutil.rmtree(case_tmp)
+                if case_index % 50 == 0 or case_index == len(complete_cases):
+                    print(f"{label}: processed {case_index}/{len(complete_cases)} cases")
+
+    df = pd.DataFrame(rows)
+    if df.empty:
+        raise ValueError(f"No tumor-containing slices extracted from {zip_path}")
+    df.to_csv(out_dir / f"brats_{label}_metadata.csv", index=False)
     return df
 
 

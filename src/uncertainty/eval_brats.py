@@ -46,24 +46,38 @@ def evaluate_backbone_on_brats(
         raise ValueError(f"Empty BraTS metadata: {brats_meta_csv}")
 
     labels = np.array([CLASS_TO_ID[str(lbl)] for lbl in df["label"]], dtype=np.int64)
-    tensors = []
-    for img_rel in df["image"]:
-        with Image.open(brats_data_root / str(img_rel)) as im:
-            tensors.append(slice_to_tensor(np.asarray(im.convert("L"), dtype=np.float32), target_size=image_size))
-    x_all = torch.stack(tensors, dim=0)
-
-    member_probs = []
+    batch_size = 64
+    logits_by_seed = [np.empty((len(df), len(CLASS_NAMES)), dtype=np.float32) for _ in seeds]
+    models = []
     for s in seeds:
         cp = run_root / f"seed_{s}" / "checkpoints" / "best.pt"
         model = build_model(backbone=backbone, num_classes=len(CLASS_NAMES), dropout_p=0.3, pretrained=False).to(device)
         state = torch.load(cp, map_location=device, weights_only=False)
         model.load_state_dict(state["model_state_dict"])
         model.eval()
-        logits_parts = []
-        for start in range(0, len(x_all), 64):
-            xb = x_all[start : start + 64].to(device, non_blocking=True)
-            logits_parts.append(model(xb).detach().cpu().numpy())
-        member_probs.append(softmax_np(np.concatenate(logits_parts, axis=0), temperature=1.0))
+        models.append(model)
+
+    # Load only one image batch at a time. A full 3D external cohort can contain
+    # tens of thousands of PNG slices and should not be stacked in host RAM.
+    image_paths = df["image"].astype(str).tolist()
+    for start in range(0, len(image_paths), batch_size):
+        stop = min(start + batch_size, len(image_paths))
+        tensors = []
+        for img_rel in image_paths[start:stop]:
+            with Image.open(brats_data_root / img_rel) as im:
+                tensors.append(
+                    slice_to_tensor(
+                        np.asarray(im.convert("L"), dtype=np.float32), target_size=image_size
+                    )
+                )
+        xb = torch.stack(tensors, dim=0).to(device, non_blocking=True)
+        for logits, model in zip(logits_by_seed, models):
+            logits[start:stop] = model(xb).detach().cpu().numpy()
+        if stop == len(image_paths) or (start // batch_size + 1) % 25 == 0:
+            print(f"{backbone}: inferred {stop}/{len(image_paths)} slices")
+
+    member_probs = [softmax_np(logits, temperature=1.0) for logits in logits_by_seed]
+    del models
 
     decomp = uncertainty_decomposition(np.stack(member_probs, axis=0))
     probs = decomp["mean_probs"]
