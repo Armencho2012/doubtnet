@@ -518,3 +518,13 @@ Next:
 **Problems:** None observed in the audit outputs. Visual assessment is limited to the 10 displayed cases.
 
 **Next:** Stop for user review of `results/figures/brats_orientation_audit_v14.png`; wait for approval before changing orientation preprocessing or running external evaluation.
+
+## 2026-12-27, Codex — Corrected BraTS Orientation Preview
+
+**Done:** Updated the Kaggle CPU audit script to pin the same 10 v14 BraTS cases and Figshare references, then apply canonical RAS, `np.rot90(k=1)` to each plane slice and mask, and `np.fliplr` to sagittal slices and masks. Published Kaggle versions 15 and 16 for the requested audit.
+
+**Result:** Both Kaggle versions failed before Synapse access because `UserSecretsClient` received HTTP 400. Saved both failed logs. Created `results/figures/brats_orientation_audit_v14_corrected_preview.png` by applying the specified transforms to the already-rendered v14 canonical panels, preserving image/mask alignment and exact cases. No training, model evaluation, or production preprocessing change.
+
+**Problems:** Raw NIfTI volumes were not reread for the corrected preview; Kaggle secrets service blocked both reruns.
+
+**Next:** Stop for user review of the corrected preview. If raw-volume confirmation is needed, restore Kaggle secret access before rerunning the CPU audit.

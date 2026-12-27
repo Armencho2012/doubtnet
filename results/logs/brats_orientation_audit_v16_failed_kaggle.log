@@ -1,0 +1,45 @@
+[{"stream_name":"stderr","time":10.875599071,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":10.875651147,"data":"google-adk 2.7.1 requires opentelemetry-api\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-api 1.46.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":10.875656781,"data":"google-adk 2.7.1 requires opentelemetry-sdk\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-sdk 1.46.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":18.148563024,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":18.149645156,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kaggle_web_client.py\", line 46, in make_post_request\n"}
+,{"stream_name":"stderr","time":18.149676114,"data":"    with urllib.request.urlopen(req, timeout=timeout) as response:\n"}
+,{"stream_name":"stderr","time":18.149681465,"data":"         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18.149685784,"data":"  File \"/usr/lib/python3.13/urllib/request.py\", line 189, in urlopen\n"}
+,{"stream_name":"stderr","time":18.149689987,"data":"    return opener.open(url, data, timeout)\n"}
+,{"stream_name":"stderr","time":18.149693755,"data":"           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18.149697602,"data":"  File \"/usr/lib/python3.13/urllib/request.py\", line 495, in open\n"}
+,{"stream_name":"stderr","time":18.149701456,"data":"    response = meth(req, response)\n"}
+,{"stream_name":"stderr","time":18.14970504,"data":"  File \"/usr/lib/python3.13/urllib/request.py\", line 604, in http_response\n"}
+,{"stream_name":"stderr","time":18.149708335,"data":"    response = self.parent.error(\n"}
+,{"stream_name":"stderr","time":18.149711842,"data":"        'http', request, response, code, msg, hdrs)\n"}
+,{"stream_name":"stderr","time":18.149716161,"data":"  File \"/usr/lib/python3.13/urllib/request.py\", line 533, in error\n"}
+,{"stream_name":"stderr","time":18.149720922,"data":"    return self._call_chain(*args)\n"}
+,{"stream_name":"stderr","time":18.149724391,"data":"           ~~~~~~~~~~~~~~~~^^^^^^^\n"}
+,{"stream_name":"stderr","time":18.14972802,"data":"  File \"/usr/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n"}
+,{"stream_name":"stderr","time":18.149731552,"data":"    result = func(*args)\n"}
+,{"stream_name":"stderr","time":18.149734795,"data":"  File \"/usr/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n"}
+,{"stream_name":"stderr","time":18.149738231,"data":"    raise HTTPError(req.full_url, code, msg, hdrs, fp)\n"}
+,{"stream_name":"stderr","time":18.149741774,"data":"urllib.error.HTTPError: HTTP Error 400: Bad Request\n"}
+,{"stream_name":"stderr","time":18.149749936,"data":"\n"}
+,{"stream_name":"stderr","time":18.149753974,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":18.149757937,"data":"\n"}
+,{"stream_name":"stderr","time":18.149761631,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":18.150417818,"data":"  File \"/kaggle/src/script.py\", line 301, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":18.150443037,"data":"    main()\n"}
+,{"stream_name":"stderr","time":18.150448189,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":18.150452408,"data":"  File \"/kaggle/src/script.py\", line 217, in main\n"}
+,{"stream_name":"stderr","time":18.150456607,"data":"    token = UserSecretsClient().get_secret(\"SYNAPSE_AUTH_TOKEN\")\n"}
+,{"stream_name":"stderr","time":18.150460977,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kaggle_secrets.py\", line 64, in get_secret\n"}
+,{"stream_name":"stderr","time":18.150478134,"data":"    response_json = self.web_client.make_post_request(request_body, self.GET_USER_SECRET_BY_LABEL_ENDPOINT)\n"}
+,{"stream_name":"stderr","time":18.15048123,"data":"  File \"/usr/local/lib/python3.13/dist-packages/kaggle_web_client.py\", line 58, in make_post_request\n"}
+,{"stream_name":"stderr","time":18.150483847,"data":"    raise ConnectionError(\n"}
+,{"stream_name":"stderr","time":18.150486234,"data":"        'Connection error trying to communicate with service.') from e\n"}
+,{"stream_name":"stderr","time":18.150488647,"data":"ConnectionError: Connection error trying to communicate with service.\n"}
+,{"stream_name":"stderr","time":21.294462303,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":21.294502066,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":21.650803913,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":21.650835628,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":22.855422352,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":24.269711359,"data":"[NbConvertApp] Writing 337175 bytes to __results__.html\n"}
+]

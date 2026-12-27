@@ -30,6 +30,22 @@ INPUT_DIR = Path("/kaggle/input")
 LABELS = ("glioma", "meningioma")
 DISPLAY_PLANES = (("axial", 2), ("coronal", 1), ("sagittal", 0))
 TARGET_CASES = 5
+EXPECTED_CASES = {
+    "glioma": (
+        ("BraTS-GLI-00000-000", "images/glioma_88670_792_2856.png"),
+        ("BraTS-GLI-00002-000", "images/glioma_MR029209G_2216_1449.png"),
+        ("BraTS-GLI-00003-000", "images/glioma_MR040240_2196_1429.png"),
+        ("BraTS-GLI-00005-000", "images/glioma_MR048294_1841_1074.png"),
+        ("BraTS-GLI-00006-000", "images/glioma_MR048944_1862_1095.png"),
+    ),
+    "meningioma": (
+        ("BraTS-MEN-00004-000", "images/meningioma_100360_1_0000.png"),
+        ("BraTS-MEN-00008-000", "images/meningioma_103673_254_0172.png"),
+        ("BraTS-MEN-00010-000", "images/meningioma_104695_514_0461.png"),
+        ("BraTS-MEN-00012-000", "images/meningioma_106665_299_0221.png"),
+        ("BraTS-MEN-00016-000", "images/meningioma_106720_304_0228.png"),
+    ),
+}
 
 
 def find_figshare_metadata() -> Path:
@@ -56,22 +72,13 @@ def locate_figshare_file(meta_path: Path, relative_path: str) -> Path:
     raise FileNotFoundError(f"Figshare sample file is missing: {relative_path}")
 
 
-def sample_figshare_rows(meta_path: Path) -> dict[str, list[dict[str, str]]]:
+def pinned_figshare_row(meta_path: Path, image_path: str) -> dict[str, str]:
     frame = pd.read_csv(meta_path)
     frame["mask_path"] = frame["mask_path"].fillna("").astype(str)
-    frame = frame[frame["mask_path"].str.len() > 0].copy()
-    samples = {}
-    for label in LABELS:
-        eligible = (
-            frame[frame["label"] == label]
-            .sort_values(["pid", "image"])
-            .drop_duplicates("pid", keep="first")
-        )
-        if len(eligible) < TARGET_CASES:
-            raise ValueError(f"Need 5 Figshare patients with masks for {label}; found {len(eligible)}")
-        chosen = eligible.sample(n=TARGET_CASES, random_state=42).sort_values(["pid", "image"])
-        samples[label] = chosen[["pid", "image", "mask_path"]].to_dict("records")
-    return samples
+    matches = frame[(frame["image"] == image_path) & (frame["mask_path"].str.len() > 0)]
+    if len(matches) != 1:
+        raise ValueError(f"Expected exactly one v14 Figshare reference for {image_path}, found {len(matches)}")
+    return matches.iloc[0][["pid", "image", "mask_path"]].to_dict()
 
 
 def paired_members(archive: zipfile.ZipFile) -> list[tuple[str, dict[str, str]]]:
@@ -111,6 +118,18 @@ def largest_tumor_slice(
     areas = mask.sum(axis=reduce_axes)
     index = int(np.argmax(areas))
     return np.take(volume, index, axis=axis), np.take(mask, index, axis=axis), index
+
+
+def orient_display_slice(
+    image_slice: np.ndarray, mask_slice: np.ndarray, plane: str
+) -> tuple[np.ndarray, np.ndarray]:
+    """Apply the requested display rotation identically to image and mask."""
+    image_slice = np.rot90(image_slice, k=1)
+    mask_slice = np.rot90(mask_slice, k=1)
+    if plane == "sagittal":
+        image_slice = np.fliplr(image_slice)
+        mask_slice = np.fliplr(mask_slice)
+    return image_slice, mask_slice
 
 
 def draw_image_mask(ax, image: np.ndarray, mask: np.ndarray, title: str) -> None:
@@ -175,11 +194,9 @@ def draw_brats_case(
 
     draw_figshare_reference(axes[0], meta_path, figshare_row, label)
     for col, (plane, axis) in enumerate(DISPLAY_PLANES, start=1):
-        image_slice, mask_slice, index = largest_tumor_slice(raw_volume, raw_mask, axis)
-        draw_image_mask(axes[col], image_slice, mask_slice, f"Raw {plane} · axis {axis} · {index}")
-    for col, (plane, axis) in enumerate(DISPLAY_PLANES, start=4):
         image_slice, mask_slice, index = largest_tumor_slice(canonical_volume, canonical_mask, axis)
-        draw_image_mask(axes[col], image_slice, mask_slice, f"RAS {plane} · axis {axis} · {index}")
+        image_slice, mask_slice = orient_display_slice(image_slice, mask_slice, plane)
+        draw_image_mask(axes[col], image_slice, mask_slice, f"RAS + rotated {plane} · axis {axis} · {index}")
 
     shutil.rmtree(case_dir, ignore_errors=True)
     return {
@@ -197,26 +214,22 @@ def draw_brats_case(
 
 def main() -> None:
     meta_path = find_figshare_metadata()
-    figshare_samples = sample_figshare_rows(meta_path)
     token = UserSecretsClient().get_secret("SYNAPSE_AUTH_TOKEN")
     syn = synapseclient.Synapse()
     syn.login(authToken=token, silent=True)
 
-    fig, grid = plt.subplots(10, 7, figsize=(22, 29), squeeze=False)
+    fig, grid = plt.subplots(10, 4, figsize=(14, 29), squeeze=False)
     headers = (
         "Figshare reference\nimage + mask",
-        "Current/raw\naxis 2",
-        "Current/raw\naxis 1",
-        "Current/raw\naxis 0",
-        "Proposed RAS\naxial",
-        "Proposed RAS\ncoronal",
-        "Proposed RAS\nsagittal",
+        "BraTS canonical RAS\n+ rot90(k=1) axial",
+        "BraTS canonical RAS\n+ rot90(k=1) coronal",
+        "BraTS canonical RAS\n+ rot90(k=1)\n+ fliplr sagittal",
     )
     for col, header in enumerate(headers):
         grid[0, col].set_title(header, fontsize=10, pad=8)
     fig.suptitle(
-        "Orientation audit: current raw-array views vs proposed canonical RAS\n"
-        "Red outline = tumor mask; no model training or evaluation",
+        "Orientation audit: Figshare references beside proposed corrected BraTS planes\n"
+        "Red outline = tumor mask; v14 case pairs; no model training or evaluation",
         fontsize=14,
         y=0.995,
     )
@@ -230,34 +243,28 @@ def main() -> None:
             entity = syn.get(syn_id, downloadLocation=download_root)
             archive_path = Path(entity.path)
             with zipfile.ZipFile(archive_path) as archive:
-                cases = paired_members(archive)
-                written = 0
-                for case_key, pair in cases:
+                cases = {PurePosixPath(key).name: (key, pair) for key, pair in paired_members(archive)}
+                for written, (expected_case_id, expected_figshare_image) in enumerate(EXPECTED_CASES[label]):
+                    if expected_case_id not in cases:
+                        raise RuntimeError(f"Expected v14 case is missing: {expected_case_id}")
+                    case_key, pair = cases[expected_case_id]
+                    figshare_row = pinned_figshare_row(meta_path, expected_figshare_image)
                     row_idx = row_start + written
-                    try:
-                        audit_row = draw_brats_case(
-                            axes=grid[row_idx],
-                            archive=archive,
-                            case_key=case_key,
-                            pair=pair,
-                            label=label,
-                            figshare_row=figshare_samples[label][written],
-                            meta_path=meta_path,
-                            temp_root=Path(download_root),
-                        )
-                    except ValueError as exc:
-                        print(f"Skipping {case_key}: {exc}", flush=True)
-                        continue
+                    audit_row = draw_brats_case(
+                        axes=grid[row_idx],
+                        archive=archive,
+                        case_key=case_key,
+                        pair=pair,
+                        label=label,
+                        figshare_row=figshare_row,
+                        meta_path=meta_path,
+                        temp_root=Path(download_root),
+                    )
                     grid[row_idx, 0].set_ylabel(
                         f"{label}\n{audit_row['case_id']}", rotation=0, ha="right", va="center", fontsize=8
                     )
                     audit_rows.append(audit_row)
-                    written += 1
-                    print(f"Audited {label} {written}/{TARGET_CASES}: {audit_row['case_id']}", flush=True)
-                    if written == TARGET_CASES:
-                        break
-                if written != TARGET_CASES:
-                    raise RuntimeError(f"Only found {written}/{TARGET_CASES} usable {label} cases")
+                    print(f"Audited {label} {written + 1}/{TARGET_CASES}: {audit_row['case_id']}", flush=True)
             archive_path.unlink(missing_ok=True)
 
     fig.tight_layout(rect=(0.04, 0.01, 1.0, 0.97), h_pad=0.45, w_pad=0.25)
@@ -269,11 +276,12 @@ def main() -> None:
     audit_path.write_text(
         json.dumps(
             {
-                "title": "Current raw axes vs proposed nibabel canonical RAS orientation",
+                "title": "v14 cases: canonical RAS, rot90(k=1) per slice, and sagittal fliplr",
                 "training_performed": False,
                 "model_evaluation_performed": False,
                 "cases_per_class": TARGET_CASES,
                 "planes": [name for name, _ in DISPLAY_PLANES],
+                "display_transform": "nibabel as_closest_canonical; np.rot90(k=1) on each image/mask slice; additional np.fliplr on sagittal image/mask",
                 "mask_overlay": "red contour",
                 "figshare_metadata": str(meta_path),
                 "cases": audit_rows,

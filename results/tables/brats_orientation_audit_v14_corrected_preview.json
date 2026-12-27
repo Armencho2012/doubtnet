@@ -1,0 +1,19 @@
+{
+  "source": "results/figures/brats_orientation_audit_v14.png",
+  "cases": [
+    "BraTS-GLI-00000-000",
+    "BraTS-GLI-00002-000",
+    "BraTS-GLI-00003-000",
+    "BraTS-GLI-00005-000",
+    "BraTS-GLI-00006-000",
+    "BraTS-MEN-00004-000",
+    "BraTS-MEN-00008-000",
+    "BraTS-MEN-00010-000",
+    "BraTS-MEN-00012-000",
+    "BraTS-MEN-00016-000"
+  ],
+  "transform": "canonical RAS view rendered in v14; rotate each full slice+mask display counter-clockwise by 90 degrees (equivalent to np.rot90(k=1)); sagittal display additionally flipped left-right",
+  "training_performed": false,
+  "model_evaluation_performed": false,
+  "note": "Preview reconstructed from the already-rendered v14 panel crops because Kaggle v15/v16 failed before Synapse access; no new NIfTI files were read."
+}
