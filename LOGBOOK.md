@@ -528,3 +528,13 @@ Next:
 **Problems:** Raw NIfTI volumes were not reread for the corrected preview; Kaggle secrets service blocked both reruns.
 
 **Next:** Stop for user review of the corrected preview. If raw-volume confirmation is needed, restore Kaggle secret access before rerunning the CPU audit.
+
+## 2026-12-27, Codex — Approved Orientation and Frozen GPU Evaluation
+
+**Done:** Implemented canonical RAS loading and the approved per-slice transform in `src/data/prepare_brats.py`: image and mask both receive `np.rot90(k=1)`, with `np.fliplr` additionally applied to sagittal slices. Updated the GPU Kaggle kernel to verify the exact same 5 GLI + 5 MEN v14 cases directly from NIfTI, fail before inference on any mismatch, then evaluate the three trained backbones across seeds 42/123/2027.
+
+**Evaluation outputs prepared:** Saved per-seed logits and MC logits; use only saved validation temperatures; run the backbone once per batch and repeat the dropout head for 30 MC passes; compute deep-ensemble results and stratified patient-level 95% bootstrap CIs. New outputs use `postfix` names so v9/v12 pre-fix results remain intact.
+
+**Verification:** Python compilation and diff checks passed. Confirmed all nine local checkpoints load with `weights_only=True` plus narrow NumPy safe globals, and mapped saved validation temperatures using the same lexical seed order as the internal report (`seed_123`, `seed_2027`, `seed_42`). No NIfTI volumes were available locally, so the real 10-case verification is an explicit first gate in the Kaggle script. No training/tuning or GPU inference was run.
+
+**Next:** Push the code; user enables `SYNAPSE_AUTH_TOKEN` in Kaggle and clicks Save Version → Save & Run All. Review/stop if the NIfTI gate reports any mismatch.

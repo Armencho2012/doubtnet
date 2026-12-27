@@ -33,6 +33,55 @@ from src.data.preprocess import (
 PLANES = ("axial", "coronal", "sagittal")
 
 
+def load_canonical_case(t1c_path: Path, seg_path: Path) -> tuple[np.ndarray, np.ndarray, tuple[str, ...], tuple[str, ...]]:
+    """Load a matched T1c/seg pair in canonical RAS voxel orientation."""
+    import nibabel as nib  # imported lazily so local CPU env doesn't require nibabel
+
+    t1_img = nib.load(str(t1c_path))
+    seg_img = nib.load(str(seg_path))
+    if t1_img.shape != seg_img.shape:
+        raise ValueError(f"Shape mismatch: T1c {t1_img.shape} vs seg {seg_img.shape}")
+    if not np.allclose(t1_img.affine, seg_img.affine, atol=1e-5):
+        raise ValueError("T1c/seg affine mismatch")
+
+    raw_codes = tuple(str(code) for code in nib.aff2axcodes(t1_img.affine))
+    canonical_t1 = nib.as_closest_canonical(t1_img)
+    canonical_seg = nib.as_closest_canonical(seg_img)
+    if canonical_t1.shape != canonical_seg.shape:
+        raise ValueError(
+            f"Canonical shape mismatch: T1c {canonical_t1.shape} vs seg {canonical_seg.shape}"
+        )
+    if not np.allclose(canonical_t1.affine, canonical_seg.affine, atol=1e-5):
+        raise ValueError("Canonical T1c/seg affine mismatch")
+
+    volume = np.asarray(canonical_t1.get_fdata(dtype=np.float32), dtype=np.float32)
+    mask = np.asarray(canonical_seg.get_fdata(dtype=np.float32) > 0, dtype=bool)
+    canonical_codes = tuple(str(code) for code in nib.aff2axcodes(canonical_t1.affine))
+    if volume.ndim != 3 or mask.ndim != 3:
+        raise ValueError(f"Expected 3D T1c/seg volumes, got {volume.shape} and {mask.shape}")
+    if not np.isfinite(volume).all():
+        raise ValueError("T1c volume contains non-finite values")
+    return volume, mask, raw_codes, canonical_codes
+
+
+def orient_plane_slice(
+    image_slice: np.ndarray, mask_slice: np.ndarray, plane: str
+) -> tuple[np.ndarray, np.ndarray]:
+    """Rotate each canonical-RAS slice and mask together for display/model input."""
+    if plane not in PLANES:
+        raise ValueError(f"Unsupported plane {plane!r}; expected one of {PLANES}")
+    if image_slice.shape != mask_slice.shape or image_slice.ndim != 2:
+        raise ValueError(
+            f"Image/mask slice mismatch for {plane}: {image_slice.shape} vs {mask_slice.shape}"
+        )
+    image_slice = np.rot90(image_slice, k=1)
+    mask_slice = np.rot90(mask_slice, k=1)
+    if plane == "sagittal":
+        image_slice = np.fliplr(image_slice)
+        mask_slice = np.fliplr(mask_slice)
+    return np.ascontiguousarray(image_slice), np.ascontiguousarray(mask_slice)
+
+
 def _extract_case_slices(
     t1c_path: Path,
     seg_path: Path,
@@ -46,12 +95,10 @@ def _extract_case_slices(
     save_masks: bool = True,
 ) -> List[Dict[str, Any]]:
     """Extract top tumor-containing T1c slices per plane from one 3D NIfTI case."""
-    import nibabel as nib  # imported lazily so local CPU env doesn't require nibabel
-
-    vol = np.asarray(nib.load(str(t1c_path)).get_fdata(), dtype=np.float32)
-    seg = np.asarray(nib.load(str(seg_path)).get_fdata(), dtype=np.uint8) > 0
-    if vol.shape != seg.shape:
-        raise ValueError(f"Shape mismatch for {case_id}: {vol.shape} vs {seg.shape}")
+    try:
+        vol, seg, _, _ = load_canonical_case(t1c_path, seg_path)
+    except ValueError as exc:
+        raise ValueError(f"Invalid NIfTI pair for {case_id}: {exc}") from exc
 
     rows: List[Dict[str, Any]] = []
     for plane in planes:
@@ -63,8 +110,11 @@ def _extract_case_slices(
         # Pick evenly spaced tumor-containing indices prioritized around the largest slice
         ranked = candidates[np.argsort(-areas[candidates])][:max_slices_per_plane]
         for idx in sorted(int(i) for i in ranked):
-            img_2d = np.take(vol, idx, axis=axis)
-            mask_2d = np.take(seg, idx, axis=axis).astype(np.uint8)
+            img_2d, mask_2d = orient_plane_slice(
+                np.take(vol, idx, axis=axis),
+                np.take(seg, idx, axis=axis),
+                plane,
+            )
 
             img_u8 = array_to_uint8(img_2d)
             img_lb = letterbox_pad(

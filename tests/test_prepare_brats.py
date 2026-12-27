@@ -15,9 +15,11 @@ from src.data.prepare_brats import prepare_brats_dir
 class _FakeNiftiImage:
     def __init__(self, arr: np.ndarray) -> None:
         self._arr = arr
+        self.shape = arr.shape
+        self.affine = np.eye(4, dtype=np.float64)
 
-    def get_fdata(self) -> np.ndarray:
-        return self._arr
+    def get_fdata(self, dtype: np.dtype | None = None) -> np.ndarray:
+        return self._arr.astype(dtype) if dtype is not None else self._arr
 
 
 def test_prepare_brats_three_planes_mask_alignment_and_delete(
@@ -37,7 +39,9 @@ def test_prepare_brats_three_planes_mask_alignment_and_delete(
     seg_path.write_bytes(b"fake")
 
     fake_nib = types.SimpleNamespace(
-        load=lambda p: _FakeNiftiImage(seg if "seg" in str(p) else vol)
+        load=lambda p: _FakeNiftiImage(seg if "seg" in str(p) else vol),
+        aff2axcodes=lambda affine: ("R", "A", "S"),
+        as_closest_canonical=lambda image: image,
     )
     monkeypatch.setitem(sys.modules, "nibabel", fake_nib)
 
