@@ -600,3 +600,9 @@ Next:
 **Verification:** Notebook JSON and all six code cells parse. Confirmed `SYNAPSE_AUTH_TOKEN` is read only from Colab Secrets, `RUN_FULL_PIPELINE` defaults to `False`, and no DOCX updater is called. Did not rerun pytest or execute GPU code. The guarded full pipeline trains all three configured backbones across three seeds, then evaluates BraTS.
 
 **Next:** User runs Cells 1–4 on Colab GPU and shares Drive space and smoke output. Keep Cells 5–6 disabled until explicit approval; confirm whether the full run should include all three models or only ResNet-50.
+
+## 2026-12-27, Codex — Add Private Drive Token Fallback to Colab Notebook
+
+**Done:** Added a Cell 6 fallback that reads `SYNAPSE_AUTH_TOKEN` from `/content/drive/MyDrive/DoubtNet/.env` when Colab browser Secrets are unavailable to CLI sessions. Colab Secrets remain preferred. The code prints only whether a token was found; it never prints the token. Updated notebook instructions to keep the Drive file private and outside Git.
+
+**Verification:** Notebook JSON and all six code cells parse. No pytest or GPU smoke was run.
