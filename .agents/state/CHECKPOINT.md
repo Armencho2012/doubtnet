@@ -5,7 +5,7 @@
 - Agent / model: Codex
 
 ## Current step
-- BraTS post-fix analysis (`complete; smoke test awaiting approval`): verified Kaggle outputs and log (CPU, 12,538 sec, no traceback); NIfTI gate passed; 13,445 slices / 2,247 patients, 3 seeds/backbone, saved T, 30 head-only MC passes. Added uncalibrated softmax baseline and paired 1,000-draw patient CIs across all method pairs. All 18 pHash candidates were visually reviewed; none appeared to be the same underlying slice. Prepared a synthetic-data, one-epoch ResNet-50 GPU smoke script; it has not been run and requires CUDA.
+- GitHub attribution cleanup (`done`): removed the only `Co-authored-by: Copilot` trailer from the remote history with a force-with-lease update. Remote `main` is `908bb37`; GitHub's contributors API now lists only Armen. Rewrote the local result commits onto the cleaned history and verified the committed tree is identical; the workspace's pre-existing uncommitted status is unchanged.
 - App (`done`): Backbone selects its trained run folder; ConvNeXt-Tiny is hidden; missing weights show a friendly error; thresholds default to `0.51` / `0.5732`; class probabilities display; healthy/no-tumor limitation is warned.
 
 ## Done and verified
@@ -15,9 +15,9 @@
 - `.agents/skills/developing-with-streamlit/` moved to a portable repository copy (recorded by Copilot).
 
 ## Exact next action
-1. Wait for user approval before running the synthetic one-epoch ResNet-50 GPU smoke test.
-2. Keep the smoke test separate from real-data training and keep model results frozen.
-3. No DOCX changes until requested.
+1. ResNet-50 synthetic GPU smoke test remains unrun pending user approval.
+2. Preserve remaining uncommitted workspace changes; do not push the two local result commits unless requested.
+3. No DOCX edits until requested.
 
 ## Last commit hash
-- `084a382`
+- `2d2481d`

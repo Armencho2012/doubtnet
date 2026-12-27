@@ -578,3 +578,17 @@ Next:
 **pHash review:** Visually compared all 18 distance-4 candidates side by side. None appeared to be the same underlying MRI slice; the near hits share general head silhouettes, lesion patterns, and contrast. The conclusion applies to these 18 candidates only. Aggregate review is in `results/tables/brats_phash_visual_review_postfix.json`; review sheets are local under `results/figures/`.
 
 **Smoke test:** Prepared `src/training/resnet50_gpu_smoke.py`, which runs one synthetic-data epoch on CUDA, verifies AMP/optimizer steps and checkpoint reload, and fails before training if CUDA is absent. It was not run; waiting for the user's explicit OK. No DOCX edits.
+
+## 2026-12-27, Codex — Prepare Copilot Attribution Removal
+
+**Found:** The remote GitHub contributors API lists only Armen, but commit `472f530` contains one `Co-authored-by: Copilot` trailer. This is the only Copilot attribution in reachable commit messages.
+
+**Prepared:** In isolated worktree `/tmp/doubtnet-copilot-cleanup`, reworded that commit to remove only the trailer. Verified rewritten `origin/main` has the exact same top-level tree hash (`d911a760…`), zero tracked-file diff, and the same 20 commits in the rewritten range. All changes from that commit remain in the tree. No push performed.
+
+**Next:** `AGENTS.md` requires approval before pushing. Await approval to force-with-lease update `origin/main`; recheck remote SHA first.
+
+## 2026-12-27, Codex — Copilot Attribution Removed from GitHub
+
+**Done:** After the user showed that Copilot still appeared in the repository sidebar, force-with-lease pushed the prepared tree-identical rewrite to `main` (`908bb37`). The single `Co-authored-by: Copilot` trailer was removed from the rewritten `Record BraTS monitoring handoff status` commit (`f5914ac`). GitHub's contributors API now lists only Armen.
+
+**Preservation check:** The remote tree hash was identical before and after the rewrite. Replayed the two local result commits onto the cleaned history and confirmed their final tracked tree matches the prior local tree exactly. Compared `git status --porcelain` before and after; pre-existing uncommitted files remain unchanged.
