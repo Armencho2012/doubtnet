@@ -466,3 +466,13 @@ Next:
 **Problems:** Kaggle secrets are attached to the established kernel ID; the new audit kernel cannot read that secret.
 
 **Next:** Run the diagnostic script as a CPU-only version of the established kernel ID, which already has the secret; no model training or full evaluation.
+
+## 2026-12-27, Codex — Established-Kernel Secret Failure
+
+**Done:** Pushed and inspected CPU audit kernel v13 under the established `doubtnet-brats-eval` ID; saved its raw logs to `results/logs/brats_orientation_audit_v13_pre_data_access_logs.json`.
+
+**Result:** v13 failed before Synapse login or dataset access because `UserSecretsClient` returned HTTP 400 for `SYNAPSE_AUTH_TOKEN`. No BraTS or Figshare data was downloaded by this attempt.
+
+**Problems:** The secret is unavailable to committed Kaggle runs even under the established kernel ID. The orientation grid was not produced.
+
+**Next:** User must enable the secret for committed kernel runs or provide another approved Synapse access route. Then rerun only the CPU audit, not training or full evaluation.

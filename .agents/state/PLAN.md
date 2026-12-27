@@ -19,7 +19,7 @@ Allowed statuses: `todo` | `doing` | `done` | `blocked`.
 |---|---|---|---|
 | 1 | Environment, repo layout, seeds, logbook, synthetic split & tests | done | CPU-only `.venv` (Python 3.14.4), `pytest` 7/7 passed on synthetic data |
 | 2 | Data: Figshare `.mat` → `metadata.csv`, patient-level PID split, EDA | done | Extracted 3,064 slices / 233 patients (`data/split.csv` + `data/DATA_LOG.md` + `data/subset_10mb/` 9.52 MB). 0 PID overlap; balanced classes via `StratifiedGroupKFold`. *(Check ISEF/SRC date rule before international fair.)* |
-| 3 | BraTS 2023 GLI & MEN: Synapse access, T1c slices (3 planes), preprocessing | doing | Approvals confirmed by user 2026-12-27. Running CPU-only visual orientation audit on 5 GLI + 5 MEN cases; no training or production orientation change. |
+| 3 | BraTS 2023 GLI & MEN: Synapse access, T1c slices (3 planes), preprocessing | blocked | Approvals confirmed by user 2026-12-27. CPU-only audit v13 failed before data access because Kaggle's committed run could not access `SYNAPSE_AUTH_TOKEN`; raw log saved under `results/logs/`. No training or data download occurred. |
 | 4 | Leakage check: perceptual hash (`imagehash`) Figshare ↔ BraTS | blocked | Depends on Steps 2 & 3 |
 | 5 | Baseline ResNet-18, overfit sanity check on small subset | done | Trained 3 seeds (`42, 123, 2027`) on Kaggle Tesla T4 (`armenaslikyan/doubtnet-resnet18-baseline` v4). Deep Ensemble: `96.52%` Acc, `0.9604` Macro-F1, `0.0195` ECE. |
 | 6 | ResNet-50 (and EfficientNet-B0 comparison), 3+ seeds, internal test | done | Three-seed Kaggle runs completed for ResNet-18, ResNet-50, and EfficientNet-B0; all 9 weights were verified locally. Deep Ensemble accuracy: 0.9652, 0.9696, and 0.9696, respectively. |
