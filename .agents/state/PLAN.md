@@ -7,9 +7,9 @@ Allowed statuses: `todo` | `doing` | `done` | `blocked`.
 
 | # | Gate | Status | Notes |
 |---|---|---|---|
-| G1 | Research Plan written in future tense | todo | Must precede actual start date |
-| G2 | Forms 1, 1A, 1B, 2A signed before Actual Start Date | todo | Do not commit signed forms |
-| G3 | Written SRC answer: are BraTS/Synapse "public" data? | todo | Required before BraTS download |
+| G1 | Research Plan written in future tense | todo | The user confirmed approvals on 2026-12-27. Existing logbook says the plan was drafted after experiments, so the required pre-start timing still needs fair/SRC clarification. |
+| G2 | Forms 1, 1A, 1B, 2A signed before Actual Start Date | done | User confirmed all required approvals on 2026-12-27; signed forms remain outside Git. |
+| G3 | Written SRC answer: are BraTS/Synapse "public" data? | done | User confirmed required SRC/ISEF approvals on 2026-12-27. |
 | G4 | Check dataset licenses & terms (Figshare, BraTS) | todo | Record in `data/DATA_LOG.md` |
 | G5 | Confirm national fair deadlines & EUCYS rules | todo | Open question in PDF 3 |
 
@@ -19,11 +19,11 @@ Allowed statuses: `todo` | `doing` | `done` | `blocked`.
 |---|---|---|---|
 | 1 | Environment, repo layout, seeds, logbook, synthetic split & tests | done | CPU-only `.venv` (Python 3.14.4), `pytest` 7/7 passed on synthetic data |
 | 2 | Data: Figshare `.mat` → `metadata.csv`, patient-level PID split, EDA | done | Extracted 3,064 slices / 233 patients (`data/split.csv` + `data/DATA_LOG.md` + `data/subset_10mb/` 9.52 MB). 0 PID overlap; balanced classes via `StratifiedGroupKFold`. *(Check ISEF/SRC date rule before international fair.)* |
-| 3 | BraTS 2023 GLI & MEN: Synapse access, T1c slices (3 planes), preprocessing | blocked | Waiting for ISEF approval & Synapse access |
+| 3 | BraTS 2023 GLI & MEN: Synapse access, T1c slices (3 planes), preprocessing | doing | Approvals confirmed by user 2026-12-27. Running CPU-only visual orientation audit on 5 GLI + 5 MEN cases; no training or production orientation change. |
 | 4 | Leakage check: perceptual hash (`imagehash`) Figshare ↔ BraTS | blocked | Depends on Steps 2 & 3 |
 | 5 | Baseline ResNet-18, overfit sanity check on small subset | done | Trained 3 seeds (`42, 123, 2027`) on Kaggle Tesla T4 (`armenaslikyan/doubtnet-resnet18-baseline` v4). Deep Ensemble: `96.52%` Acc, `0.9604` Macro-F1, `0.0195` ECE. |
 | 6 | ResNet-50 (and EfficientNet-B0 comparison), 3+ seeds, internal test | done | Three-seed Kaggle runs completed for ResNet-18, ResNet-50, and EfficientNet-B0; all 9 weights were verified locally. Deep Ensemble accuracy: 0.9652, 0.9696, and 0.9696, respectively. |
-| 7 | External test on BraTS-GLI & BraTS-MEN, measure generalization gap | blocked | v9 failed before model evaluation from disk exhaustion; its raw logs and failure summary are saved under `results/logs/` and `results/tables/`. v12's user-provided 13,445-slice metrics are separately saved as provisional pre-fix. Orientation is unverified. No NIfTI or Figshare sample images are local; confirm ISEF/SRC approval or receive approved samples before the CPU-only visual audit. |
+| 7 | External test on BraTS-GLI & BraTS-MEN, measure generalization gap | blocked | v9 failed before model evaluation; logs and summary are saved as pre-fix. v12 metrics are also provisional pre-fix. User confirmed approvals on 2026-12-27; a CPU-only 5+5 orientation audit is being prepared. Do not change orientation or rerun the full evaluation until the user reviews the grid. |
 | 8 | Gap reduction and ablations (normalization, augmentation, domain adaptation) | blocked | Depends on Step 7 |
 | 9 | Uncertainty: temperature scaling, MC Dropout (BN in eval), Deep Ensembles (5 models) | done | Evaluated on Figshare internal test (3-seed ResNet-18): Deep Ensemble ECE `0.0195`, AURC `0.0031`; Deep Ensemble+TS Error AUROC `0.9409`. |
 | 10 | Explainability: Grad-CAM inside tumor mask + tumor masking/deletion test | done | Grad-CAM++ & mask deletion run on 6 gallery samples (`pointing_game_mean=0.0335`, `mask_deletion_drop_mean=-0.0032` — honest shortcut-learning warning). |
@@ -42,3 +42,9 @@ Allowed statuses: `todo` | `doing` | `done` | `blocked`.
 ## Layout Note
 
 PDF 2 §9 shows a flat `src/` folder (`prepare_figshare.py`, `models.py`, etc.). This repository follows `README.md` (`src/data`, `src/models`, `src/training`, `src/uncertainty`, `src/explain`, `src/utils`).
+
+## Repository Maintenance
+
+| Date | Task | Status | Notes |
+|---|---|---|---|
+| 2026-12-27 | Share the Streamlit skill across agents | done | Replaced `.claude/skills/developing-with-streamlit` symlink and `.agents/skills/developing-with-streamlit` venv symlink with a portable `.agents/skills/developing-with-streamlit/` copy; removed `.claude/`. |

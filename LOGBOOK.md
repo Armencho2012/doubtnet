@@ -422,3 +422,27 @@ Next:
 **Problems:** The repository contains no BraTS NIfTI/sample images and no Figshare sample images, so a 5+5 orientation/mask grid cannot be produced from available local assets. Downloading new data is gated on ISEF/SRC approval.
 
 **Next:** After approval or user-provided approved samples, make the CPU-only raw-versus-canonical orientation grid and stop for user review before code changes. No training or full evaluation.
+
+## 2026-12-27, Copilot — Shared Agent Skill Move
+
+**Done:** Replaced the `.claude/skills/developing-with-streamlit` and `.agents/skills/developing-with-streamlit` virtualenv symlinks with a portable real directory under `.agents/skills/developing-with-streamlit/`; removed the empty `.claude/` directory.
+
+**Why:** Keep the Streamlit skill available to everyone using the repository without depending on a local `.venv` or a Claude-specific path.
+
+**Result:** `.agents/skills/developing-with-streamlit/SKILL.md` and 96 supporting reference files are present in the repository; `.claude/` no longer exists.
+
+**Problems:** None.
+
+**Next:** Continue with the approved project work. No data, training, or cloud session was used.
+
+## 2026-12-27, Codex — Approval Confirmation and Orientation Audit Preparation
+
+**Done:** Recorded the user's confirmation that all required ISEF/SRC approvals are obtained. Prepared a private CPU-only Kaggle diagnostic kernel to compare current raw NIfTI axes with proposed canonical-RAS views for 5 GLI and 5 MEN cases, with masks and class-matched Figshare samples.
+
+**Why:** Verify orientation visually before changing production preprocessing or interpreting the pre-fix BraTS results.
+
+**Result:** Audit script syntax and Kaggle metadata JSON checks passed. No training and no local dataset download were performed.
+
+**Problems:** None so far; the Kaggle diagnostic has not run yet.
+
+**Next:** Run only the bounded CPU diagnostic; download and inspect its grid, then stop for user review before any code fix or full evaluation.

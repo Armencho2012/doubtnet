@@ -1,0 +1,18 @@
+{
+  "id": "armenaslikyan/doubtnet-brats-orientation-audit",
+  "title": "doubtnet-brats-orientation-audit",
+  "code_file": "doubtnet-brats-orientation-audit.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": ["mri", "orientation", "audit"],
+  "dataset_sources": [
+    "armenaslikyan/doubtnet-figshare-processed"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

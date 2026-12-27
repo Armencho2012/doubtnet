@@ -17,4 +17,6 @@
 - **Duplicate audit (`results/tables/data_audit.json`):** 0 exact cross-patient MD5 duplicates.
 
 ## 2. External Test (BraTS 2023 GLI & MEN)
-- Status: **Not downloaded yet** (pending Synapse access & SRC confirmation).
+- Status: BraTS archives were accessed in earlier Kaggle v9/v12 runs; no raw NIfTI files are retained locally. User confirmed all required approvals on 2026-12-27 for the CPU-only orientation audit. The audit will retain only a visual diagnostic and non-identifying case/header metadata, not dataset archives or NIfTI files.
+- Approval record: **User-confirmed 2026-12-27** that all required ISEF/SRC approvals for this work are obtained. Signed forms are not stored in Git.
+- Audit purpose: compare 5 glioma and 5 meningioma BraTS T1c cases in three raw-array planes with a proposed canonical-RAS view, tumor masks, and class-matched Figshare references. No model training or evaluation.
