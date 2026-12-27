@@ -226,9 +226,10 @@ def resolve_run_root(path: str) -> Path:
 
 
 def main() -> None:
-    if not torch.cuda.is_available():
-        raise RuntimeError("GPU is required for this frozen evaluation. Enable GPU before Save & Run All.")
-    print(f"GPU: {torch.cuda.get_device_name(0)}", flush=True)
+    if torch.cuda.is_available():
+        print(f"GPU: {torch.cuda.get_device_name(0)}", flush=True)
+    else:
+        print("GPU unavailable; frozen evaluation will use CPU.", flush=True)
 
     output_dir = WORK_DIR / "brats_external_eval_postfix"
     output_dir.mkdir(parents=True, exist_ok=True)

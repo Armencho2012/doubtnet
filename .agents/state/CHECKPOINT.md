@@ -5,7 +5,7 @@
 - Agent / model: Codex
 
 ## Current step
-- Approved orientation and frozen evaluation code (`pushed; awaiting user run`): GitHub main commit `bd31bd1` and Kaggle kernel v17 are published. v17 is queued. The Kaggle GPU script verifies the exact v14 5+5 NIfTI cases and stops before inference on any mismatch; if they pass, it runs three trained backbones × three seeds, saved validation T, head-only MC Dropout, ensemble, per-seed logits, and patient-level CIs. No training/tuning.
+- Frozen evaluation runner (`ready to repush`): Kaggle metadata already requests GPU. Removed the hard GPU requirement so inference prefers CUDA and falls back to CPU if Kaggle starts without GPU. No training/tuning.
 - App (`done`): Backbone selects its trained run folder; ConvNeXt-Tiny is hidden; missing weights show a friendly error; thresholds default to `0.51` / `0.5732`; class probabilities display; healthy/no-tumor limitation is warned.
 
 ## Done and verified
@@ -15,7 +15,7 @@
 - `.agents/skills/developing-with-streamlit/` moved to a portable repository copy (recorded by Copilot).
 
 ## Exact next action
-1. User enables `SYNAPSE_AUTH_TOKEN` in Kaggle and clicks Save Version → Save & Run All.
+1. Publish the runner change to GitHub/Kaggle; user will run it.
 2. Confirm the 10-case NIfTI gate passes before reviewing any post-fix inference outputs.
 3. Keep all v9/v12 pre-fix results intact; no training/tuning.
 

@@ -540,3 +540,11 @@ Next:
 **Next:** Push the code; user enables `SYNAPSE_AUTH_TOKEN` in Kaggle and clicks Save Version → Save & Run All. Review/stop if the NIfTI gate reports any mismatch.
 
 **Deployment note:** Pushed source to GitHub `main` at `bd31bd1` and published Kaggle kernel v17 (GPU enabled). Kaggle reported v17 queued; the user will enable the secret in the UI and Save Version → Save & Run All. Codex did not start training or model evaluation.
+
+## 2026-12-27, Codex — Allow CPU Fallback in Frozen Runner
+
+**Done:** Removed the Kaggle runner's startup exception when CUDA is unavailable. It now uses CUDA when present and lets the evaluator select CPU otherwise; kernel metadata continues to request GPU.
+
+**Result:** No training or evaluation was run. The user's v17 log showed the runner stopped at the GPU guard before reaching the NIfTI verification gate.
+
+**Next:** Republish the runner and let the user run it.
