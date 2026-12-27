@@ -538,3 +538,5 @@ Next:
 **Verification:** Python compilation and diff checks passed. Confirmed all nine local checkpoints load with `weights_only=True` plus narrow NumPy safe globals, and mapped saved validation temperatures using the same lexical seed order as the internal report (`seed_123`, `seed_2027`, `seed_42`). No NIfTI volumes were available locally, so the real 10-case verification is an explicit first gate in the Kaggle script. No training/tuning or GPU inference was run.
 
 **Next:** Push the code; user enables `SYNAPSE_AUTH_TOKEN` in Kaggle and clicks Save Version → Save & Run All. Review/stop if the NIfTI gate reports any mismatch.
+
+**Deployment note:** Pushed source to GitHub `main` at `bd31bd1` and published Kaggle kernel v17 (GPU enabled). Kaggle reported v17 queued; the user will enable the secret in the UI and Save Version → Save & Run All. Codex did not start training or model evaluation.
