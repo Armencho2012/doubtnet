@@ -556,3 +556,15 @@ Next:
 **Result:** Syntax compilation and diff checks passed. No evaluation was run.
 
 **Next:** Republish the corrected runner; user runs it.
+
+## 2026-12-27, Codex — BraTS Post-Fix Evaluation Results
+
+**Done:** Pulled the completed Kaggle evaluation. Direct NIfTI gate passed for the exact 10 v14 cases (5 GLI, 5 MEN) across all three planes. Evaluation used 13,445 slices from 2,247 patients, three seeds per backbone, saved validation temperatures, 30 head-only MC passes, deep ensemble, and 1,000 stratified patient-bootstrap replicates. Run used CPU; no training/tuning.
+
+**Results:** Deep-ensemble accuracy / macro-F1: ResNet-18 `58.5% / 55.7%`, ResNet-50 `68.6% / 69.1%`, EfficientNet-B0 `61.5% / 65.4%`. ResNet-50 accuracy patient-level 95% CI: `67.0–70.2%`. Ensemble recall (glioma / meningioma): R18 `29.7% / 94.9%`, R50 `62.6% / 76.3%`, EfficientNet `55.5% / 69.0%`. Accuracy gains over rounded v12 pre-fix: +4.7, +1.7, +3.7 points. Results remain below 80%.
+
+**Problems:** Leakage audit found 0 exact MD5 overlaps and 18 pHash pairs at distance ≤4; keep no-leakage claims pending visual review. Meningioma plane counts are nearly balanced (1,983 axial; 1,978 coronal; 1,978 sagittal). Initial NPZ patient IDs were object-typed; local copies were rewritten as Unicode and verified with `allow_pickle=False`, and source export was corrected.
+
+**Saved:** Aggregate metrics, leakage report, orientation grid/gate report, metadata, environment/config, backbone summaries, and all nine per-seed logits/MC-logits files are under `results/`. Bulk slice-PNG download was stopped; PNGs are not needed to preserve evaluation outputs. Kaggle's separate execution-log retrieval hit HTTP 429 rate limiting; environment and run config were downloaded.
+
+**Next:** Review the 18 pHash near matches; keep v9/v12 labeled pre-fix.

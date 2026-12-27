@@ -5,7 +5,7 @@
 - Agent / model: Codex
 
 ## Current step
-- Frozen evaluation runner (`ready to repush`): Kaggle metadata already requests GPU. Removed the hard GPU requirement so inference prefers CUDA and falls back to CPU if Kaggle starts without GPU. No training/tuning.
+- BraTS post-fix evaluation (`complete; pHash review pending`): Kaggle completed on CPU. Exact 5 GLI + 5 MEN NIfTI gate passed across all three planes. 13,445 slices / 2,247 patients evaluated with 3 seeds per backbone, saved validation T, 30 head-only MC passes, ensemble, and patient-bootstrap CIs. No training/tuning. pHash found 0 exact and 18 distance-≤4 near matches.
 - App (`done`): Backbone selects its trained run folder; ConvNeXt-Tiny is hidden; missing weights show a friendly error; thresholds default to `0.51` / `0.5732`; class probabilities display; healthy/no-tumor limitation is warned.
 
 ## Done and verified
@@ -15,9 +15,9 @@
 - `.agents/skills/developing-with-streamlit/` moved to a portable repository copy (recorded by Copilot).
 
 ## Exact next action
-1. Publish the runner change to GitHub/Kaggle; user will run it.
-2. Confirm the 10-case NIfTI gate passes before reviewing any post-fix inference outputs.
-3. Keep all v9/v12 pre-fix results intact; no training/tuning.
+1. Review the 18 pHash near matches before making a final no-leakage claim.
+2. Record post-fix metrics and compare them with v12 pre-fix results.
+3. Keep v9/v12 outputs labeled pre-fix; no training/tuning.
 
 ## Last commit hash
-- `bd31bd1`
+- `33d44a4`

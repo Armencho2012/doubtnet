@@ -223,7 +223,7 @@ def evaluate_backbone_on_brats(
     if df.empty or not required_columns.issubset(df.columns):
         raise ValueError(f"BraTS metadata must contain {sorted(required_columns)} and rows")
     labels = np.asarray([CLASS_TO_ID[str(label)] for label in df["label"]], dtype=np.int64)
-    patient_ids = df["pid"].astype(str).to_numpy()
+    patient_ids = np.asarray(df["pid"].astype(str).tolist(), dtype=str)
     image_paths = df["image"].astype(str).tolist()
     temperatures = _load_saved_temperatures(run_root, seeds)
     output_dir.mkdir(parents=True, exist_ok=True)
