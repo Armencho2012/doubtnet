@@ -476,3 +476,15 @@ Next:
 **Problems:** The secret is unavailable to committed Kaggle runs even under the established kernel ID. The orientation grid was not produced.
 
 **Next:** User must enable the secret for committed kernel runs or provide another approved Synapse access route. Then rerun only the CPU audit, not training or full evaluation.
+
+## 2026-12-27, Codex — Triage App Missing-Sample Fallback
+
+**Done:** Updated `app/triage_app.py` to include only test-split rows whose image files exist. If no prepared images are available locally, the picker uses generated synthetic samples and displays a clear notice; image uploads remain available.
+
+**Why:** The app crashed when `data/split.csv` existed but the corresponding ignored `data/processed/images/` files had been removed.
+
+**Result:** Python syntax compilation and `git diff --check` passed. No training or data access was performed.
+
+**Problems:** None observed. Full Streamlit interaction was not run in this turn.
+
+**Next:** Commit the app fix and state updates; leave unrelated working-tree changes untouched.

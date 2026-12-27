@@ -110,10 +110,14 @@ if not is_real_run:
 split_csv = Path("data/split.csv")
 data_root = Path("data/processed")
 sample_rows: List[Dict[str, Any]] = []
-if split_csv.exists() and data_root.exists():
+using_synthetic_samples = False
+if split_csv.is_file() and data_root.is_dir():
     df_split = pd.read_csv(split_csv)
-    test_df = df_split[df_split["split"] == "test"].head(20)
-    sample_rows = test_df.to_dict(orient="records")
+    test_df = df_split[df_split["split"] == "test"]
+    available_mask = test_df["image"].map(
+        lambda image_rel: (data_root / str(image_rel)).is_file()
+    )
+    sample_rows = test_df[available_mask].head(20).to_dict(orient="records")
 
 if not sample_rows:
     demo_dir = Path("results/smoke_test/demo_samples")
@@ -129,6 +133,13 @@ if not sample_rows:
         )
     data_root = demo_dir
     sample_rows = pd.read_csv(demo_dir / "metadata.csv").to_dict(orient="records")
+    using_synthetic_samples = True
+
+if using_synthetic_samples:
+    st.info(
+        "No prepared Figshare sample images were found on this machine. "
+        "The sample picker is using synthetic MRI-like demo images; uploaded images still work."
+    )
 
 col_left, col_right = st.columns([1.1, 1.0])
 

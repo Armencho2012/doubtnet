@@ -27,7 +27,7 @@ Allowed statuses: `todo` | `doing` | `done` | `blocked`.
 | 8 | Gap reduction and ablations (normalization, augmentation, domain adaptation) | blocked | Depends on Step 7 |
 | 9 | Uncertainty: temperature scaling, MC Dropout (BN in eval), Deep Ensembles (5 models) | done | Evaluated on Figshare internal test (3-seed ResNet-18): Deep Ensemble ECE `0.0195`, AURC `0.0031`; Deep Ensemble+TS Error AUROC `0.9409`. |
 | 10 | Explainability: Grad-CAM inside tumor mask + tumor masking/deletion test | done | Grad-CAM++ & mask deletion run on 6 gallery samples (`pointing_game_mean=0.0335`, `mask_deletion_drop_mean=-0.0032` — honest shortcut-learning warning). |
-| 11 | Triage demo app (Streamlit/Gradio), threshold selected on val only | blocked | Depends on Step 9 |
+| 11 | Triage demo app (Streamlit/Gradio), threshold selected on val only | blocked | App sample loading now filters missing local image paths and falls back to synthetic demo slices with an explicit notice. Remaining step status still depends on final triage/threshold integration. |
 | 12 | Final tables, figures, abstract (≤250 words), report, poster | todo | Bonus phase (small lesions: UCSF-BMSR/Yale/BraTS-METS) only if time remains |
 
 ## Cloud Training Rules
