@@ -40,7 +40,7 @@ st.set_page_config(page_title="DoubtNet Clinical Triage", layout="wide")
 st.title("DoubtNet — Uncertainty-Aware Brain Tumor MRI Triage")
 st.warning(
     "**Research prototype only.** Not a clinical diagnostic tool and does not replace a radiologist. "
-    "Assumes a tumor is present in the MRI slice."
+    "This classifier cannot detect healthy/no-tumor scans; its classes assume a tumor is already present."
 )
 
 
@@ -92,9 +92,21 @@ with st.sidebar:
         "Backbone", options=["resnet18", "resnet50", "efficientnet_b0", "convnext_tiny"], index=0
     )
     mc_passes = st.slider("MC Dropout passes (if single model)", min_value=5, max_value=30, value=15)
-    auto_thresh = st.slider("AUTO-READ threshold (entropy)", min_value=0.05, max_value=0.80, value=0.25, step=0.05)
+    auto_thresh = st.slider(
+        "AUTO-READ threshold (entropy)",
+        min_value=0.05,
+        max_value=0.80,
+        value=0.51,
+        step=0.01,
+        help="Default 0.51 was selected on the validation set and is reported in the project document.",
+    )
     esc_thresh = st.slider(
-        "ESCALATE / ABSTAIN threshold (entropy)", min_value=auto_thresh, max_value=1.10, value=max(auto_thresh, 0.65), step=0.05
+        "ESCALATE / ABSTAIN threshold (entropy)",
+        min_value=auto_thresh,
+        max_value=1.10,
+        value=max(auto_thresh, 0.5732),
+        step=0.0001,
+        help="Default 0.5732 was selected on the validation set and is reported in the project document.",
     )
 
 run_root = Path(run_root_input)
@@ -102,22 +114,32 @@ models_list, val_temp = load_demo_or_checkpoint_models(run_root_input, backbone_
 is_real_run = len(list(run_root.glob("seed_*/checkpoints/best.pt"))) > 0
 if not is_real_run:
     st.info(
-        "No trained checkpoints found in the selected directory — running with an uninitialized demo model "
-        "on synthetic samples. Point 'Run directory' to your downloaded Colab/Kaggle artifacts after training."
+        "No trained checkpoints found in the selected directory. Predictions use an uninitialized demo model "
+        "and are not meaningful. Point 'Run directory' to your downloaded Colab/Kaggle artifacts."
     )
 
 # Prepare sample list (either split.csv test rows or synthetic demo slices)
-split_csv = Path("data/split.csv")
-data_root = Path("data/processed")
+sample_sources = (
+    (Path("data/subset_10mb/split.csv"), Path("data/subset_10mb")),
+    (Path("data/split.csv"), Path("data/processed")),
+)
+data_root = Path("data/subset_10mb")
 sample_rows: List[Dict[str, Any]] = []
 using_synthetic_samples = False
-if split_csv.is_file() and data_root.is_dir():
+sample_source = ""
+for split_csv, candidate_root in sample_sources:
+    if not split_csv.is_file() or not candidate_root.is_dir():
+        continue
     df_split = pd.read_csv(split_csv)
     test_df = df_split[df_split["split"] == "test"]
     available_mask = test_df["image"].map(
-        lambda image_rel: (data_root / str(image_rel)).is_file()
+        lambda image_rel: (candidate_root / str(image_rel)).is_file()
     )
     sample_rows = test_df[available_mask].head(20).to_dict(orient="records")
+    if sample_rows:
+        data_root = candidate_root
+        sample_source = str(candidate_root)
+        break
 
 if not sample_rows:
     demo_dir = Path("results/smoke_test/demo_samples")
@@ -140,6 +162,8 @@ if using_synthetic_samples:
         "No prepared Figshare sample images were found on this machine. "
         "The sample picker is using synthetic MRI-like demo images; uploaded images still work."
     )
+else:
+    st.caption(f"Preloaded samples: real Figshare MRI slices from `{sample_source}`.")
 
 col_left, col_right = st.columns([1.1, 1.0])
 
@@ -238,6 +262,12 @@ with col_right:
     st.write("**Calibrated Class Probabilities**")
     prob_df = pd.DataFrame({"Class": CLASS_NAMES, "Probability": mean_p}).set_index("Class")
     st.bar_chart(prob_df)
+    st.dataframe(
+        pd.DataFrame(
+            {"Class": CLASS_NAMES, "Probability (%)": mean_p * 100.0}
+        ).set_index("Class").style.format({"Probability (%)": "{:.1f}%"}),
+        use_container_width=True,
+    )
 
     st.subheader("3. Live Risk–Coverage Trade-off")
     test_pred_data = load_test_predictions_if_available(run_root)

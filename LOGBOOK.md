@@ -488,3 +488,13 @@ Next:
 **Problems:** None observed. Full Streamlit interaction was not run in this turn.
 
 **Next:** Commit the app fix and state updates; leave unrelated working-tree changes untouched.
+
+## 2026-12-27, Codex — Real Subset Samples and Triage Defaults
+
+**Done:** Changed the sample picker to prefer `data/subset_10mb` real Figshare images and masks, set default entropy thresholds to `0.51` / `0.5732`, added a numeric class-probability table, and clarified that the classifier cannot detect healthy scans.
+
+**Result:** Confirmed 47 subset test rows have existing images and masks. Python syntax compilation passed; no training or data downloads were performed.
+
+**Problems:** None observed. Full Streamlit interaction was not run.
+
+**Next:** Commit the app fix and state updates without staging unrelated working-tree changes.
