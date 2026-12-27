@@ -568,3 +568,13 @@ Next:
 **Saved:** Aggregate metrics, leakage report, orientation grid/gate report, metadata, environment/config, backbone summaries, and all nine per-seed logits/MC-logits files are under `results/`. Bulk slice-PNG download was stopped; PNGs are not needed to preserve evaluation outputs. Kaggle's separate execution-log retrieval hit HTTP 429 rate limiting; environment and run config were downloaded.
 
 **Next:** Review the 18 pHash near matches; keep v9/v12 labeled pre-fix.
+
+## 2026-12-27, Codex — Method Comparisons, pHash Review, and GPU Smoke Preparation
+
+**Verified outputs/logs:** Retrieved the remaining selected Kaggle artifacts and execution log after the first API-rate-limit response. The log confirms the exact NIfTI orientation gate passed, inference completed on CPU in about 12,538 seconds (3 h 29 min), and there was no traceback. Rewrote all nine NPZ files with Unicode patient IDs; every file loads with `allow_pickle=False`. Kept the raw log, per-seed predictions, metadata, and MRI review sheets local.
+
+**Method comparison:** Added the uncalibrated softmax baseline as the mean of three individual-seed metrics (not pooled probabilities), plus 1,000 paired stratified patient-bootstrap comparisons among softmax, temperature scaling, MC Dropout, and deep ensemble. ResNet-50 deep ensemble vs softmax baseline accuracy difference was `+1.12 pp` (paired 95% CI `+0.71` to `+1.58`); ResNet-18 `−0.67 pp` (`−1.05` to `−0.29`); EfficientNet-B0 `+3.52 pp` (`+3.03` to `+3.99`). Full pairwise metric results are in `results/tables/brats_method_comparisons_postfix.json`.
+
+**pHash review:** Visually compared all 18 distance-4 candidates side by side. None appeared to be the same underlying MRI slice; the near hits share general head silhouettes, lesion patterns, and contrast. The conclusion applies to these 18 candidates only. Aggregate review is in `results/tables/brats_phash_visual_review_postfix.json`; review sheets are local under `results/figures/`.
+
+**Smoke test:** Prepared `src/training/resnet50_gpu_smoke.py`, which runs one synthetic-data epoch on CUDA, verifies AMP/optimizer steps and checkpoint reload, and fails before training if CUDA is absent. It was not run; waiting for the user's explicit OK. No DOCX edits.

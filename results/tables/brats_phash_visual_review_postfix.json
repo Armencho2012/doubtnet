@@ -1,0 +1,10 @@
+{
+  "dataset": "BraTS post-fix vs Figshare",
+  "candidate_pairs": 18,
+  "phash_distance_threshold": 4,
+  "exact_md5_overlaps": 0,
+  "pairs_visually_reviewed": 18,
+  "visually_convincing_duplicate_pairs": 0,
+  "finding": "No pair appeared to be the same underlying MRI slice; candidates share generic head silhouettes, tumor shapes, and contrast patterns.",
+  "limitation": "Visual review clears these 18 flagged pairs only; it does not prove the datasets contain no other near-duplicates."
+}

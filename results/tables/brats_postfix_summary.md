@@ -10,6 +10,20 @@ Orientation gate: passed on the exact 5 glioma + 5 meningioma v14 cases from NIf
 
 Compared with rounded v12 pre-fix accuracy: ResNet-18 +4.7 points, ResNet-50 +1.7, EfficientNet-B0 +3.7. All remain below 80%.
 
+## Softmax baseline and paired method comparison
+
+Softmax baseline is the mean of the three individual seeds' uncalibrated softmax metrics (mean ± seed SD); it is not pooled into a three-seed ensemble. Paired CIs use the same 1,000 stratified patient-bootstrap draws for both methods.
+
+| Backbone | Softmax baseline accuracy | TS accuracy | MC Dropout accuracy | Deep ensemble accuracy | Deep ensemble − baseline, paired 95% CI |
+|---|---:|---:|---:|---:|---:|
+| ResNet-18 | 59.2% ± 5.5% | 58.8% | 58.6% | 58.5% | −0.67 pp [−1.05, −0.29] |
+| ResNet-50 | 67.5% ± 1.7% | 68.5% | 68.6% | 68.6% | +1.12 pp [+0.71, +1.58] |
+| EfficientNet-B0 | 58.0% ± 5.9% | 61.6% | 61.5% | 61.5% | +3.52 pp [+3.03, +3.99] |
+
+All pairwise patient-bootstrap differences for accuracy, macro-F1, ECE, AURC, error AUROC, and class recalls are in `brats_method_comparisons_postfix.json`.
+
 Dataset: 13,445 slices from 2,247 patients. Glioma counts are exactly 2,502 slices in each plane. Meningioma counts are 1,983 axial, 1,978 coronal, and 1,978 sagittal.
 
-Leakage: 0 exact MD5 overlaps; 18 perceptual-hash matches at distance ≤4 need visual review before concluding there are no near duplicates. Detailed metrics/CIs are in `brats_external_eval_postfix.json`; match list is in `brats_figshare_leakage_postfix.json`.
+Leakage: 0 exact MD5 overlaps; all 18 pHash distance-4 candidate pairs were visually reviewed and none appeared to be the same underlying MRI slice. This clears the flagged pairs, not every possible near-duplicate. Review sheets are saved locally under `results/figures/` and the aggregate review is `brats_phash_visual_review_postfix.json`.
+
+The Kaggle run log confirms successful completion on CPU in 12,538 seconds (about 3 h 29 min), with no traceback. It is saved locally as `results/logs/brats_postfix_kaggle.log` and is not committed.
