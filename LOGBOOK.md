@@ -508,3 +508,13 @@ Next:
 **Problems:** None observed. Full Streamlit interaction was not run.
 
 **Next:** Commit the app/state/docs changes without touching unrelated workspace changes.
+
+## 2026-12-27, Codex — Kaggle v14 BraTS Orientation Audit
+
+**Done:** Pulled the completed Kaggle v14 orientation grid, audit JSON, environment details, and execution log. The grid compares 5 GLI and 5 MEN cases in three planes, with Figshare samples and raw-array vs canonical RAS views. App requirements were checked: backbone-mapped run folders, trained-only selector, friendly missing-weight error, `0.51` / `0.5732` defaults, probability display, and healthy-scan warning.
+
+**Result:** Raw affine axis codes are L/P/S and proposed canonical codes are R/A/S. Preliminary visual verdict: plane identities remain axial/coronal/sagittal; no evidence of a 90-degree plane rotation. Canonical orientation flips the first two axes. No orientation code changed, and no model training/evaluation was run.
+
+**Problems:** None observed in the audit outputs. Visual assessment is limited to the 10 displayed cases.
+
+**Next:** Stop for user review of `results/figures/brats_orientation_audit_v14.png`; wait for approval before changing orientation preprocessing or running external evaluation.

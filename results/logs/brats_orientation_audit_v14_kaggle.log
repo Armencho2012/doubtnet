@@ -1,0 +1,26 @@
+[{"stream_name":"stderr","time":10.574541833,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":10.574606243,"data":"google-adk 2.7.1 requires opentelemetry-api\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-api 1.46.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":10.574612893,"data":"google-adk 2.7.1 requires opentelemetry-sdk\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-sdk 1.46.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":18.796657464,"data":"[WARNING] /kaggle/src/script.py:231: DeprecationWarning: Call to deprecated method get. (To be removed in 5.0.0. Use `from synapseclient.operations import get` instead.) -- Deprecated since version 4.11.0.\n"}
+,{"stream_name":"stderr","time":18.796697763,"data":"  entity = syn.get(syn_id, downloadLocation=download_root)\n"}
+,{"stream_name":"stderr","time":18.796702026,"data":"\n"}
+,{"stream_name":"stdout","time":203.894075283,"data":"[syn51514132]: Downloaded to /tmp/brats_orientation_audit_2vqyf3y2/ASNR-MICCAI-BraTS2023-GLI-Challenge-TrainingData.zip\n"}
+,{"stream_name":"stdout","time":205.682033582,"data":"Audited glioma 1/5: BraTS-GLI-00000-000\n"}
+,{"stream_name":"stdout","time":206.921972425,"data":"Audited glioma 2/5: BraTS-GLI-00002-000\n"}
+,{"stream_name":"stdout","time":208.354804492,"data":"Audited glioma 3/5: BraTS-GLI-00003-000\n"}
+,{"stream_name":"stdout","time":209.701696387,"data":"Audited glioma 4/5: BraTS-GLI-00005-000\n"}
+,{"stream_name":"stdout","time":210.972461347,"data":"Audited glioma 5/5: BraTS-GLI-00006-000\n"}
+,{"stream_name":"stdout","time":537.278165435,"data":"[syn51514055]: Downloaded to /tmp/brats_orientation_audit_2vqyf3y2/ASNR-MICCAI-BraTS2023-MEN-Challenge-TrainingData.zip\n"}
+,{"stream_name":"stdout","time":538.633177991,"data":"Audited meningioma 1/5: BraTS-MEN-00004-000\n"}
+,{"stream_name":"stdout","time":539.7721184,"data":"Audited meningioma 2/5: BraTS-MEN-00008-000\n"}
+,{"stream_name":"stdout","time":540.962518525,"data":"Audited meningioma 3/5: BraTS-MEN-00010-000\n"}
+,{"stream_name":"stdout","time":542.241841449,"data":"Audited meningioma 4/5: BraTS-MEN-00012-000\n"}
+,{"stream_name":"stdout","time":543.39161298,"data":"Audited meningioma 5/5: BraTS-MEN-00016-000\n"}
+,{"stream_name":"stdout","time":552.782274956,"data":"Saved /kaggle/working/brats_orientation_audit.png and /kaggle/working/brats_orientation_audit.json\n"}
+,{"stream_name":"stderr","time":556.367597982,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":556.367648986,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":556.73940275,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":556.739474865,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":558.015616608,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":559.402057037,"data":"[NbConvertApp] Writing 335791 bytes to __results__.html\n"}
+]
