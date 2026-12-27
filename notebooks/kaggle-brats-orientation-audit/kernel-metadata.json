@@ -1,6 +1,6 @@
 {
-  "id": "armenaslikyan/doubtnet-brats-orientation-audit",
-  "title": "doubtnet-brats-orientation-audit",
+  "id": "armenaslikyan/doubtnet-brats-eval",
+  "title": "doubtnet-brats-eval",
   "code_file": "doubtnet-brats-orientation-audit.py",
   "language": "python",
   "kernel_type": "script",

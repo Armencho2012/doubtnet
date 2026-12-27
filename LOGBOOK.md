@@ -456,3 +456,13 @@ Next:
 **Problems:** The script imported `synapseclient` and `nibabel` before installing them.
 
 **Next:** Install those packages at the top of the audit script and retry; no training or full evaluation.
+
+## 2026-12-27, Codex — Orientation Audit Secret Attachment Failure
+
+**Done:** Retried the audit as Kaggle kernel v2 after adding dependency installation.
+
+**Result:** Dependencies installed, but v2 failed before data access because `SYNAPSE_AUTH_TOKEN` was not attached to the new kernel. No dataset was downloaded.
+
+**Problems:** Kaggle secrets are attached to the established kernel ID; the new audit kernel cannot read that secret.
+
+**Next:** Run the diagnostic script as a CPU-only version of the established kernel ID, which already has the secret; no model training or full evaluation.
