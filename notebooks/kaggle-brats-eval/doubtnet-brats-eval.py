@@ -1,4 +1,4 @@
-"""GPU-only, frozen post-orientation BraTS evaluation; no training or tuning."""
+"""GPU-preferred, frozen post-orientation BraTS evaluation; no training or tuning."""
 
 from __future__ import annotations
 
@@ -227,15 +227,17 @@ def resolve_run_root(path: str) -> Path:
 
 def main() -> None:
     if torch.cuda.is_available():
-        print(f"GPU: {torch.cuda.get_device_name(0)}", flush=True)
+        device_label = torch.cuda.get_device_name(0)
+        print(f"GPU: {device_label}", flush=True)
     else:
+        device_label = "CPU (CUDA unavailable)"
         print("GPU unavailable; frozen evaluation will use CPU.", flush=True)
 
     output_dir = WORK_DIR / "brats_external_eval_postfix"
     output_dir.mkdir(parents=True, exist_ok=True)
     env = subprocess.check_output([sys.executable, "-m", "pip", "freeze"], text=True)
     (output_dir / "environment_postfix.txt").write_text(
-        f"Python {sys.version}\nCUDA {torch.version.cuda}\nGPU {torch.cuda.get_device_name(0)}\n\n{env}",
+        f"Python {sys.version}\nCUDA {torch.version.cuda}\nDevice {device_label}\n\n{env}",
         encoding="utf-8",
     )
     fig_meta = find_figshare_metadata()
@@ -350,7 +352,7 @@ def main() -> None:
             {
                 "training_performed": False,
                 "tuning_performed": False,
-                "gpu": torch.cuda.get_device_name(0),
+                "inference_device": device_label,
                 "seeds": [42, 123, 2027],
                 "mc_dropout_passes": MC_PASSES,
                 "mc_seed_offset": 90000,

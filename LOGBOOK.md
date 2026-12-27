@@ -548,3 +548,11 @@ Next:
 **Result:** No training or evaluation was run. The user's v17 log showed the runner stopped at the GPU guard before reaching the NIfTI verification gate.
 
 **Next:** Republish the runner and let the user run it.
+
+## 2026-12-27, Codex — Guard Device Logging on CPU
+
+**Done:** Made environment and run-config device logging conditional too; CPU fallback no longer calls CUDA-only `get_device_name()`. Updated the runner description to GPU-preferred.
+
+**Result:** Syntax compilation and diff checks passed. No evaluation was run.
+
+**Next:** Republish the corrected runner; user runs it.
