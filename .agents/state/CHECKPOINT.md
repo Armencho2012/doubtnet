@@ -2,22 +2,28 @@
 
 ## Last updated
 - Date: 2026-12-27
-- Agent / model: Codex
+- Agent / model: Antigravity (Gemini Helium)
 
 ## Current step
-- GitHub attribution cleanup (`done`): removed the only `Co-authored-by: Copilot` trailer from the remote history with a force-with-lease update. Remote `main` is `908bb37`; GitHub's contributors API now lists only Armen. Rewrote the local result commits onto the cleaned history and verified the committed tree is identical; the workspace's pre-existing uncommitted status is unchanged.
-- App (`done`): Backbone selects its trained run folder; ConvNeXt-Tiny is hidden; missing weights show a friendly error; thresholds default to `0.51` / `0.5732`; class probabilities display; healthy/no-tumor limitation is warned.
+- **Colab migration (`ready for user smoke run; full pipeline gated`)**: Antigravity created `notebooks/doubtnet_colab_pipeline.ipynb` (13 cells). Cell 4 now runs the one-epoch synthetic ResNet-50 GPU test inline through the public repo's `src.models.registry`; it no longer depends on the unpushed local smoke helper. Notebook JSON and all code-cell AST syntax pass. No pytest or GPU run was performed in this review.
+  - Cell 1 mounts Drive and checks free space first (`MIN_DRIVE_FREE_GB = 15.0`).
+  - Cell 2 clones/pulls repo, installs deps, checks GPU, saves Python/Torch/CUDA/`pip freeze` to Drive.
+  - Cell 3 reads `SYNAPSE_AUTH_TOKEN` strictly from `google.colab.userdata` (never hardcoded/printed).
+  - Cell 4 runs `pytest -v` + inline 1-epoch synthetic ResNet-50 AMP/checkpoint smoke to Drive, then stops (`RUN_FULL_PIPELINE = False`).
+  - Cells 5–6 (guarded) train all three configured backbones × 3 seeds, then run frozen BraTS eval with the exact 10-case NIfTI orientation gate and existing preprocessing. No DOCX code is called.
+- GitHub Copilot attribution cleanup (`done`): remote `main` is `908bb37`; the only co-author trailer was removed with identical tracked tree. GitHub's contributors API lists only Armen. Local commits and uncommitted files are preserved.
 
 ## Done and verified
-- Step 6 (`done`): `resnet18_baseline`, `resnet50_main`, `efficientnet_b0` trained (3 seeds each) on Kaggle GPU; all 9 `best.pt` weights verified locally; paired backbone bootstrap CIs in `results/tables/backbone_paired_bootstrap_95ci.json`.
-- `src/data/prepare_brats.py` + `tests/test_prepare_brats.py` (1 passed) + `src/uncertainty/eval_brats.py` pushed (`94019b8`).
-- `armenaslikyan/doubtnet-brats-eval` pushed on CPU with `SYNAPSE_AUTH_TOKEN` secret.
-- `.agents/skills/developing-with-streamlit/` moved to a portable repository copy (recorded by Copilot).
+- Created `notebooks/doubtnet_colab_pipeline.ipynb`; JSON and `ast.parse` passed for all code cells.
+- Local `.venv/bin/python -m pytest -q`: `26 passed in 34.29s`.
+- Installed `google-colab-cli==0.8.1` via `uv tool install google-colab-cli` (`colab` on PATH). Not logged in yet (`~/.config/colab*` and `~/.colab*` absent).
+- Step 6 (`done`): 3 backbones × 3 seeds trained on Kaggle GPU; 9 `best.pt` weights verified locally.
+- Step 7 (`done` CPU post-fix): BraTS eval completed (13,445 slices / 2,247 patients).
 
 ## Exact next action
-1. ResNet-50 synthetic GPU smoke test remains unrun pending user approval.
-2. Preserve remaining uncommitted workspace changes; do not push the two local result commits unless requested.
-3. No DOCX edits until requested.
+1. User runs notebook Cells 1–4 on Colab GPU and shares Drive-space and smoke results.
+2. Wait for user approval before enabling `RUN_FULL_PIPELINE = True`.
+3. Confirm whether the full run should train all three backbones or only ResNet-50; do not edit DOCX files.
 
 ## Last commit hash
-- `2d2481d`
+- `d526d86`

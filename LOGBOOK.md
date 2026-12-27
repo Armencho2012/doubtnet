@@ -592,3 +592,11 @@ Next:
 **Done:** After the user showed that Copilot still appeared in the repository sidebar, force-with-lease pushed the prepared tree-identical rewrite to `main` (`908bb37`). The single `Co-authored-by: Copilot` trailer was removed from the rewritten `Record BraTS monitoring handoff status` commit (`f5914ac`). GitHub's contributors API now lists only Armen.
 
 **Preservation check:** The remote tree hash was identical before and after the rewrite. Replayed the two local result commits onto the cleaned history and confirmed their final tracked tree matches the prior local tree exactly. Compared `git status --porcelain` before and after; pre-existing uncommitted files remain unchanged.
+
+## 2026-12-27, Codex — Review Colab Pipeline Notebook
+
+**Review:** Antigravity's notebook had valid JSON and code-cell syntax, but its smoke cell imported `src.training.resnet50_gpu_smoke`, which is not present on the public GitHub `main` branch cloned by Colab. Replaced that dependency with inline one-epoch synthetic GPU smoke code using the public `src.models.registry` ResNet-50 implementation.
+
+**Verification:** Notebook JSON and all six code cells parse. Confirmed `SYNAPSE_AUTH_TOKEN` is read only from Colab Secrets, `RUN_FULL_PIPELINE` defaults to `False`, and no DOCX updater is called. Did not rerun pytest or execute GPU code. The guarded full pipeline trains all three configured backbones across three seeds, then evaluates BraTS.
+
+**Next:** User runs Cells 1–4 on Colab GPU and shares Drive space and smoke output. Keep Cells 5–6 disabled until explicit approval; confirm whether the full run should include all three models or only ResNet-50.
