@@ -9,6 +9,11 @@ import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 
+subprocess.run(
+    [sys.executable, "-m", "pip", "install", "-q", "synapseclient", "nibabel"],
+    check=True,
+)
+
 import matplotlib
 
 matplotlib.use("Agg")

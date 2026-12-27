@@ -446,3 +446,13 @@ Next:
 **Problems:** None so far; the Kaggle diagnostic has not run yet.
 
 **Next:** Run only the bounded CPU diagnostic; download and inspect its grid, then stop for user review before any code fix or full evaluation.
+
+## 2026-12-27, Codex — Orientation Audit Dependency Failure
+
+**Done:** Started the CPU-only orientation audit kernel v1 and inspected its logs.
+
+**Result:** v1 failed before accessing Figshare or BraTS because Kaggle did not have `synapseclient` installed. No data was downloaded and no image artifact was produced.
+
+**Problems:** The script imported `synapseclient` and `nibabel` before installing them.
+
+**Next:** Install those packages at the top of the audit script and retry; no training or full evaluation.
