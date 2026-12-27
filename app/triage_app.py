@@ -15,6 +15,12 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+BACKBONE_RUN_DIRS = {
+    "resnet18": ROOT_DIR / "results/runs/resnet18_baseline",
+    "resnet50": ROOT_DIR / "results/runs/resnet50_main",
+    "efficientnet_b0": ROOT_DIR / "results/runs/efficientnet_b0",
+}
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -57,9 +63,8 @@ def load_demo_or_checkpoint_models(run_root_str: str, backbone: str) -> tuple[li
         loaded.append(m)
 
     if not loaded:
-        m = build_model(backbone="resnet18", num_classes=len(CLASS_NAMES), dropout_p=0.3, pretrained=False)
-        m.eval()
-        loaded.append(m)
+        expected = run_root / "seed_*/checkpoints/best.pt"
+        raise FileNotFoundError(f"No trained checkpoint found. Expected weights matching: {expected}")
 
     summary_path = run_root / "tables" / "results_summary.json"
     temp = 1.0
@@ -87,10 +92,11 @@ def load_test_predictions_if_available(run_root: Path) -> Dict[str, Any] | None:
 
 with st.sidebar:
     st.header("Configuration")
-    run_root_input = st.text_input("Run directory", value="results/runs/resnet18_baseline")
     backbone_input = st.selectbox(
-        "Backbone", options=["resnet18", "resnet50", "efficientnet_b0", "convnext_tiny"], index=0
+        "Backbone", options=["resnet18", "resnet50", "efficientnet_b0"], index=0
     )
+    run_root = BACKBONE_RUN_DIRS[backbone_input]
+    st.caption(f"Run directory: `{run_root.relative_to(ROOT_DIR)}`")
     mc_passes = st.slider("MC Dropout passes (if single model)", min_value=5, max_value=30, value=15)
     auto_thresh = st.slider(
         "AUTO-READ threshold (entropy)",
@@ -109,14 +115,13 @@ with st.sidebar:
         help="Default 0.5732 was selected on the validation set and is reported in the project document.",
     )
 
-run_root = Path(run_root_input)
-models_list, val_temp = load_demo_or_checkpoint_models(run_root_input, backbone_input)
-is_real_run = len(list(run_root.glob("seed_*/checkpoints/best.pt"))) > 0
-if not is_real_run:
-    st.info(
-        "No trained checkpoints found in the selected directory. Predictions use an uninitialized demo model "
-        "and are not meaningful. Point 'Run directory' to your downloaded Colab/Kaggle artifacts."
-    )
+try:
+    models_list, val_temp = load_demo_or_checkpoint_models(str(run_root), backbone_input)
+except FileNotFoundError as exc:
+    st.error(f"Trained weights for {backbone_input} are missing.")
+    st.info(f"Download the trained run artifacts into `{run_root.relative_to(ROOT_DIR)}` and restart the app.")
+    st.caption(str(exc))
+    st.stop()
 
 # Prepare sample list (either split.csv test rows or synthetic demo slices)
 sample_sources = (

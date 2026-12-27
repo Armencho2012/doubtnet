@@ -498,3 +498,13 @@ Next:
 **Problems:** None observed. Full Streamlit interaction was not run.
 
 **Next:** Commit the app fix and state updates without staging unrelated working-tree changes.
+
+## 2026-12-27, Codex — Automatic Trained Backbone Selection
+
+**Done:** Mapped each trained backbone to its run directory, removed untrained ConvNeXt-Tiny from the selector, and changed missing checkpoint handling to a friendly error instead of creating an uninitialized model.
+
+**Result:** Confirmed all three mapped run folders contain three `best.pt` checkpoints. Python syntax compilation and `git diff --check` passed; no training was run.
+
+**Problems:** None observed. Full Streamlit interaction was not run.
+
+**Next:** Commit the app/state/docs changes without touching unrelated workspace changes.
