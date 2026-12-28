@@ -606,3 +606,9 @@ Next:
 **Done:** Added a Cell 6 fallback that reads `SYNAPSE_AUTH_TOKEN` from `/content/drive/MyDrive/DoubtNet/.env` when Colab browser Secrets are unavailable to CLI sessions. Colab Secrets remain preferred. The code prints only whether a token was found; it never prints the token. Updated notebook instructions to keep the Drive file private and outside Git.
 
 **Verification:** Notebook JSON and all six code cells parse. No pytest or GPU smoke was run.
+
+## 2026-12-28, Codex — Update Website and README
+
+**Done:** Updated the Armenian/English website and README to show experimental status, current Figshare and BraTS data/method descriptions, Deep Ensemble results, and stated limitations. Verified all displayed values from the per-run Figshare summaries and BraTS external evaluation JSONs.
+
+**Verification:** `git diff --check -- docs/index.html README.md` passed. No tests, staging, commit, or deployment performed.

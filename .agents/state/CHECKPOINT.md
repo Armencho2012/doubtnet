@@ -18,3 +18,9 @@
 
 ## Last commit hash
 - `0ea816a`
+
+## 2026-12-28 — Website and README status update
+- Verified the four Figshare Deep Ensemble accuracy values in each run's `tables/results_summary.json` and BraTS accuracy / Error AUROC values in the two external-evaluation JSON files.
+- Updated bilingual `docs/index.html` and `README.md` with experimental status, current data/method summary, results, and limitations.
+- `git diff --check -- docs/index.html README.md` passed. No tests, staging, commit, or deployment performed.
+- Exact next action: review the displayed diff; after approval, explicitly stage `docs/index.html` and `README.md`. The six source result JSONs are already tracked and unchanged.

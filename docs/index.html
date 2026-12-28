@@ -110,6 +110,23 @@
       background: #fbfcfd;
     }
     .box h2 { margin-top: 0; }
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+    .results-table th, .results-table td {
+      border: 1px solid var(--line);
+      padding: 7px 8px;
+      text-align: left;
+    }
+    .results-table th { background: #f1f4f8; }
+    .results-table td:not(:first-child), .results-table th:not(:first-child) { text-align: right; }
+    .results-table[data-lang="hy"] { display: table; }
+    .results-table[data-lang="en"] { display: none; }
+    body.en .results-table[data-lang="hy"] { display: none; }
+    body.en .results-table[data-lang="en"] { display: table; }
     ul {
       margin: 6px 0 0;
       padding-left: 18px;
@@ -160,8 +177,8 @@
       <button id="langToggle" type="button">English</button>
     </header>
 
-    <div class="kicker" data-lang="hy">ISEF / EUCYS · Աշակերտական հետազոտական նախագիծ · Պլանավորման փուլ</div>
-    <div class="kicker" data-lang="en">ISEF / EUCYS · Student Research Project · Planning Phase</div>
+    <div class="kicker" data-lang="hy">ISEF / EUCYS · Աշակերտական հետազոտական նախագիծ · Փորձարարական փուլ</div>
+    <div class="kicker" data-lang="en">ISEF / EUCYS · Student Research Project · Experimental Phase</div>
 
     <h1 data-lang="hy">Ուղեղի ուռուցքի MRI պատկերների անորոշության գնահատմամբ դասակարգում անկախ աղբյուրների պայմաններում</h1>
     <h1 data-lang="en">Uncertainty-Aware Brain Tumor Classification on MRI Under Cross-Source Distribution Shift</h1>
@@ -174,34 +191,34 @@
     </p>
 
     <div class="note" data-lang="hy">
-      <strong>Նշում․</strong> Սա միայն հետազոտական նախատիպ է, ոչ թե ախտորոշիչ գործիք։ Իրական MRI տվյալներ դեռ չեն ներբեռնվել, և մոդելներ չեն վարժեցվել․ սպասում ենք ISEF/SRC հաստատմանը։
+      <strong>Նշում․</strong> Սա հետազոտական նախատիպ է, ոչ թե ախտորոշիչ գործիք․ այն չի կարող որոշել՝ արդյոք պատկերում ուռուցք կա։
     </div>
     <div class="note" data-lang="en">
-      <strong>Note:</strong> This is a research prototype only, not a diagnostic tool. No real MRI data has been downloaded and no models have been trained yet; waiting for ISEF/SRC approval.
+      <strong>Note:</strong> This is a research prototype, not a diagnostic tool; it cannot tell whether a tumor is present in an image.
     </div>
 
     <h2 data-lang="hy">Հետազոտության հարց</h2>
     <h2 data-lang="en">Research Question</h2>
     <p data-lang="hy">
-      Երբ ուղեղի ուռուցքի MRI դասակարգման մոդելը փորձարկվում է անկախ աղբյուրի տվյալների վրա, որքանո՞վ է նվազում նրա ճշգրտությունը, և անորոշության գնահատման ո՞ր մեթոդն է (temperature scaling, MC Dropout, Deep Ensembles) ամենալավը նախազգուշացնում հնարավոր սխալների մասին։
+      Երբ ուղեղի ուռուցքի MRI դասակարգման մոդելը փորձարկվում է անկախ աղբյուրի տվյալների վրա, որքանո՞վ է նվազում նրա ճշգրտությունը, և որքանո՞վ են անորոշության գնահատման մեթոդները (temperature scaling, MC Dropout, Deep Ensembles) օգնում բացահայտել հավանական սխալները։
     </p>
     <p data-lang="en">
-      When a brain tumor MRI classifier is tested on data from an independent source, how much does performance drop, and which uncertainty method (temperature scaling, MC Dropout, Deep Ensembles) best warns about likely errors?
+      When a brain tumor MRI classifier is tested on data from an independent source, how much does performance drop, and how well do uncertainty methods (temperature scaling, MC Dropout, Deep Ensembles) help identify likely errors?
     </p>
 
     <div class="cols">
       <div class="box">
-        <h2 data-lang="hy">Նախատեսվող տվյալներ</h2>
-        <h2 data-lang="en">Planned Data</h2>
+        <h2 data-lang="hy">Տվյալներ</h2>
+        <h2 data-lang="en">Data</h2>
         <ul data-lang="hy">
-          <li><strong>Ներքին (train / val / test)․</strong> Figshare ուղեղի ուռուցքների հավաքածու (Jun Cheng), բաժանում ըստ հիվանդի ID-ի (PID)։</li>
-          <li><strong>Արտաքին թեստ․</strong> BraTS 2023 GLI և MEN, T1c կտրվածքներ (գլիոմա և մենինգիոմա)։</li>
-          <li><strong>Բացառված․</strong> Kaggle Brain Tumor MRI, BRISC-2025, Br35H, Bhuvaji (համընկնում են Figshare-ի հետ)։</li>
+          <li><strong>Ներքին տվյալներ․</strong> Figshare ուղեղի ուռուցքների հավաքածու (Jun Cheng, գլիոմա, մենինգիոմա, հիպոֆիզ), բաժանում ըստ հիվանդի ID-ի։</li>
+          <li><strong>Արտաքին գնահատում․</strong> BraTS 2023 GLI և MEN T1c կտրվածքներ (գլիոմա և մենինգիոմա)։</li>
+          <li><strong>Սահմանափակում․</strong> BraTS-ում հիպոֆիզի և առողջ ուղեղի դասեր չկան։</li>
         </ul>
         <ul data-lang="en">
-          <li><strong>Internal (train / val / test):</strong> Figshare brain tumor dataset (Jun Cheng), split strictly by patient ID (PID).</li>
-          <li><strong>External test:</strong> BraTS 2023 GLI and MEN, T1c slices (glioma and meningioma).</li>
-          <li><strong>Excluded:</strong> Kaggle Brain Tumor MRI, BRISC-2025, Br35H, Bhuvaji (overlap with Figshare).</li>
+          <li><strong>Internal data:</strong> Figshare brain tumor dataset (Jun Cheng; glioma, meningioma, pituitary), split by patient ID.</li>
+          <li><strong>External evaluation:</strong> BraTS 2023 GLI and MEN T1c slices (glioma and meningioma).</li>
+          <li><strong>Limitation:</strong> BraTS has no pituitary or healthy-brain class.</li>
         </ul>
       </div>
 
@@ -209,16 +226,61 @@
         <h2 data-lang="hy">Մեթոդ</h2>
         <h2 data-lang="en">Method</h2>
         <ul data-lang="hy">
-          <li><strong>Մոդելներ․</strong> ResNet-18 (baseline), ResNet-50 (հիմնական), EfficientNet-B0 (համեմատություն)։</li>
-          <li><strong>Անորոշություն․</strong> temperature scaling, MC Dropout, Deep Ensembles։</li>
-          <li><strong>Բացատրելիություն․</strong> Grad-CAM և ուռուցքի դիմակի համեմատություն։</li>
-          <li><strong>Կանոններ․</strong> patient-level բաժանում, ≥3 seed (միջին ± շեղում), ձախողված փորձերի պահպանում։</li>
+          <li><strong>Մոդելներ․</strong> ResNet-18, ResNet-50, EfficientNet-B0 և ResNet-50 FG+Aug (foreground-only նորմալացում և train-only domain-shift աուգմենտացիա)։</li>
+          <li><strong>Անորոշություն․</strong> temperature scaling, MC Dropout և Deep Ensembles՝ երեք seed-ով։</li>
+          <li><strong>Բացատրելիություն․</strong> Grad-CAM++ և ուռուցքի դիմակների համեմատություն․ արդյունքը դեռ անորոշ է։</li>
+          <li><strong>Գնահատում․</strong> դասակարգման ճշգրտություն, Macro-F1, ECE, AURC և սխալների հայտնաբերման AUROC։</li>
         </ul>
         <ul data-lang="en">
-          <li><strong>Models:</strong> ResNet-18 (baseline), ResNet-50 (main), EfficientNet-B0 (comparison).</li>
-          <li><strong>Uncertainty:</strong> temperature scaling, MC Dropout, Deep Ensembles.</li>
-          <li><strong>Explainability:</strong> Grad-CAM compared with tumor masks.</li>
-          <li><strong>Evaluation:</strong> patient-level splits, ≥3 seeds (mean ± std), failed runs kept.</li>
+          <li><strong>Models:</strong> ResNet-18, ResNet-50, EfficientNet-B0, and ResNet-50 FG+Aug (foreground-only normalization and train-only domain-shift augmentation).</li>
+          <li><strong>Uncertainty:</strong> temperature scaling, MC Dropout, and Deep Ensembles across three seeds.</li>
+          <li><strong>Explainability:</strong> Grad-CAM++ compared with tumor masks; findings are currently inconclusive.</li>
+          <li><strong>Evaluation:</strong> classification accuracy, Macro-F1, ECE, AURC, and error-detection AUROC.</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="box" aria-labelledby="results-heading">
+      <h2 id="results-heading"><span data-lang="hy">Արդյունքներ․ Deep Ensemble</span><span data-lang="en">Results: Deep Ensemble</span></h2>
+      <table class="results-table" data-lang="hy">
+        <thead><tr><th>Մոդել</th><th>Figshare ճշգրտություն (%)</th><th>BraTS ճշգրտություն (%)</th><th>BraTS Error AUROC</th></tr></thead>
+        <tbody>
+          <tr><td>ResNet-18</td><td>96.52</td><td>58.53</td><td>0.688</td></tr>
+          <tr><td>ResNet-50</td><td>96.96</td><td>68.62</td><td>0.695</td></tr>
+          <tr><td>EfficientNet-B0</td><td>96.96</td><td>61.49</td><td>0.740</td></tr>
+          <tr><td>ResNet-50 FG+Aug</td><td>94.99</td><td>75.08</td><td>0.716</td></tr>
+        </tbody>
+      </table>
+      <table class="results-table" data-lang="en">
+        <thead><tr><th>Model</th><th>Figshare accuracy (%)</th><th>BraTS accuracy (%)</th><th>BraTS Error AUROC</th></tr></thead>
+        <tbody>
+          <tr><td>ResNet-18</td><td>96.52</td><td>58.53</td><td>0.688</td></tr>
+          <tr><td>ResNet-50</td><td>96.96</td><td>68.62</td><td>0.695</td></tr>
+          <tr><td>EfficientNet-B0</td><td>96.96</td><td>61.49</td><td>0.740</td></tr>
+          <tr><td>ResNet-50 FG+Aug</td><td>94.99</td><td>75.08</td><td>0.716</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="cols">
+      <div class="box">
+        <h2 data-lang="hy">Սահմանափակումներ</h2>
+        <h2 data-lang="en">Limitations</h2>
+        <ul data-lang="hy">
+          <li>Հետազոտական նախատիպ է, ոչ թե ախտորոշիչ գործիք․ չի կարող ասել՝ ուռուցք կա՞, թե՞ ոչ։</li>
+          <li>BraTS-ում միայն գլիոմայի և մենինգիոմայի դասերն են․ միշտ գլիոմա կանխատեսելը տալիս է 55.8% ճշգրտություն։</li>
+          <li>BraTS պատկերները skull-stripped են, իսկ Figshare պատկերները՝ ոչ։</li>
+          <li>FG+Aug-ը նախագծվել է BraTS արդյունքները տեսնելուց հետո, ուստի փորձարարական է։</li>
+          <li>FG+Aug-ի ներքին թեստային բաժանումը տարբերվում է բազային մոդելների բաժանումից։</li>
+          <li>Սխալների հայտնաբերումը սահմանափակ է․ Grad-CAM++ վերլուծությունն առայժմ անորոշ է։</li>
+        </ul>
+        <ul data-lang="en">
+          <li>Research prototype, not a diagnostic tool; it cannot tell whether a tumor is present.</li>
+          <li>BraTS has only glioma and meningioma; always predicting glioma gives 55.8% accuracy.</li>
+          <li>BraTS images are skull-stripped; Figshare images are not.</li>
+          <li>FG+Aug was designed after seeing BraTS results, so it is exploratory.</li>
+          <li>FG+Aug used a different internal test split from the baseline models.</li>
+          <li>Error detection is limited; Grad-CAM++ analysis is currently inconclusive.</li>
         </ul>
       </div>
     </div>

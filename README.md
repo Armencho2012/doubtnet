@@ -13,36 +13,47 @@ DoubtNet-ը կանխատեսում է ուղեղի ուռուցքի տիպը (գ
 
 > **Միայն հետազոտական նախատիպ է։** Այն ախտորոշիչ գործիք չէ և չի փոխարինում բժշկին։ Համակարգը ենթադրում է, որ պատկերում ուռուցք արդեն առկա է․ այն չի կարող տարբերակել առողջ ուղեղը ուռուցքից։
 
-**Կարգավիճակ․** Ավարտված են Figshare տվյալների պատրաստումը (233 հիվանդ, 3,064 կտրվածք), 3 բազային մոդելների 3-seed վարժեցումը (ResNet-18, ResNet-50, EfficientNet-B0), անորոշության գնահատումը (Temperature Scaling, MC Dropout, Deep Ensembles), Grad-CAM++ ստուգումը, BraTS 2023 GLI/MEN արտաքին թեստավորումը (13,445 կտրվածք, 2,247 հիվանդ, 10/10 NIfTI կողմնորոշման ստուգումով) և նոր foreground-only նորմալացմամբ ու train-only աուգմենտացիայով `resnet50_fg_aug` փորձը Colab T4 GPU-ում (արտաքին ճշգրտությունը բարձրացավ 68.6%-ից մինչև 75.08% Deep Ensemble / 75.20% TS)։ Տեղային Streamlit դեմոն պատրաստ է (`app/triage_app.py`), իսկ առցանց տեղակայումը նախատեսված է հետագա փուլում։
+**Կարգավիճակ․** Փորձարարական փուլ։ Figshare-ի երեք բազային մոդելների 3-seed փորձարկումն ու BraTS 2023 GLI/MEN արտաքին գնահատումն ավարտված են։ `resnet50_fg_aug`-ը հետագա փորձարարական տարբերակ է։ Deep Ensemble-ի ամփոփ արդյունքները ներկայացված են ստորև։
 
 - **Հեղինակ․** Արմեն Ասլիկյան (անհատական աշակերտական հետազոտական նախագիծ, ԱԻ գործիքների՝ Antigravity և Codex օգնությամբ կոդի, թեստերի և փաստաթղթավորման ձևավորման հարցում)
 - **Կայք և պահոց․** [https://doubtnet.netlify.app](https://doubtnet.netlify.app) · [GitHub](https://github.com/Armencho2012/doubtnet)
 
 ### Հետազոտության հարց
 
-Երբ մոդելը փորձարկվում է անկախ աղբյուրի (BraTS 2023) տվյալների վրա, որքանո՞վ է նվազում արդյունավետությունը, և անորոշության գնահատման ո՞ր մեթոդն է (Temperature Scaling, MC Dropout, Deep Ensembles) ամենալավը զգուշացնում հնարավոր սխալների մասին։
+Երբ մոդելը փորձարկվում է անկախ աղբյուրի (BraTS 2023) տվյալների վրա, որքանո՞վ է փոխվում արդյունավետությունը, և որքանո՞վ են անորոշության գնահատման մեթոդները (Temperature Scaling, MC Dropout, Deep Ensembles) օգնում բացահայտել հավանական սխալները։
 
 ### Տվյալներ
 
 | Դեր | Հավաքածու | Դասեր |
 |---|---|---|
-| Train / Val / Ներքին Test | Figshare ուղեղի ուռուցքների հավաքածու (Jun Cheng), DOI `10.6084/m9.figshare.1512427` | գլիոմա, մենինգիոմա, հիպոֆիզ |
-| Արտաքին Test | BraTS 2023 GLI և MEN, T1c կտրվածքներ (Synapse-ով) | գլիոմա, մենինգիոմա |
+| Train / Val / Ներքին Test | Figshare ուղեղի ուռուցքների հավաքածու (Jun Cheng), ըստ հիվանդի ID-ի բաժանմամբ, DOI `10.6084/m9.figshare.1512427` | գլիոմա, մենինգիոմա, հիպոֆիզ |
+| Արտաքին գնահատում | BraTS 2023 GLI և MEN, T1c կտրվածքներ (Synapse-ով) | գլիոմա, մենինգիոմա |
 
 Տվյալները ներառված չեն Git պահոցում։ Kaggle Brain Tumor MRI, BRISC-2025, Br35H և Bhuvaji հավաքածուները **չեն օգտագործվում** որպես արտաքին թեստ, քանի որ համընկնում են Figshare-ի հետ (տվյալների արտահոսք)։
 
+### Արդյունքներ․ Deep Ensemble
+
+| Մոդել | Figshare ճշգրտություն (%) | BraTS ճշգրտություն (%) | BraTS Error AUROC |
+|---|---:|---:|---:|
+| ResNet-18 | 96.52 | 58.53 | 0.688 |
+| ResNet-50 | 96.96 | 68.62 | 0.695 |
+| EfficientNet-B0 | 96.96 | 61.49 | 0.740 |
+| ResNet-50 FG+Aug | 94.99 | 75.08 | 0.716 |
+
 ### Մեթոդաբանություն և գնահատման կանոններ
 
-- **Մոդելներ․** ResNet-18, ResNet-50, EfficientNet-B0 և `resnet50_fg_aug` (ImageNet նախավարժեցված)
-- **Անորոշություն և բացատրելիություն․** Temperature Scaling, MC Dropout, Deep Ensembles, Grad-CAM++ համեմատություն ուռուցքի դիմակի հետ
+- **Մոդելներ․** ResNet-18, ResNet-50, EfficientNet-B0 և `resnet50_fg_aug` (foreground-only նորմալացում, train-only domain-shift աուգմենտացիա)
+- **Անորոշություն և բացատրելիություն․** Temperature Scaling, MC Dropout, Deep Ensembles, Grad-CAM++ համեմատություն ուռուցքի դիմակի հետ (վերլուծությունն առայժմ անորոշ է)
 - **Չափանիշներ․** Accuracy, Macro-F1, Per-class Recall, ECE, AURC, Error Detection AUROC՝ 1,000 patient-level bootstrap 95% վստահության միջակայքերով
-- **Կանոններ․** խիստ patient-level բաժանում (`pid`), ընտրություն միայն `val`-ով, ≥3 seed (միջին ± շեղում), ձախողված փորձերի պահպանում, Figshare–BraTS MD5/pHash ստուգում
+- **Գնահատում․** բազային մոդելների և FG+Aug-ի ներքին թեստային բաժանումները տարբեր են․ FG+Aug-ը նախագծվել է BraTS արդյունքները տեսնելուց հետո և դիտարկվում է որպես փորձարարական տարբերակ։
 
 ### Սահմանափակումներ
 
-- BraTS հավաքածուում բացակայում են հիպոֆիզի դասը և առողջ ուղեղի պատկերները։
-- BraTS սկանավորումները 3D են և skull-stripped, ուստի ճշգրտության անկումը արտացոլում է ինչպես աղբյուրային, այնպես էլ նախամշակման տարբերությունը։
-- Փոքր (<5 մմ) օջախների հայտնաբերումը դուրս է հիմնական շրջանակից։
+- Համակարգը հետազոտական նախատիպ է, ոչ թե ախտորոշիչ գործիք․ չի կարող որոշել՝ ուռուցք կա՞, թե՞ ոչ։
+- BraTS-ում միայն գլիոմայի և մենինգիոմայի դասերն են․ միշտ գլիոմա կանխատեսելը տալիս է 55.8% ճշգրտություն։
+- BraTS պատկերները skull-stripped են, իսկ Figshare պատկերները՝ ոչ։
+- FG+Aug-ը մշակվել է BraTS արդյունքները տեսնելուց հետո, ուստի փորձարարական է, և դրա ներքին թեստային բաժանումը տարբերվում է բազային մոդելներից։
+- Սխալների հայտնաբերումը սահմանափակ է․ Grad-CAM++ վերլուծությունն առայժմ անորոշ է։
 
 ### Պահոցի կառուցվածք
 
@@ -82,36 +93,47 @@ DoubtNet predicts a tumor type (glioma, meningioma, or pituitary), estimates pre
 
 > **Research prototype only.** It is not a diagnostic tool and does not replace a doctor. It assumes a tumor is present: it cannot tell whether a scan is healthy.
 
-**Status:** Completed Figshare data preparation (233 patients, 3,064 slices), 3-seed training of three baseline backbones (ResNet-18, ResNet-50, EfficientNet-B0), uncertainty evaluation (Temperature Scaling, MC Dropout, Deep Ensembles), Grad-CAM++ mask audit, post-fix BraTS 2023 GLI/MEN external testing (13,445 slices, 2,247 patients, 10/10 NIfTI orientation gate), and the `resnet50_fg_aug` experiment with foreground-only normalization and train-only domain-shift augmentations on Colab T4 GPU (external accuracy improved from 68.6% to 75.08% Deep Ensemble / 75.20% TS). The local Streamlit demo (`app/triage_app.py`) is ready; online deployment is planned as future work.
+**Status:** Experimental phase. Three-seed Figshare runs and BraTS 2023 GLI/MEN external evaluation are complete for the three baseline models. `resnet50_fg_aug` is an exploratory follow-up. Deep Ensemble summary results are listed below.
 
 - **Author:** Armen Aslikyan (individual student research project, with AI assistance from Antigravity and Codex for code structuring, tests, and documentation)
 - **Website & Repository:** [https://doubtnet.netlify.app](https://doubtnet.netlify.app) · [GitHub](https://github.com/Armencho2012/doubtnet)
 
 ### Research question
 
-How much does performance drop on data from an independent source (BraTS 2023), and which uncertainty method (Temperature Scaling, MC Dropout, Deep Ensembles) best warns about likely errors?
+How does performance change on data from an independent source (BraTS 2023), and how well do uncertainty methods (Temperature Scaling, MC Dropout, Deep Ensembles) help identify likely errors?
 
 ### Data
 
 | Role | Dataset | Classes |
 |---|---|---|
-| Train / val / internal test | Figshare brain tumor dataset (Jun Cheng), DOI `10.6084/m9.figshare.1512427` | glioma, meningioma, pituitary |
-| External test | BraTS 2023 GLI and MEN, T1c slices (via Synapse) | glioma, meningioma |
+| Train / val / internal test | Figshare brain tumor dataset (Jun Cheng), split by patient ID, DOI `10.6084/m9.figshare.1512427` | glioma, meningioma, pituitary |
+| External evaluation | BraTS 2023 GLI and MEN, T1c slices (via Synapse) | glioma, meningioma |
 
 Data is not included in this repository. Kaggle Brain Tumor MRI Dataset, BRISC-2025, Br35H, and Bhuvaji are **not** used as external tests because they overlap with Figshare (data leakage).
 
+### Results: Deep Ensemble
+
+| Model | Figshare accuracy (%) | BraTS accuracy (%) | BraTS Error AUROC |
+|---|---:|---:|---:|
+| ResNet-18 | 96.52 | 58.53 | 0.688 |
+| ResNet-50 | 96.96 | 68.62 | 0.695 |
+| EfficientNet-B0 | 96.96 | 61.49 | 0.740 |
+| ResNet-50 FG+Aug | 94.99 | 75.08 | 0.716 |
+
 ### Method and evaluation rules
 
-- **Models:** ResNet-18, ResNet-50, EfficientNet-B0, and `resnet50_fg_aug` (pretrained on ImageNet)
-- **Uncertainty & explainability:** Temperature Scaling, MC Dropout, Deep Ensembles, and Grad-CAM++ compared against tumor masks
+- **Models:** ResNet-18, ResNet-50, EfficientNet-B0, and `resnet50_fg_aug` (foreground-only normalization and train-only domain-shift augmentation)
+- **Uncertainty & explainability:** Temperature Scaling, MC Dropout, Deep Ensembles, and Grad-CAM++ compared against tumor masks (analysis is currently inconclusive)
 - **Metrics:** Accuracy, Macro-F1, Per-class Recall, ECE, AURC, and Error Detection AUROC with 1,000 patient-level bootstrap 95% CIs
-- **Rules:** strict patient-level split (`pid`), model/threshold selection on `val` only, ≥3 seeds (mean ± std), failed runs preserved, Figshare–BraTS MD5/pHash audit
+- **Evaluation:** Baseline and FG+Aug experiments used different internal test splits. FG+Aug was designed after seeing BraTS results, so it is exploratory.
 
 ### Limitations
 
-- BraTS has no pituitary class and no healthy scans.
-- BraTS scans are 3D and skull-stripped, so performance drop mixes preprocessing differences with cross-source domain shift.
-- Small-lesion (<5 mm) detection is outside the core scope.
+- Research prototype, not a diagnostic tool; it cannot tell whether a tumor is present.
+- BraTS has only glioma and meningioma; always predicting glioma gives 55.8% accuracy.
+- BraTS images are skull-stripped; Figshare images are not.
+- FG+Aug was designed after seeing BraTS results, so it is exploratory, and it used a different internal test split from the baselines.
+- Error detection is limited; Grad-CAM++ analysis is currently inconclusive.
 
 ### Repository layout
 
