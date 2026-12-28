@@ -19,11 +19,13 @@ def robust_intensity_normalize(
     low_pct: float = 1.0,
     high_pct: float = 99.0,
     zscore: bool = True,
+    foreground_only: bool = False,
 ) -> np.ndarray:
-    """Clip MRI intensities to [low_pct, high_pct] percentiles and apply z-score.
+    """Clip MRI intensities to [low_pct, high_pct] percentiles and normalize.
 
-    Clipping suppresses extreme hot-pixel / coil artifacts before computing
-    per-slice statistics. Constant slices safely return zeros.
+    When foreground_only=True, statistics are computed strictly over non-zero
+    foreground pixels (arr > 0) and background pixels remain 0.0.
+    Constant slices safely return zeros.
     """
     arr = np.asarray(image, dtype=np.float32)
     if arr.ndim != 2:
@@ -34,20 +36,37 @@ def robust_intensity_normalize(
         else:
             raise ValueError(f"Expected 2D MRI slice, got shape {arr.shape}")
 
-    lo, hi = np.percentile(arr, [low_pct, high_pct])
-    clipped = np.clip(arr, lo, hi)
+    if foreground_only:
+        fg_mask = arr > 0.0
+        if int(fg_mask.sum()) < 16:
+            fg_mask = np.ones_like(arr, dtype=bool)
+        vals = arr[fg_mask]
+    else:
+        fg_mask = None
+        vals = arr
+
+    lo, hi = np.percentile(vals, [low_pct, high_pct])
 
     if not zscore:
         denom = float(hi - lo)
         if denom < 1e-6:
-            return np.zeros_like(clipped, dtype=np.float32)
-        return ((clipped - lo) / denom).astype(np.float32)
+            return np.zeros_like(arr, dtype=np.float32)
+        if fg_mask is not None:
+            out = np.zeros_like(arr, dtype=np.float32)
+            out[fg_mask] = np.clip((arr[fg_mask] - lo) / denom, 0.0, 1.0)
+            return out
+        return np.clip((arr - lo) / denom, 0.0, 1.0).astype(np.float32)
 
-    mean = float(clipped.mean())
-    std = float(clipped.std())
+    clipped_vals = np.clip(vals, lo, hi)
+    mean = float(clipped_vals.mean())
+    std = float(clipped_vals.std())
     if std < 1e-6:
-        return np.zeros_like(clipped, dtype=np.float32)
-    return ((clipped - mean) / std).astype(np.float32)
+        return np.zeros_like(arr, dtype=np.float32)
+    if fg_mask is not None:
+        out = np.zeros_like(arr, dtype=np.float32)
+        out[fg_mask] = (clipped_vals - mean) / std
+        return out
+    return ((np.clip(arr, lo, hi) - mean) / std).astype(np.float32)
 
 
 def array_to_uint8(image: np.ndarray, low_pct: float = 1.0, high_pct: float = 99.0) -> np.ndarray:
@@ -98,27 +117,44 @@ def letterbox_pad(
     return canvas
 
 
+def unit_slice_to_imagenet_tensor(unit_padded: np.ndarray) -> torch.Tensor:
+    """Convert a [0, 1] 2D letterbox-padded slice to a (3, H, W) ImageNet-normalized tensor."""
+    chw = np.repeat(np.asarray(unit_padded, dtype=np.float32)[None, :, :], 3, axis=0)
+    mean = np.array(IMAGENET_MEAN, dtype=np.float32)[:, None, None]
+    std = np.array(IMAGENET_STD, dtype=np.float32)[:, None, None]
+    return torch.from_numpy(((chw - mean) / std).astype(np.float32))
+
+
 def slice_to_tensor(
     image: np.ndarray,
     target_size: int = 224,
     clip_percentiles: Tuple[float, float] = (1.0, 99.0),
     imagenet_norm: bool = True,
+    foreground_only: bool = False,
 ) -> torch.Tensor:
     """Full preprocessing pipeline from raw 2D slice to (3, target_size, target_size) tensor."""
     low_pct, high_pct = clip_percentiles
     if imagenet_norm:
         # Map [low, high] percentiles to [0, 1], letterbox pad, then apply ImageNet stats
-        unit = robust_intensity_normalize(image, low_pct=low_pct, high_pct=high_pct, zscore=False)
+        unit = robust_intensity_normalize(
+            image,
+            low_pct=low_pct,
+            high_pct=high_pct,
+            zscore=False,
+            foreground_only=foreground_only,
+        )
         padded = letterbox_pad(unit, target_size=target_size, fill_value=0.0, is_mask=False)
-        chw = np.repeat(padded[None, :, :], 3, axis=0)
-        mean = np.array(IMAGENET_MEAN, dtype=np.float32)[:, None, None]
-        std = np.array(IMAGENET_STD, dtype=np.float32)[:, None, None]
-        chw = (chw - mean) / std
-    else:
-        normed = robust_intensity_normalize(image, low_pct=low_pct, high_pct=high_pct, zscore=True)
-        padded = letterbox_pad(normed, target_size=target_size, fill_value=0.0, is_mask=False)
-        chw = np.repeat(padded[None, :, :], 3, axis=0)
+        return unit_slice_to_imagenet_tensor(padded)
 
+    normed = robust_intensity_normalize(
+        image,
+        low_pct=low_pct,
+        high_pct=high_pct,
+        zscore=True,
+        foreground_only=foreground_only,
+    )
+    padded = letterbox_pad(normed, target_size=target_size, fill_value=0.0, is_mask=False)
+    chw = np.repeat(padded[None, :, :], 3, axis=0)
     return torch.from_numpy(chw.astype(np.float32))
 
 

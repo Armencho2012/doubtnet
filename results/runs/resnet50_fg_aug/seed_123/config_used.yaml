@@ -1,0 +1,41 @@
+data:
+  augment_profile: domain_shift
+  clip_percentiles:
+  - 1.0
+  - 99.0
+  foreground_only: true
+  image_size: 224
+  num_workers: 2
+  split_method: stratified_group
+  train_size: 0.7
+  val_size: 0.15
+experiment_name: resnet50_fg_aug
+model:
+  backbone: resnet50
+  class_names:
+  - glioma
+  - meningioma
+  - pituitary
+  dropout_p: 0.3
+  num_classes: 3
+  pretrained: true
+paths:
+  results_dir: results/runs/resnet50_fg_aug
+seed: 42
+seeds:
+- 42
+- 123
+- 2027
+training:
+  batch_size: 32
+  class_weighted_loss: true
+  early_stopping_patience: 7
+  epochs: 25
+  lr: 0.0001
+  scheduler: cosine
+  use_amp: true
+  weight_decay: 0.0001
+uncertainty:
+  mc_passes: 30
+  triage_auto_threshold: 0.25
+  triage_escalate_threshold: 0.65

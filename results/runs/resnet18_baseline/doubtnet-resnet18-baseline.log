@@ -1,0 +1,84 @@
+[{"stream_name":"stdout","time":6.913334153,"data":"Python: 3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]\n"}
+,{"stream_name":"stdout","time":7.158393772,"data":"PyTorch: 2.11.0+cu130 CUDA available: True\n"}
+,{"stream_name":"stdout","time":7.190689602,"data":"GPU: Tesla T4\n"}
+,{"stream_name":"stderr","time":7.2224519990000005,"data":"Cloning into '/kaggle/working/doubtnet'...\n"}
+,{"stream_name":"stdout","time":10.106848626,"data":"Using Kaggle dataset dir: /kaggle/input/datasets/armenaslikyan/doubtnet-figshare-processed\n"}
+,{"stream_name":"stdout","time":10.334631267,"data":"Using data_root: /kaggle/input/datasets/armenaslikyan/doubtnet-figshare-processed/figshare_processed\n"}
+,{"stream_name":"stdout","time":12.060264228,"data":"============================= test session starts ==============================\n"}
+,{"stream_name":"stdout","time":12.060307268,"data":"platform linux -- Python 3.13.16, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3\n"}
+,{"stream_name":"stdout","time":12.060312909,"data":"cachedir: .pytest_cache\n"}
+,{"stream_name":"stdout","time":12.06031703,"data":"rootdir: /kaggle/working/doubtnet\n"}
+,{"stream_name":"stdout","time":12.060320575,"data":"plugins: anyio-4.15.1, langsmith-0.14.12, platformdirs-4.13.5, typeguard-4.6.0\n"}
+,{"stream_name":"stdout","time":22.351229627,"data":"collecting ... collected 25 items\n"}
+,{"stream_name":"stdout","time":22.351258471,"data":"\n"}
+,{"stream_name":"stdout","time":22.356539297,"data":"tests/test_data.py::test_robust_intensity_normalize_handles_outliers_and_constants PASSED [  4%]\n"}
+,{"stream_name":"stdout","time":22.36180556,"data":"tests/test_data.py::test_letterbox_pad_preserves_aspect_ratio_and_mask PASSED [  8%]\n"}
+,{"stream_name":"stdout","time":22.377175459,"data":"tests/test_data.py::test_load_figshare_mat_v73_hdf5_and_v7 PASSED        [ 12%]\n"}
+,{"stream_name":"stdout","time":22.447937924,"data":"tests/test_data.py::test_prepare_figshare_and_duplicate_audit PASSED     [ 16%]\n"}
+,{"stream_name":"stdout","time":22.628312502,"data":"tests/test_data.py::test_stratified_group_split_and_dataset PASSED       [ 20%]\n"}
+,{"stream_name":"stdout","time":22.729185603,"data":"tests/test_data.py::test_create_balanced_subset_preserves_classes_and_budget PASSED [ 24%]\n"}
+,{"stream_name":"stdout","time":36.022265927,"data":"tests/test_end_to_end_smoke.py::test_full_end_to_end_smoke_pipeline PASSED [ 28%]\n"}
+,{"stream_name":"stdout","time":36.028631974,"data":"tests/test_end_to_end_smoke.py::test_triage_app_and_gpu_runner_compile PASSED [ 32%]\n"}
+,{"stream_name":"stdout","time":36.280999318,"data":"tests/test_models_and_training.py::test_model_registry_and_gradcam_layer[resnet18] PASSED [ 36%]\n"}
+,{"stream_name":"stdout","time":36.636259261,"data":"tests/test_models_and_training.py::test_model_registry_and_gradcam_layer[resnet50] PASSED [ 40%]\n"}
+,{"stream_name":"stdout","time":36.805810729,"data":"tests/test_models_and_training.py::test_model_registry_and_gradcam_layer[efficientnet_b0] PASSED [ 44%]\n"}
+,{"stream_name":"stdout","time":37.914045401,"data":"tests/test_models_and_training.py::test_model_registry_and_gradcam_layer[convnext_tiny] PASSED [ 48%]\n"}
+,{"stream_name":"stdout","time":38.115143448,"data":"tests/test_models_and_training.py::test_mc_dropout_keeps_batchnorm_in_eval PASSED [ 52%]\n"}
+,{"stream_name":"stdout","time":38.117098775,"data":"tests/test_models_and_training.py::test_cpu_guard_blocks_non_smoke_training SKIPPED [ 56%]\n"}
+,{"stream_name":"stdout","time":41.813758158,"data":"tests/test_models_and_training.py::test_resumable_smoke_training_and_artifacts PASSED [ 60%]\n"}
+,{"stream_name":"stdout","time":41.82359227,"data":"tests/test_split.py::test_no_patient_in_multiple_splits PASSED           [ 64%]\n"}
+,{"stream_name":"stdout","time":41.837076312,"data":"tests/test_split.py::test_same_seed_gives_same_split PASSED              [ 68%]\n"}
+,{"stream_name":"stdout","time":41.84531748,"data":"tests/test_split.py::test_every_image_assigned_once PASSED               [ 72%]\n"}
+,{"stream_name":"stdout","time":41.848195425,"data":"tests/test_split.py::test_missing_pid_raises PASSED                      [ 76%]\n"}
+,{"stream_name":"stdout","time":41.851475042,"data":"tests/test_split.py::test_duplicate_image_raises PASSED                  [ 80%]\n"}
+,{"stream_name":"stdout","time":41.885746761,"data":"tests/test_split.py::test_cli_writes_split_and_prints_counts PASSED      [ 84%]\n"}
+,{"stream_name":"stdout","time":41.889823339,"data":"tests/test_split.py::test_set_seed_reproducibility PASSED                [ 88%]\n"}
+,{"stream_name":"stdout","time":41.900507865,"data":"tests/test_uncertainty_and_explain.py::test_uncertainty_decomposition_and_metrics PASSED [ 92%]\n"}
+,{"stream_name":"stdout","time":42.020600582,"data":"tests/test_uncertainty_and_explain.py::test_temperature_scaling_reduces_val_nll_and_compares_seeds PASSED [ 96%]\n"}
+,{"stream_name":"stdout","time":45.771037921,"data":"tests/test_uncertainty_and_explain.py::test_gradcam_plusplus_pointing_game_and_plots PASSED [100%]\n"}
+,{"stream_name":"stdout","time":45.771074626,"data":"\n"}
+,{"stream_name":"stdout","time":45.771078258,"data":"=============================== warnings summary ===============================\n"}
+,{"stream_name":"stdout","time":45.771080917,"data":"../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:64\n"}
+,{"stream_name":"stdout","time":45.771083593,"data":"  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'\n"}
+,{"stream_name":"stdout","time":45.771086279,"data":"    prop = Group((name + Suppress(\"=\") + comma_separated(value)) | oneOf(_CONSTANTS))\n"}
+,{"stream_name":"stdout","time":45.771088812,"data":"\n"}
+,{"stream_name":"stdout","time":45.771091017,"data":"../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85\n"}
+,{"stream_name":"stdout","time":45.771093395,"data":"../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85\n"}
+,{"stream_name":"stdout","time":45.771095809,"data":"../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85\n"}
+,{"stream_name":"stdout","time":45.771098167,"data":"../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85\n"}
+,{"stream_name":"stdout","time":45.77110053,"data":"../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85\n"}
+,{"stream_name":"stdout","time":45.771102872,"data":"../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85\n"}
+,{"stream_name":"stdout","time":45.77110545,"data":"  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'\n"}
+,{"stream_name":"stdout","time":45.771107997,"data":"    parse = parser.parseString(pattern)\n"}
+,{"stream_name":"stdout","time":45.771110326,"data":"\n"}
+,{"stream_name":"stdout","time":45.771112503,"data":"../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89\n"}
+,{"stream_name":"stdout","time":45.771114916,"data":"../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89\n"}
+,{"stream_name":"stdout","time":45.771117261,"data":"../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89\n"}
+,{"stream_name":"stdout","time":45.771119627,"data":"../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89\n"}
+,{"stream_name":"stdout","time":45.771134489,"data":"../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89\n"}
+,{"stream_name":"stdout","time":45.771137063,"data":"../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89\n"}
+,{"stream_name":"stdout","time":45.771139457,"data":"  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'\n"}
+,{"stream_name":"stdout","time":45.771142038,"data":"    parser.resetCache()\n"}
+,{"stream_name":"stdout","time":45.771144371,"data":"\n"}
+,{"stream_name":"stdout","time":45.771146554,"data":"../../../usr/local/lib/python3.13/dist-packages/matplotlib/_mathtext.py:45\n"}
+,{"stream_name":"stdout","time":45.771148927,"data":"  /usr/local/lib/python3.13/dist-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'\n"}
+,{"stream_name":"stdout","time":45.771152227,"data":"    ParserElement.enablePackrat()\n"}
+,{"stream_name":"stdout","time":45.7711546,"data":"\n"}
+,{"stream_name":"stdout","time":45.771156863,"data":"-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n"}
+,{"stream_name":"stdout","time":45.77115921,"data":"================= 24 passed, 1 skipped, 14 warnings in 32.78s ==================\n"}
+,{"stream_name":"stdout","time":55.134486925,"data":"Downloading: \"https://download.pytorch.org/models/resnet18-f37072fd.pth\" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth\n"}
+,{"stream_name":"stderr","time":55.326154332,"data":"\r  0%|          | 0.00/44.7M [00:00\u003c?, ?B/s]\r 51%|█████     | 22.9M/44.7M [00:00\u003c00:00, 240MB/s]\r100%|██████████| 44.7M/44.7M [00:00\u003c00:00, 245MB/s]\n"}
+,{"stream_name":"stdout","time":506.47001576,"data":"[seed=42] val_f1=0.9493 test_f1=0.9205\n"}
+,{"stream_name":"stdout","time":855.276368557,"data":"[seed=123] val_f1=0.9394 test_f1=0.9694\n"}
+,{"stream_name":"stdout","time":1202.585916213,"data":"[seed=2027] val_f1=0.9433 test_f1=0.9362\n"}
+,{"stream_name":"stdout","time":1213.700770161,"data":"Evaluated 3 seeds | Deep Ensemble+TS Acc=0.9630, Macro-F1=0.9580, ECE=0.0321, AURC=0.0031\n"}
+,{"stream_name":"stdout","time":1214.999054216,"data":"Created updated copy: /kaggle/working/resnet18_baseline/ASSF2027_Annex2_2_Project_Outline_hy_UPDATED.docx (5 figures embedded)\n"}
+,{"stream_name":"stdout","time":1250.357397938,"data":"Created artifact zip: /kaggle/working/doubtnet_gpu_artifacts.zip\n"}
+,{"stream_name":"stdout","time":1250.362661893,"data":"DONE! Ready to download doubtnet_gpu_artifacts.zip\n"}
+,{"stream_name":"stderr","time":1252.895450436,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1252.895479581,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1253.090537015,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1253.090568674,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1253.855659388,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1254.729956232,"data":"[NbConvertApp] Writing 289541 bytes to __results__.html\n"}
+]

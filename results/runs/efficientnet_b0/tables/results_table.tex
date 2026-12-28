@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{DoubtNet Uncertainty Quantification Benchmark.}
+\begin{tabular}{lcccccc}
+\hline
+Method & Acc $\uparrow$ & Macro-F1 $\uparrow$ & ECE $\downarrow$ & Brier $\downarrow$ & AURC $\downarrow$ & Error AUROC $\uparrow$ \\
+\hline
+Single Softmax & 0.959 $\pm$ 0.004 & 0.954 $\pm$ 0.004 & 0.026 $\pm$ 0.003 & 0.068 $\pm$ 0.002 & 0.008 $\pm$ 0.002 & 0.878 $\pm$ 0.022 \\
+Temperature Scaling & 0.959 $\pm$ 0.004 & 0.954 $\pm$ 0.004 & 0.047 $\pm$ 0.003 & 0.072 $\pm$ 0.001 & 0.008 $\pm$ 0.002 & 0.875 $\pm$ 0.022 \\
+MC Dropout & 0.959 $\pm$ 0.004 & 0.954 $\pm$ 0.005 & 0.025 $\pm$ 0.003 & 0.068 $\pm$ 0.002 & 0.008 $\pm$ 0.002 & 0.878 $\pm$ 0.022 \\
+Deep Ensemble & 0.970 & 0.965 & 0.030 & 0.059 & 0.005 & 0.863 \\
+Deep Ensemble + TS & 0.972 & 0.967 & 0.060 & 0.066 & 0.006 & 0.835 \\
+\hline
+\end{tabular}
+\end{table}

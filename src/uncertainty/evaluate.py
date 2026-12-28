@@ -193,6 +193,7 @@ def evaluate_run_directory(
         image_size=image_size,
         clip_percentiles=tuple(cfg["data"]["clip_percentiles"]),
         augment=False,
+        foreground_only=bool(cfg["data"].get("foreground_only", False)),
     )
 
     cam_engine = GradCAMPlusPlus(model, get_gradcam_target_layer(model, backbone))

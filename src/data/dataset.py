@@ -13,7 +13,34 @@ from torch.utils.data import DataLoader, Dataset
 from torchvision import transforms
 
 from src.data.prepare_figshare import CLASS_TO_ID
-from src.data.preprocess import letterbox_pad, slice_to_tensor
+from src.data.preprocess import (
+    letterbox_pad,
+    robust_intensity_normalize,
+    slice_to_tensor,
+    unit_slice_to_imagenet_tensor,
+)
+
+
+def _apply_domain_shift_augmentations(
+    unit_padded: np.ndarray,
+    spatial_aug: transforms.RandomApply,
+    flip_aug: transforms.RandomHorizontalFlip,
+    jitter_aug: transforms.RandomApply,
+    blur_aug: transforms.RandomApply,
+) -> np.ndarray:
+    """Apply train-only geometric + scanner-shift augmentations on a [0, 1] 2D slice."""
+    t = torch.from_numpy(np.asarray(unit_padded, dtype=np.float32)[None, :, :])
+    t = flip_aug(t)
+    t = spatial_aug(t)
+    t = jitter_aug(t)
+    if torch.rand(1).item() < 0.5:
+        gamma = float(torch.empty(1).uniform_(0.75, 1.35).item())
+        t = torch.clamp(t, 0.0, 1.0).pow(gamma)
+    t = blur_aug(t)
+    if torch.rand(1).item() < 0.5:
+        sigma = float(torch.empty(1).uniform_(0.01, 0.05).item())
+        t = torch.clamp(t + torch.randn_like(t) * sigma, 0.0, 1.0)
+    return torch.clamp(t, 0.0, 1.0).squeeze(0).numpy()
 
 
 class BrainTumorDataset(Dataset):
@@ -28,6 +55,8 @@ class BrainTumorDataset(Dataset):
         clip_percentiles: Tuple[float, float] = (1.0, 99.0),
         augment: bool = False,
         imagenet_norm: bool = True,
+        foreground_only: bool = False,
+        augment_profile: str = "basic",
     ) -> None:
         df = pd.read_csv(split_csv)
         self.df = df[df["split"] == split].reset_index(drop=True)
@@ -39,17 +68,37 @@ class BrainTumorDataset(Dataset):
         self.image_size = image_size
         self.clip_percentiles = clip_percentiles
         self.imagenet_norm = imagenet_norm
+        self.foreground_only = foreground_only
+        self.augment_profile = augment_profile
         self.augment = augment and (split == "train")
 
-        if self.augment:
+        if self.augment and self.augment_profile == "domain_shift":
+            self.spatial_aug = transforms.RandomApply(
+                [transforms.RandomAffine(degrees=15, translate=(0.04, 0.04), scale=(0.90, 1.10), fill=0.0)],
+                p=0.75,
+            )
+            self.flip_aug = transforms.RandomHorizontalFlip(p=0.5)
+            self.jitter_aug = transforms.RandomApply(
+                [transforms.ColorJitter(brightness=0.15, contrast=0.15)],
+                p=0.6,
+            )
+            self.blur_aug = transforms.RandomApply(
+                [transforms.GaussianBlur(kernel_size=3, sigma=(0.1, 1.2))],
+                p=0.3,
+            )
+        elif self.augment:
             self.spatial_aug = transforms.RandomApply(
                 [transforms.RandomAffine(degrees=12, translate=(0.04, 0.04), scale=(0.95, 1.05))],
                 p=0.7,
             )
             self.flip_aug = transforms.RandomHorizontalFlip(p=0.5)
+            self.jitter_aug = None
+            self.blur_aug = None
         else:
             self.spatial_aug = None
             self.flip_aug = None
+            self.jitter_aug = None
+            self.blur_aug = None
 
     def __len__(self) -> int:
         return len(self.df)
@@ -60,17 +109,37 @@ class BrainTumorDataset(Dataset):
         with Image.open(img_path) as im:
             raw_arr = np.asarray(im.convert("L"), dtype=np.float32)
 
-        tensor = slice_to_tensor(
-            raw_arr,
-            target_size=self.image_size,
-            clip_percentiles=self.clip_percentiles,
-            imagenet_norm=self.imagenet_norm,
-        )
+        if self.augment and self.augment_profile == "domain_shift" and self.imagenet_norm:
+            low_pct, high_pct = self.clip_percentiles
+            unit = robust_intensity_normalize(
+                raw_arr,
+                low_pct=low_pct,
+                high_pct=high_pct,
+                zscore=False,
+                foreground_only=self.foreground_only,
+            )
+            padded = letterbox_pad(unit, target_size=self.image_size, fill_value=0.0, is_mask=False)
+            aug_unit = _apply_domain_shift_augmentations(
+                padded,
+                self.spatial_aug,
+                self.flip_aug,
+                self.jitter_aug,
+                self.blur_aug,
+            )
+            tensor = unit_slice_to_imagenet_tensor(aug_unit)
+        else:
+            tensor = slice_to_tensor(
+                raw_arr,
+                target_size=self.image_size,
+                clip_percentiles=self.clip_percentiles,
+                imagenet_norm=self.imagenet_norm,
+                foreground_only=self.foreground_only,
+            )
 
-        # Apply train-only augmentations (never on val/test)
-        if self.augment and self.flip_aug is not None and self.spatial_aug is not None:
-            tensor = self.flip_aug(tensor)
-            tensor = self.spatial_aug(tensor)
+            # Apply train-only augmentations (never on val/test)
+            if self.augment and self.flip_aug is not None and self.spatial_aug is not None:
+                tensor = self.flip_aug(tensor)
+                tensor = self.spatial_aug(tensor)
 
         label_name = str(row["label"])
         label_id = int(row["label_id"]) if "label_id" in row else CLASS_TO_ID[label_name]

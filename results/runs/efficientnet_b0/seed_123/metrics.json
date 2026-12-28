@@ -1,0 +1,13 @@
+{
+  "seed": 123,
+  "backbone": "efficientnet_b0",
+  "best_val_macro_f1": 0.9060245987075256,
+  "val_loss": 0.3409756186426821,
+  "val_accuracy": 0.9088937093275488,
+  "val_macro_f1": 0.9060245987075256,
+  "test_loss": 0.13782059627220683,
+  "test_accuracy": 0.9630434782608696,
+  "test_macro_f1": 0.9584363791212578,
+  "epochs_completed": 19,
+  "smoke_test": false
+}

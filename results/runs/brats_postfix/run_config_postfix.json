@@ -1,0 +1,16 @@
+{
+  "training_performed": false,
+  "tuning_performed": false,
+  "inference_device": "CPU (CUDA unavailable)",
+  "seeds": [
+    42,
+    123,
+    2027
+  ],
+  "mc_dropout_passes": 30,
+  "mc_seed_offset": 90000,
+  "patient_bootstrap_replicates": 1000,
+  "slice_selection_per_plane": 2,
+  "approved_orientation": "canonical RAS; np.rot90(k=1) on image and mask; sagittal additionally np.fliplr",
+  "old_results_preserved_under_pre_fix_names": true
+}

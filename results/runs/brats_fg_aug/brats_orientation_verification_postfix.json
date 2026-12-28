@@ -1,0 +1,405 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "label": "glioma",
+      "case_id": "BraTS-GLI-00000-000",
+      "raw_codes": [
+        "L",
+        "P",
+        "S"
+      ],
+      "canonical_codes": [
+        "R",
+        "A",
+        "S"
+      ],
+      "planes": {
+        "axial": {
+          "slice_index": 74,
+          "shape": [
+            240,
+            240
+          ],
+          "mask_pixels": 1978
+        },
+        "coronal": {
+          "slice_index": 151,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 1403
+        },
+        "sagittal": {
+          "slice_index": 104,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 2103
+        }
+      }
+    },
+    {
+      "label": "glioma",
+      "case_id": "BraTS-GLI-00002-000",
+      "raw_codes": [
+        "L",
+        "P",
+        "S"
+      ],
+      "canonical_codes": [
+        "R",
+        "A",
+        "S"
+      ],
+      "planes": {
+        "axial": {
+          "slice_index": 78,
+          "shape": [
+            240,
+            240
+          ],
+          "mask_pixels": 5220
+        },
+        "coronal": {
+          "slice_index": 139,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 3520
+        },
+        "sagittal": {
+          "slice_index": 94,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 4407
+        }
+      }
+    },
+    {
+      "label": "glioma",
+      "case_id": "BraTS-GLI-00003-000",
+      "raw_codes": [
+        "L",
+        "P",
+        "S"
+      ],
+      "canonical_codes": [
+        "R",
+        "A",
+        "S"
+      ],
+      "planes": {
+        "axial": {
+          "slice_index": 109,
+          "shape": [
+            240,
+            240
+          ],
+          "mask_pixels": 2572
+        },
+        "coronal": {
+          "slice_index": 128,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 2224
+        },
+        "sagittal": {
+          "slice_index": 108,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 3021
+        }
+      }
+    },
+    {
+      "label": "glioma",
+      "case_id": "BraTS-GLI-00005-000",
+      "raw_codes": [
+        "L",
+        "P",
+        "S"
+      ],
+      "canonical_codes": [
+        "R",
+        "A",
+        "S"
+      ],
+      "planes": {
+        "axial": {
+          "slice_index": 100,
+          "shape": [
+            240,
+            240
+          ],
+          "mask_pixels": 3409
+        },
+        "coronal": {
+          "slice_index": 85,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 2212
+        },
+        "sagittal": {
+          "slice_index": 97,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 3395
+        }
+      }
+    },
+    {
+      "label": "glioma",
+      "case_id": "BraTS-GLI-00006-000",
+      "raw_codes": [
+        "L",
+        "P",
+        "S"
+      ],
+      "canonical_codes": [
+        "R",
+        "A",
+        "S"
+      ],
+      "planes": {
+        "axial": {
+          "slice_index": 69,
+          "shape": [
+            240,
+            240
+          ],
+          "mask_pixels": 3600
+        },
+        "coronal": {
+          "slice_index": 154,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 2714
+        },
+        "sagittal": {
+          "slice_index": 123,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 3421
+        }
+      }
+    },
+    {
+      "label": "meningioma",
+      "case_id": "BraTS-MEN-00004-000",
+      "raw_codes": [
+        "L",
+        "P",
+        "S"
+      ],
+      "canonical_codes": [
+        "R",
+        "A",
+        "S"
+      ],
+      "planes": {
+        "axial": {
+          "slice_index": 39,
+          "shape": [
+            240,
+            240
+          ],
+          "mask_pixels": 186
+        },
+        "coronal": {
+          "slice_index": 90,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 271
+        },
+        "sagittal": {
+          "slice_index": 94,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 214
+        }
+      }
+    },
+    {
+      "label": "meningioma",
+      "case_id": "BraTS-MEN-00008-000",
+      "raw_codes": [
+        "L",
+        "P",
+        "S"
+      ],
+      "canonical_codes": [
+        "R",
+        "A",
+        "S"
+      ],
+      "planes": {
+        "axial": {
+          "slice_index": 23,
+          "shape": [
+            240,
+            240
+          ],
+          "mask_pixels": 506
+        },
+        "coronal": {
+          "slice_index": 94,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 544
+        },
+        "sagittal": {
+          "slice_index": 124,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 623
+        }
+      }
+    },
+    {
+      "label": "meningioma",
+      "case_id": "BraTS-MEN-00010-000",
+      "raw_codes": [
+        "L",
+        "P",
+        "S"
+      ],
+      "canonical_codes": [
+        "R",
+        "A",
+        "S"
+      ],
+      "planes": {
+        "axial": {
+          "slice_index": 103,
+          "shape": [
+            240,
+            240
+          ],
+          "mask_pixels": 326
+        },
+        "coronal": {
+          "slice_index": 171,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 337
+        },
+        "sagittal": {
+          "slice_index": 95,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 340
+        }
+      }
+    },
+    {
+      "label": "meningioma",
+      "case_id": "BraTS-MEN-00012-000",
+      "raw_codes": [
+        "L",
+        "P",
+        "S"
+      ],
+      "canonical_codes": [
+        "R",
+        "A",
+        "S"
+      ],
+      "planes": {
+        "axial": {
+          "slice_index": 77,
+          "shape": [
+            240,
+            240
+          ],
+          "mask_pixels": 201
+        },
+        "coronal": {
+          "slice_index": 112,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 195
+        },
+        "sagittal": {
+          "slice_index": 182,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 373
+        }
+      }
+    },
+    {
+      "label": "meningioma",
+      "case_id": "BraTS-MEN-00016-000",
+      "raw_codes": [
+        "L",
+        "P",
+        "S"
+      ],
+      "canonical_codes": [
+        "R",
+        "A",
+        "S"
+      ],
+      "planes": {
+        "axial": {
+          "slice_index": 114,
+          "shape": [
+            240,
+            240
+          ],
+          "mask_pixels": 761
+        },
+        "coronal": {
+          "slice_index": 87,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 592
+        },
+        "sagittal": {
+          "slice_index": 154,
+          "shape": [
+            155,
+            240
+          ],
+          "mask_pixels": 741
+        }
+      }
+    }
+  ]
+}

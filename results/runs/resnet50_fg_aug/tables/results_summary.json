@@ -1,0 +1,822 @@
+{
+  "num_seeds": 3,
+  "temperatures_val": [
+    1.977393683545448,
+    1.3030384653541942,
+    1.480671434688056
+  ],
+  "methods": {
+    "softmax": {
+      "per_seed": [
+        {
+          "accuracy": 0.9519038076152304,
+          "macro_f1": 0.9528290099220332,
+          "macro_auroc": 0.9882054963709653,
+          "per_class_recall": {
+            "glioma": 0.8957345971563981,
+            "meningioma": 0.9858156028368794,
+            "pituitary": 1.0
+          },
+          "per_class_auroc": {
+            "glioma": 0.9820300157977884,
+            "meningioma": 0.9825864733151075,
+            "pituitary": 1.0
+          },
+          "brier_score": 0.09193892190073062,
+          "nll": 0.2817547064413793,
+          "ece_equal": 0.04573851018755644,
+          "ece_adaptive": 0.03598260581466063,
+          "aurc": 0.011554006893087524,
+          "e_aurc": 0.010378415781920435,
+          "error_detection_auroc": 0.8304385964912281,
+          "triage": {
+            "auto_threshold": 0.25,
+            "escalate_threshold": 0.65,
+            "tiers": {
+              "AUTO-READ": {
+                "count": 478,
+                "fraction": 0.9579158316633266,
+                "accuracy": 0.9644351464435147
+              },
+              "STANDARD REVIEW": {
+                "count": 14,
+                "fraction": 0.028056112224448898,
+                "accuracy": 0.5714285714285714
+              },
+              "ESCALATE / ABSTAIN": {
+                "count": 7,
+                "fraction": 0.014028056112224449,
+                "accuracy": 0.8571428571428571
+              }
+            }
+          },
+          "confusion_matrix": [
+            [
+              189,
+              21,
+              1
+            ],
+            [
+              0,
+              139,
+              2
+            ],
+            [
+              0,
+              0,
+              147
+            ]
+          ]
+        },
+        {
+          "accuracy": 0.9398797595190381,
+          "macro_f1": 0.9406356011354764,
+          "macro_auroc": 0.9834820190347785,
+          "per_class_recall": {
+            "glioma": 0.8909952606635071,
+            "meningioma": 0.9716312056737588,
+            "pituitary": 0.9795918367346939
+          },
+          "per_class_auroc": {
+            "glioma": 0.9751020273828331,
+            "meningioma": 0.9756725702286144,
+            "pituitary": 0.999671459492888
+          },
+          "brier_score": 0.10756728559786954,
+          "nll": 0.22371506000167588,
+          "ece_equal": 0.033997959688626296,
+          "ece_adaptive": 0.02591084580545411,
+          "aurc": 0.017168382819618504,
+          "e_aurc": 0.015323856223637161,
+          "error_detection_auroc": 0.8154228855721393,
+          "triage": {
+            "auto_threshold": 0.25,
+            "escalate_threshold": 0.65,
+            "tiers": {
+              "AUTO-READ": {
+                "count": 429,
+                "fraction": 0.8597194388777555,
+                "accuracy": 0.965034965034965
+              },
+              "STANDARD REVIEW": {
+                "count": 52,
+                "fraction": 0.10420841683366733,
+                "accuracy": 0.8076923076923077
+              },
+              "ESCALATE / ABSTAIN": {
+                "count": 18,
+                "fraction": 0.036072144288577156,
+                "accuracy": 0.7222222222222222
+              }
+            }
+          },
+          "confusion_matrix": [
+            [
+              188,
+              23,
+              0
+            ],
+            [
+              2,
+              137,
+              2
+            ],
+            [
+              0,
+              3,
+              144
+            ]
+          ]
+        },
+        {
+          "accuracy": 0.9338677354709419,
+          "macro_f1": 0.9351086709127611,
+          "macro_auroc": 0.9874094150558251,
+          "per_class_recall": {
+            "glioma": 0.8815165876777251,
+            "meningioma": 0.9716312056737588,
+            "pituitary": 0.9727891156462585
+          },
+          "per_class_auroc": {
+            "glioma": 0.9783603212216957,
+            "meningioma": 0.9844090494869051,
+            "pituitary": 0.9994588744588744
+          },
+          "brier_score": 0.11026370921358655,
+          "nll": 0.32545008886555954,
+          "ece_equal": 0.047796440345148544,
+          "ece_adaptive": 0.04314287752980103,
+          "aurc": 0.026725687296939235,
+          "e_aurc": 0.024489130158656506,
+          "error_detection_auroc": 0.7735076082715568,
+          "triage": {
+            "auto_threshold": 0.25,
+            "escalate_threshold": 0.65,
+            "tiers": {
+              "AUTO-READ": {
+                "count": 461,
+                "fraction": 0.9238476953907816,
+                "accuracy": 0.9566160520607375
+              },
+              "STANDARD REVIEW": {
+                "count": 26,
+                "fraction": 0.052104208416833664,
+                "accuracy": 0.7692307692307693
+              },
+              "ESCALATE / ABSTAIN": {
+                "count": 12,
+                "fraction": 0.02404809619238477,
+                "accuracy": 0.4166666666666667
+              }
+            }
+          },
+          "confusion_matrix": [
+            [
+              186,
+              25,
+              0
+            ],
+            [
+              3,
+              137,
+              1
+            ],
+            [
+              0,
+              4,
+              143
+            ]
+          ]
+        }
+      ],
+      "summary": {
+        "accuracy": {
+          "mean": 0.9418837675350703,
+          "std": 0.007498311396340522
+        },
+        "macro_f1": {
+          "mean": 0.9428577606567569,
+          "std": 0.007402976804610265
+        },
+        "macro_auroc": {
+          "mean": 0.9863656434871896,
+          "std": 0.0020647685668514185
+        },
+        "brier_score": {
+          "mean": 0.10325663890406223,
+          "std": 0.008078189306376164
+        },
+        "nll": {
+          "mean": 0.2769732851028716,
+          "std": 0.041670537289521185
+        },
+        "ece_equal": {
+          "mean": 0.0425109700737771,
+          "std": 0.006077953520533357
+        },
+        "ece_adaptive": {
+          "mean": 0.03501210971663859,
+          "std": 0.007068339095074206
+        },
+        "aurc": {
+          "mean": 0.01848269233654842,
+          "std": 0.006263147701641931
+        },
+        "e_aurc": {
+          "mean": 0.016730467388071366,
+          "std": 0.005845909184001506
+        },
+        "error_detection_auroc": {
+          "mean": 0.8064563634449747,
+          "std": 0.024091260437619073
+        }
+      }
+    },
+    "temperature_scaling": {
+      "per_seed": [
+        {
+          "accuracy": 0.9519038076152304,
+          "macro_f1": 0.9528290099220332,
+          "macro_auroc": 0.9881383428087306,
+          "per_class_recall": {
+            "glioma": 0.8957345971563981,
+            "meningioma": 0.9858156028368794,
+            "pituitary": 1.0
+          },
+          "per_class_auroc": {
+            "glioma": 0.9820464718272774,
+            "meningioma": 0.9823685565989144,
+            "pituitary": 1.0
+          },
+          "brier_score": 0.08627927479003915,
+          "nll": 0.18196601328748496,
+          "ece_equal": 0.019368767563678942,
+          "ece_adaptive": 0.01686237911870556,
+          "aurc": 0.012093626365760746,
+          "e_aurc": 0.010918035254593656,
+          "error_detection_auroc": 0.8244736842105264,
+          "triage": {
+            "auto_threshold": 0.25,
+            "escalate_threshold": 0.65,
+            "tiers": {
+              "AUTO-READ": {
+                "count": 421,
+                "fraction": 0.843687374749499,
+                "accuracy": 0.9762470308788599
+              },
+              "STANDARD REVIEW": {
+                "count": 60,
+                "fraction": 0.12024048096192384,
+                "accuracy": 0.8833333333333333
+              },
+              "ESCALATE / ABSTAIN": {
+                "count": 18,
+                "fraction": 0.036072144288577156,
+                "accuracy": 0.6111111111111112
+              }
+            }
+          },
+          "confusion_matrix": [
+            [
+              189,
+              21,
+              1
+            ],
+            [
+              0,
+              139,
+              2
+            ],
+            [
+              0,
+              0,
+              147
+            ]
+          ]
+        },
+        {
+          "accuracy": 0.9398797595190381,
+          "macro_f1": 0.9406356011354764,
+          "macro_auroc": 0.9836431688077635,
+          "per_class_recall": {
+            "glioma": 0.8909952606635071,
+            "meningioma": 0.9716312056737588,
+            "pituitary": 0.9795918367346939
+          },
+          "per_class_auroc": {
+            "glioma": 0.9755463401790416,
+            "meningioma": 0.9756923808391775,
+            "pituitary": 0.9996907854050711
+          },
+          "brier_score": 0.10544447731924576,
+          "nll": 0.20656688486867317,
+          "ece_equal": 0.021700761389094707,
+          "ece_adaptive": 0.024069616821848227,
+          "aurc": 0.017437045177542812,
+          "e_aurc": 0.015592518581561469,
+          "error_detection_auroc": 0.8130063965884862,
+          "triage": {
+            "auto_threshold": 0.25,
+            "escalate_threshold": 0.65,
+            "tiers": {
+              "AUTO-READ": {
+                "count": 363,
+                "fraction": 0.7274549098196392,
+                "accuracy": 0.9807162534435262
+              },
+              "STANDARD REVIEW": {
+                "count": 109,
+                "fraction": 0.218436873747495,
+                "accuracy": 0.8532110091743119
+              },
+              "ESCALATE / ABSTAIN": {
+                "count": 27,
+                "fraction": 0.05410821643286573,
+                "accuracy": 0.7407407407407407
+              }
+            }
+          },
+          "confusion_matrix": [
+            [
+              188,
+              23,
+              0
+            ],
+            [
+              2,
+              137,
+              2
+            ],
+            [
+              0,
+              3,
+              144
+            ]
+          ]
+        },
+        {
+          "accuracy": 0.9338677354709419,
+          "macro_f1": 0.9351086709127611,
+          "macro_auroc": 0.98739034982224,
+          "per_class_recall": {
+            "glioma": 0.8815165876777251,
+            "meningioma": 0.9716312056737588,
+            "pituitary": 0.9727891156462585
+          },
+          "per_class_auroc": {
+            "glioma": 0.9785413375460769,
+            "meningioma": 0.9841515115495859,
+            "pituitary": 0.9994782003710575
+          },
+          "brier_score": 0.10757873059015598,
+          "nll": 0.2493788063444509,
+          "ece_equal": 0.032193641232288905,
+          "ece_adaptive": 0.030083408358937927,
+          "aurc": 0.02699146205199693,
+          "e_aurc": 0.0247549049137142,
+          "error_detection_auroc": 0.7685654831577579,
+          "triage": {
+            "auto_threshold": 0.25,
+            "escalate_threshold": 0.65,
+            "tiers": {
+              "AUTO-READ": {
+                "count": 412,
+                "fraction": 0.8256513026052105,
+                "accuracy": 0.9684466019417476
+              },
+              "STANDARD REVIEW": {
+                "count": 61,
+                "fraction": 0.12224448897795591,
+                "accuracy": 0.8360655737704918
+              },
+              "ESCALATE / ABSTAIN": {
+                "count": 26,
+                "fraction": 0.052104208416833664,
+                "accuracy": 0.6153846153846154
+              }
+            }
+          },
+          "confusion_matrix": [
+            [
+              186,
+              25,
+              0
+            ],
+            [
+              3,
+              137,
+              1
+            ],
+            [
+              0,
+              4,
+              143
+            ]
+          ]
+        }
+      ],
+      "summary": {
+        "accuracy": {
+          "mean": 0.9418837675350703,
+          "std": 0.007498311396340522
+        },
+        "macro_f1": {
+          "mean": 0.9428577606567569,
+          "std": 0.007402976804610265
+        },
+        "macro_auroc": {
+          "mean": 0.986390620479578,
+          "std": 0.001966594585178013
+        },
+        "brier_score": {
+          "mean": 0.09976749423314696,
+          "std": 0.00957732763927988
+        },
+        "nll": {
+          "mean": 0.21263723483353633,
+          "std": 0.02785388097982355
+        },
+        "ece_equal": {
+          "mean": 0.024421056728354183,
+          "std": 0.00557789393968422
+        },
+        "ece_adaptive": {
+          "mean": 0.023671801433163903,
+          "std": 0.0054047877759985695
+        },
+        "aurc": {
+          "mean": 0.018840711198433495,
+          "std": 0.006162471677131689
+        },
+        "e_aurc": {
+          "mean": 0.01708848624995644,
+          "std": 0.005747067654583218
+        },
+        "error_detection_auroc": {
+          "mean": 0.8020151879855901,
+          "std": 0.02411136296650023
+        }
+      }
+    },
+    "mc_dropout": {
+      "per_seed": [
+        {
+          "accuracy": 0.9519038076152304,
+          "macro_f1": 0.9528290099220332,
+          "macro_auroc": 0.9881418030150977,
+          "per_class_recall": {
+            "glioma": 0.8957345971563981,
+            "meningioma": 0.9858156028368794,
+            "pituitary": 1.0
+          },
+          "per_class_auroc": {
+            "glioma": 0.9818983675618747,
+            "meningioma": 0.9825270414834185,
+            "pituitary": 1.0
+          },
+          "brier_score": 0.09205796439916247,
+          "nll": 0.2805092922078257,
+          "ece_equal": 0.045751183979536494,
+          "ece_adaptive": 0.03576573228152008,
+          "aurc": 0.011662104696550633,
+          "e_aurc": 0.010486513585383543,
+          "error_detection_auroc": 0.8294736842105264,
+          "triage": {
+            "auto_threshold": 0.25,
+            "escalate_threshold": 0.65,
+            "tiers": {
+              "AUTO-READ": {
+                "count": 478,
+                "fraction": 0.9579158316633266,
+                "accuracy": 0.9644351464435147
+              },
+              "STANDARD REVIEW": {
+                "count": 14,
+                "fraction": 0.028056112224448898,
+                "accuracy": 0.5714285714285714
+              },
+              "ESCALATE / ABSTAIN": {
+                "count": 7,
+                "fraction": 0.014028056112224449,
+                "accuracy": 0.8571428571428571
+              }
+            }
+          },
+          "confusion_matrix": [
+            [
+              189,
+              21,
+              1
+            ],
+            [
+              0,
+              139,
+              2
+            ],
+            [
+              0,
+              0,
+              147
+            ]
+          ]
+        },
+        {
+          "accuracy": 0.9398797595190381,
+          "macro_f1": 0.9406356011354764,
+          "macro_auroc": 0.9835905517635153,
+          "per_class_recall": {
+            "glioma": 0.8909952606635071,
+            "meningioma": 0.9716312056737588,
+            "pituitary": 0.9795918367346939
+          },
+          "per_class_auroc": {
+            "glioma": 0.9753488678251712,
+            "meningioma": 0.9757320020603035,
+            "pituitary": 0.9996907854050711
+          },
+          "brier_score": 0.10750056523947196,
+          "nll": 0.22217923406316864,
+          "ece_equal": 0.03500853673399167,
+          "ece_adaptive": 0.029352774891687815,
+          "aurc": 0.016919062395866342,
+          "e_aurc": 0.015074535799884999,
+          "error_detection_auroc": 0.8169154228855722,
+          "triage": {
+            "auto_threshold": 0.25,
+            "escalate_threshold": 0.65,
+            "tiers": {
+              "AUTO-READ": {
+                "count": 426,
+                "fraction": 0.8537074148296593,
+                "accuracy": 0.9647887323943662
+              },
+              "STANDARD REVIEW": {
+                "count": 55,
+                "fraction": 0.11022044088176353,
+                "accuracy": 0.8181818181818182
+              },
+              "ESCALATE / ABSTAIN": {
+                "count": 18,
+                "fraction": 0.036072144288577156,
+                "accuracy": 0.7222222222222222
+              }
+            }
+          },
+          "confusion_matrix": [
+            [
+              188,
+              23,
+              0
+            ],
+            [
+              2,
+              137,
+              2
+            ],
+            [
+              0,
+              3,
+              144
+            ]
+          ]
+        },
+        {
+          "accuracy": 0.9338677354709419,
+          "macro_f1": 0.9351086709127611,
+          "macro_auroc": 0.9875061260959642,
+          "per_class_recall": {
+            "glioma": 0.8815165876777251,
+            "meningioma": 0.9716312056737588,
+            "pituitary": 0.9727891156462585
+          },
+          "per_class_auroc": {
+            "glioma": 0.9784919694576093,
+            "meningioma": 0.9845675343714093,
+            "pituitary": 0.9994588744588744
+          },
+          "brier_score": 0.11021966018236631,
+          "nll": 0.3232186355421931,
+          "ece_equal": 0.04589934876526409,
+          "ece_adaptive": 0.04303754213295511,
+          "aurc": 0.026584230132235286,
+          "e_aurc": 0.024347672993952556,
+          "error_detection_auroc": 0.7742879438158408,
+          "triage": {
+            "auto_threshold": 0.25,
+            "escalate_threshold": 0.65,
+            "tiers": {
+              "AUTO-READ": {
+                "count": 459,
+                "fraction": 0.9198396793587175,
+                "accuracy": 0.9586056644880174
+              },
+              "STANDARD REVIEW": {
+                "count": 28,
+                "fraction": 0.056112224448897796,
+                "accuracy": 0.75
+              },
+              "ESCALATE / ABSTAIN": {
+                "count": 12,
+                "fraction": 0.02404809619238477,
+                "accuracy": 0.4166666666666667
+              }
+            }
+          },
+          "confusion_matrix": [
+            [
+              186,
+              25,
+              0
+            ],
+            [
+              3,
+              137,
+              1
+            ],
+            [
+              0,
+              4,
+              143
+            ]
+          ]
+        }
+      ],
+      "summary": {
+        "accuracy": {
+          "mean": 0.9418837675350703,
+          "std": 0.007498311396340522
+        },
+        "macro_f1": {
+          "mean": 0.9428577606567569,
+          "std": 0.007402976804610265
+        },
+        "macro_auroc": {
+          "mean": 0.9864128269581923,
+          "std": 0.0020124527724888434
+        },
+        "brier_score": {
+          "mean": 0.10325939660700025,
+          "std": 0.007998017752635441
+        },
+        "nll": {
+          "mean": 0.2753023872710625,
+          "std": 0.04141315456933332
+        },
+        "ece_equal": {
+          "mean": 0.04221968982626408,
+          "std": 0.005099414011503342
+        },
+        "ece_adaptive": {
+          "mean": 0.03605201643538767,
+          "std": 0.005590449151572849
+        },
+        "aurc": {
+          "mean": 0.018388465741550755,
+          "std": 0.006179903803124454
+        },
+        "e_aurc": {
+          "mean": 0.0166362407930737,
+          "std": 0.005765537089855736
+        },
+        "error_detection_auroc": {
+          "mean": 0.8068923503039797,
+          "std": 0.02361797301081404
+        }
+      }
+    },
+    "deep_ensemble": {
+      "metrics": {
+        "accuracy": 0.9498997995991983,
+        "macro_f1": 0.9513673062221476,
+        "macro_auroc": 0.987345328831882,
+        "per_class_recall": {
+          "glioma": 0.8909952606635071,
+          "meningioma": 0.9858156028368794,
+          "pituitary": 1.0
+        },
+        "per_class_auroc": {
+          "glioma": 0.9804173249078463,
+          "meningioma": 0.9817346170608978,
+          "pituitary": 0.9998840445269017
+        },
+        "brier_score": 0.09178195669761256,
+        "nll": 0.20890908937580463,
+        "ece_equal": 0.03286998145005411,
+        "ece_adaptive": 0.03096003185611106,
+        "aurc": 0.013542311770759588,
+        "e_aurc": 0.012265830964262774,
+        "error_detection_auroc": 0.810886075949367,
+        "triage": {
+          "auto_threshold": 0.25,
+          "escalate_threshold": 0.65,
+          "tiers": {
+            "AUTO-READ": {
+              "count": 440,
+              "fraction": 0.8817635270541082,
+              "accuracy": 0.9659090909090909
+            },
+            "STANDARD REVIEW": {
+              "count": 48,
+              "fraction": 0.09619238476953908,
+              "accuracy": 0.8541666666666666
+            },
+            "ESCALATE / ABSTAIN": {
+              "count": 11,
+              "fraction": 0.022044088176352707,
+              "accuracy": 0.7272727272727273
+            }
+          }
+        },
+        "confusion_matrix": [
+          [
+            188,
+            23,
+            0
+          ],
+          [
+            1,
+            139,
+            1
+          ],
+          [
+            0,
+            0,
+            147
+          ]
+        ]
+      }
+    },
+    "deep_ensemble_ts": {
+      "metrics": {
+        "accuracy": 0.9458917835671342,
+        "macro_f1": 0.9472480761232008,
+        "macro_auroc": 0.9882192937683473,
+        "per_class_recall": {
+          "glioma": 0.8909952606635071,
+          "meningioma": 0.9787234042553191,
+          "pituitary": 0.9931972789115646
+        },
+        "per_class_auroc": {
+          "glioma": 0.9819312796208531,
+          "meningioma": 0.9827845794207377,
+          "pituitary": 0.9999420222634509
+        },
+        "brier_score": 0.08980828066634655,
+        "nll": 0.18473981539470444,
+        "ece_equal": 0.01652386047160581,
+        "ece_adaptive": 0.013998868468148115,
+        "aurc": 0.013229115436506275,
+        "e_aurc": 0.011738162705908006,
+        "error_detection_auroc": 0.8327840552416823,
+        "triage": {
+          "auto_threshold": 0.25,
+          "escalate_threshold": 0.65,
+          "tiers": {
+            "AUTO-READ": {
+              "count": 392,
+              "fraction": 0.7855711422845691,
+              "accuracy": 0.9795918367346939
+            },
+            "STANDARD REVIEW": {
+              "count": 82,
+              "fraction": 0.16432865731462926,
+              "accuracy": 0.8780487804878049
+            },
+            "ESCALATE / ABSTAIN": {
+              "count": 25,
+              "fraction": 0.050100200400801605,
+              "accuracy": 0.64
+            }
+          }
+        },
+        "confusion_matrix": [
+          [
+            188,
+            23,
+            0
+          ],
+          [
+            2,
+            138,
+            1
+          ],
+          [
+            0,
+            1,
+            146
+          ]
+        ]
+      }
+    }
+  },
+  "explainability": {
+    "num_eval_slices": 499,
+    "num_gallery_samples": 6,
+    "energy_inside_mask_mean": 0.08099013043966952,
+    "energy_inside_mask_std": 0.06814535797737721,
+    "pointing_game_hit_rate": 0.11422845691382766,
+    "mask_area_fraction_mean": 0.017378507014028054,
+    "cam_mask_iou_mean": 0.09454830443706272,
+    "mask_deletion_drop_mean": 0.06627518311142921
+  }
+}

@@ -10,6 +10,7 @@ from typing import Any, Sequence
 import numpy as np
 import pandas as pd
 import torch
+import yaml
 from PIL import Image
 from sklearn.metrics import accuracy_score, f1_score
 
@@ -215,9 +216,17 @@ def evaluate_backbone_on_brats(
     mc_passes: int = DEFAULT_MC_PASSES,
     bootstrap_replicates: int = 1000,
     bootstrap_seed: int = 4027,
+    foreground_only: bool | None = None,
 ) -> dict[str, Any]:
     """Save per-seed frozen logits and compare TS, head-only MC Dropout, and ensemble."""
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if foreground_only is None:
+        cfg_path = run_root / f"seed_{int(seeds[0])}" / "config_used.yaml"
+        if cfg_path.is_file():
+            cfg_used = yaml.safe_load(cfg_path.read_text(encoding="utf-8")) or {}
+            foreground_only = bool(cfg_used.get("data", {}).get("foreground_only", False))
+        else:
+            foreground_only = False
     df = pd.read_csv(brats_meta_csv)
     required_columns = {"image", "label", "pid"}
     if df.empty or not required_columns.issubset(df.columns):
@@ -255,7 +264,13 @@ def evaluate_backbone_on_brats(
             images = []
             for relative_path in image_paths[start:stop]:
                 with Image.open(brats_data_root / relative_path) as image:
-                    images.append(slice_to_tensor(np.asarray(image.convert("L"), dtype=np.float32), target_size=image_size))
+                    images.append(
+                        slice_to_tensor(
+                            np.asarray(image.convert("L"), dtype=np.float32),
+                            target_size=image_size,
+                            foreground_only=foreground_only,
+                        )
+                    )
             xb = torch.stack(images).to(device, non_blocking=True)
 
             # One backbone call per batch. Dropout is enabled only in the classifier head.

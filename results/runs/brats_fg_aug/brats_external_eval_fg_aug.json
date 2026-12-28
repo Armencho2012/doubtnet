@@ -1,0 +1,346 @@
+{
+  "resnet50_fg_aug": {
+    "backbone": "resnet50",
+    "num_slices": 13445,
+    "num_patients": 2247,
+    "seeds": [
+      42,
+      123,
+      2027
+    ],
+    "mc_passes": 30,
+    "inference_device": "cuda",
+    "backbone_calls_per_seed_batch": 1,
+    "patient_bootstrap_replicates": 1000,
+    "checkpoint_sha256": {
+      "42": "a4e9dbafddc46230ba6c7512396fc2883b3207d95df0c08664f5427134c94a35",
+      "123": "5962ffdc92e36f91915b01d4f265f9144fa865c563c687eb557099522abf62fb",
+      "2027": "16990c675d037bb8c1b08be6cb56f7c216aae64df467e798b49110a1349f914d"
+    },
+    "saved_validation_temperatures": {
+      "42": 1.480671434688056,
+      "123": 1.977393683545448,
+      "2027": 1.3030384653541942
+    },
+    "temperature_source_seed_order": [
+      123,
+      2027,
+      42
+    ],
+    "methods": {
+      "temperature_scaling": {
+        "metrics": {
+          "accuracy": 0.7520267757530681,
+          "macro_f1_gli_men": 0.7498820988963162,
+          "per_class_recall": {
+            "glioma": 0.7564614974686917,
+            "meningioma": 0.7464219565583432
+          },
+          "pituitary_false_positive_rate": 0.0,
+          "ece_equal": 0.038162056173930405,
+          "aurc": 0.13432450759122566,
+          "error_detection_auroc": 0.7173845420808035
+        },
+        "patient_bootstrap_95ci": {
+          "accuracy": {
+            "ci95_low": 0.7382532107277832,
+            "ci95_high": 0.7657633321051489
+          },
+          "macro_f1_gli_men": {
+            "ci95_low": 0.7361622031502576,
+            "ci95_high": 0.7634854173503867
+          },
+          "pituitary_false_positive_rate": {
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "ece_equal": {
+            "ci95_low": 0.028525329701755715,
+            "ci95_high": 0.050787838416825895
+          },
+          "aurc": {
+            "ci95_low": 0.12205892852057788,
+            "ci95_high": 0.14768082949958788
+          },
+          "error_detection_auroc": {
+            "ci95_low": 0.7021851958346392,
+            "ci95_high": 0.7318979246619364
+          },
+          "per_class_recall": {
+            "glioma": {
+              "ci95_low": 0.736743938182787,
+              "ci95_high": 0.7765887290167865
+            },
+            "meningioma": {
+              "ci95_low": 0.7259236846528829,
+              "ci95_high": 0.7656857139783141
+            }
+          }
+        },
+        "bootstrap_unit": "patient_id, stratified by glioma/meningioma; all slices of each sampled patient"
+      },
+      "mc_dropout": {
+        "metrics": {
+          "accuracy": 0.7511342506507995,
+          "macro_f1_gli_men": 0.7491726209146339,
+          "per_class_recall": {
+            "glioma": 0.751931787903011,
+            "meningioma": 0.7501262838861761
+          },
+          "pituitary_false_positive_rate": 0.0,
+          "ece_equal": 0.09583114696120032,
+          "aurc": 0.1371914299337442,
+          "error_detection_auroc": 0.7157193396847599
+        },
+        "patient_bootstrap_95ci": {
+          "accuracy": {
+            "ci95_low": 0.7373123989964335,
+            "ci95_high": 0.7646254474916547
+          },
+          "macro_f1_gli_men": {
+            "ci95_low": 0.7352001404416675,
+            "ci95_high": 0.7626847606414885
+          },
+          "pituitary_false_positive_rate": {
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "ece_equal": {
+            "ci95_low": 0.08435011128569454,
+            "ci95_high": 0.10805960124645027
+          },
+          "aurc": {
+            "ci95_low": 0.12475367134961414,
+            "ci95_high": 0.15158622784476516
+          },
+          "error_detection_auroc": {
+            "ci95_low": 0.7007603396785278,
+            "ci95_high": 0.7302231937065258
+          },
+          "per_class_recall": {
+            "glioma": {
+              "ci95_low": 0.732210897948308,
+              "ci95_high": 0.7723288036237677
+            },
+            "meningioma": {
+              "ci95_low": 0.7302121926574604,
+              "ci95_high": 0.7697615165571259
+            }
+          }
+        },
+        "bootstrap_unit": "patient_id, stratified by glioma/meningioma; all slices of each sampled patient"
+      },
+      "deep_ensemble": {
+        "metrics": {
+          "accuracy": 0.7508367422833767,
+          "macro_f1_gli_men": 0.7488594259361087,
+          "per_class_recall": {
+            "glioma": 0.751931787903011,
+            "meningioma": 0.7494527698265702
+          },
+          "pituitary_false_positive_rate": 0.0,
+          "ece_equal": 0.09692136007421742,
+          "aurc": 0.1372071660175594,
+          "error_detection_auroc": 0.7161340696221715
+        },
+        "patient_bootstrap_95ci": {
+          "accuracy": {
+            "ci95_low": 0.7371469557040022,
+            "ci95_high": 0.7643617644949859
+          },
+          "macro_f1_gli_men": {
+            "ci95_low": 0.7349518663050866,
+            "ci95_high": 0.7623022647792963
+          },
+          "pituitary_false_positive_rate": {
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "ece_equal": {
+            "ci95_low": 0.08539182936387785,
+            "ci95_high": 0.10909474393435165
+          },
+          "aurc": {
+            "ci95_low": 0.12481487887022799,
+            "ci95_high": 0.15156445091379073
+          },
+          "error_detection_auroc": {
+            "ci95_low": 0.70081690356046,
+            "ci95_high": 0.7305735636491458
+          },
+          "per_class_recall": {
+            "glioma": {
+              "ci95_low": 0.7323374633626433,
+              "ci95_high": 0.7724487077005062
+            },
+            "meningioma": {
+              "ci95_low": 0.729370061346074,
+              "ci95_high": 0.7686003239296153
+            }
+          }
+        },
+        "bootstrap_unit": "patient_id, stratified by glioma/meningioma; all slices of each sampled patient"
+      }
+    },
+    "per_seed_metrics": [
+      {
+        "seed": 42,
+        "temperature_val": 1.480671434688056,
+        "temperature_scaling": {
+          "accuracy": 0.7570100409074005,
+          "macro_f1_gli_men": 0.7534166188180346,
+          "per_class_recall": {
+            "glioma": 0.7937649880095923,
+            "meningioma": 0.710557332884324
+          },
+          "pituitary_false_positive_rate": 0.0014131647452584604,
+          "ece_equal": 0.09164491458144028,
+          "aurc": 0.13473671440898094,
+          "error_detection_auroc": 0.7223232702162301
+        },
+        "mc_dropout": {
+          "accuracy": 0.7572331721829676,
+          "macro_f1_gli_men": 0.7536080300226496,
+          "per_class_recall": {
+            "glioma": 0.794031441513456,
+            "meningioma": 0.7107257113992255
+          },
+          "pituitary_false_positive_rate": 0.001338787653402752,
+          "ece_equal": 0.14301082711532892,
+          "aurc": 0.13400427119814645,
+          "error_detection_auroc": 0.7235323427819217
+        }
+      },
+      {
+        "seed": 123,
+        "temperature_val": 1.977393683545448,
+        "temperature_scaling": {
+          "accuracy": 0.7314986984008925,
+          "macro_f1_gli_men": 0.731803139234399,
+          "per_class_recall": {
+            "glioma": 0.6877164934718891,
+            "meningioma": 0.7868328001347028
+          },
+          "pituitary_false_positive_rate": 0.0017850502045370026,
+          "ece_equal": 0.0769641649076264,
+          "aurc": 0.15637781490484548,
+          "error_detection_auroc": 0.6963049034836577
+        },
+        "mc_dropout": {
+          "accuracy": 0.7315730754927482,
+          "macro_f1_gli_men": 0.73187043467795,
+          "per_class_recall": {
+            "glioma": 0.6881161737276845,
+            "meningioma": 0.7864960431048998
+          },
+          "pituitary_false_positive_rate": 0.0017850502045370026,
+          "ece_equal": 0.1755638832308754,
+          "aurc": 0.15455588803824993,
+          "error_detection_auroc": 0.7016657838031103
+        }
+      },
+      {
+        "seed": 2027,
+        "temperature_val": 1.3030384653541942,
+        "temperature_scaling": {
+          "accuracy": 0.733953142432131,
+          "macro_f1_gli_men": 0.731550354487499,
+          "per_class_recall": {
+            "glioma": 0.7420730082600586,
+            "meningioma": 0.7236908570466408
+          },
+          "pituitary_false_positive_rate": 0.0,
+          "ece_equal": 0.043030215847443265,
+          "aurc": 0.17522077306405393,
+          "error_detection_auroc": 0.6573401553568327
+        },
+        "mc_dropout": {
+          "accuracy": 0.7332093715135738,
+          "macro_f1_gli_men": 0.7308151323183657,
+          "per_class_recall": {
+            "glioma": 0.7411404209965361,
+            "meningioma": 0.7231857215019364
+          },
+          "pituitary_false_positive_rate": 0.0,
+          "ece_equal": 0.08709684712460142,
+          "aurc": 0.172476899310544,
+          "error_detection_auroc": 0.6658556803515412
+        }
+      }
+    ],
+    "seed_mean_std": {
+      "temperature_scaling": {
+        "accuracy": {
+          "mean": 0.7408206272468081,
+          "std": 0.014074050940683548
+        },
+        "macro_f1_gli_men": {
+          "mean": 0.7389233708466442,
+          "std": 0.01255215728877807
+        },
+        "pituitary_false_positive_rate": {
+          "mean": 0.001066071649931821,
+          "std": 0.000941783558359865
+        },
+        "ece_equal": {
+          "mean": 0.07054643177883664,
+          "std": 0.024934668779303986
+        },
+        "aurc": {
+          "mean": 0.15544510079262677,
+          "std": 0.020258139549529132
+        },
+        "error_detection_auroc": {
+          "mean": 0.6919894430189069,
+          "std": 0.03270579006039346
+        },
+        "per_class_recall": {
+          "glioma": {
+            "mean": 0.7411848299138466,
+            "std": 0.053029825985093745
+          },
+          "meningioma": {
+            "mean": 0.7403603300218892,
+            "std": 0.04077855101668407
+          }
+        }
+      },
+      "mc_dropout": {
+        "accuracy": {
+          "mean": 0.7406718730630965,
+          "std": 0.014365821855025353
+        },
+        "macro_f1_gli_men": {
+          "mean": 0.7387645323396551,
+          "std": 0.012865670731304065
+        },
+        "pituitary_false_positive_rate": {
+          "mean": 0.0010412792859799183,
+          "std": 0.000928969579531186
+        },
+        "ece_equal": {
+          "mean": 0.13522385249026858,
+          "std": 0.04474462928347598
+        },
+        "aurc": {
+          "mean": 0.1536790195156468,
+          "std": 0.019251297417918607
+        },
+        "error_detection_auroc": {
+          "mean": 0.6970179356455244,
+          "std": 0.02911788482443389
+        },
+        "per_class_recall": {
+          "glioma": {
+            "mean": 0.7410960120792255,
+            "std": 0.052957647857952206
+          },
+          "meningioma": {
+            "mean": 0.7401358253353539,
+            "std": 0.040629611205003024
+          }
+        }
+      }
+    }
+  }
+}

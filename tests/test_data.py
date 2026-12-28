@@ -195,3 +195,60 @@ def test_create_balanced_subset_preserves_classes_and_budget(tmp_path: Path) -> 
     assert len(counts) == 3
     assert len(set(counts.values())) == 1  # equal patient count per class
     assert (sub_dir / "split.csv").exists()
+
+
+def test_foreground_only_normalization_and_domain_shift_train_only(tmp_path: Path) -> None:
+    # Dark-background image (80% zeros, 20% foreground in [100, 200])
+    img = np.zeros((48, 48), dtype=np.float32)
+    img[16:32, 16:32] = np.linspace(100.0, 200.0, 256, dtype=np.float32).reshape(16, 16)
+
+    bg_included = robust_intensity_normalize(img, zscore=False, foreground_only=False)
+    fg_only = robust_intensity_normalize(img, zscore=False, foreground_only=True)
+    # With background included, lo=0 so min foreground stays >= 0.5; foreground-only stretches min to 0.0
+    assert float(bg_included[16, 16]) > 0.45
+    assert float(fg_only[16, 16]) < 0.05
+    assert float(fg_only[0, 0]) == 0.0
+
+    proc_dir = tmp_path / "processed"
+    meta_out = proc_dir / "metadata.csv"
+    audit_out = tmp_path / "data_audit.json"
+    df = generate_synthetic_dataset(
+        out_dir=proc_dir,
+        metadata_out=meta_out,
+        audit_out=audit_out,
+        patients_per_class=6,
+        slices_per_patient=2,
+        image_size=48,
+        seed=7,
+    )
+    split_df = make_patient_split(df, seed=7, method="stratified_group")
+    split_csv = tmp_path / "split.csv"
+    split_df.to_csv(split_csv, index=False)
+
+    train_ds = BrainTumorDataset(
+        split_csv=split_csv,
+        data_root=proc_dir,
+        split="train",
+        image_size=64,
+        augment=True,
+        foreground_only=True,
+        augment_profile="domain_shift",
+    )
+    val_ds = BrainTumorDataset(
+        split_csv=split_csv,
+        data_root=proc_dir,
+        split="val",
+        image_size=64,
+        augment=True,  # must still stay disabled on val
+        foreground_only=True,
+        augment_profile="domain_shift",
+    )
+    t1, _, _ = train_ds[0]
+    t2, _, _ = train_ds[0]
+    assert t1.shape == (3, 64, 64)
+    assert not torch.allclose(t1, t2)
+
+    v1, _, _ = val_ds[0]
+    v2, _, _ = val_ds[0]
+    assert torch.allclose(v1, v2)
+

@@ -1,0 +1,10 @@
+{
+  "num_eval_slices": 460,
+  "num_gallery_samples": 6,
+  "energy_inside_mask_mean": 0.08289967097636702,
+  "energy_inside_mask_std": 0.07780701589721656,
+  "pointing_game_hit_rate": 0.20434782608695654,
+  "mask_area_fraction_mean": 0.01630127169753771,
+  "cam_mask_iou_mean": 0.12444072629103366,
+  "mask_deletion_drop_mean": 0.3531612306833267
+}

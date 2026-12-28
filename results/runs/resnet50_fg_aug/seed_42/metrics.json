@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "backbone": "resnet50",
+  "best_val_macro_f1": 0.9166803796408027,
+  "val_loss": 0.2142567181775023,
+  "val_accuracy": 0.9338842975206612,
+  "val_macro_f1": 0.9166803796408027,
+  "test_loss": 0.2688551718007049,
+  "test_accuracy": 0.9338677354709419,
+  "test_macro_f1": 0.9351086709127611,
+  "epochs_completed": 17,
+  "smoke_test": false
+}

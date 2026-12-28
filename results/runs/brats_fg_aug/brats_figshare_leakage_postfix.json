@@ -1,0 +1,99 @@
+{
+  "figshare_count": 3064,
+  "brats_count": 13445,
+  "exact_md5_overlaps": 0,
+  "near_phash_overlaps": 18,
+  "max_phash_distance": 4,
+  "matches": [
+    {
+      "brats_image": "images/glioma_BraTS-GLI-00124-000_axial_065.png",
+      "figshare_image": "images/meningioma_98241_197_0108.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/glioma_BraTS-GLI-00132-000_axial_077.png",
+      "figshare_image": "images/glioma_MR034997_2114_1347.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/glioma_BraTS-GLI-00291-000_axial_090.png",
+      "figshare_image": "images/meningioma_113435_159_0066.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/glioma_BraTS-GLI-00675-000_sagittal_071.png",
+      "figshare_image": "images/meningioma_113435_159_0066.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/glioma_BraTS-GLI-00718-000_axial_065.png",
+      "figshare_image": "images/meningioma_108514_110_0013.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/glioma_BraTS-GLI-00718-000_axial_066.png",
+      "figshare_image": "images/meningioma_108514_110_0013.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/glioma_BraTS-GLI-00759-000_axial_078.png",
+      "figshare_image": "images/meningioma_105555_58_0533.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/glioma_BraTS-GLI-01023-000_axial_094.png",
+      "figshare_image": "images/meningioma_113435_159_0066.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/glioma_BraTS-GLI-01023-000_axial_094.png",
+      "figshare_image": "images/meningioma_97737_182_0092.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/glioma_BraTS-GLI-01024-000_axial_092.png",
+      "figshare_image": "images/meningioma_112252_142_0048.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/glioma_BraTS-GLI-01175-000_axial_086.png",
+      "figshare_image": "images/meningioma_112062_141_0047.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/glioma_BraTS-GLI-01175-000_axial_087.png",
+      "figshare_image": "images/meningioma_112062_141_0047.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/meningioma_BraTS-MEN-00043-000_axial_092.png",
+      "figshare_image": "images/meningioma_113435_159_0066.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/meningioma_BraTS-MEN-00638-000_axial_090.png",
+      "figshare_image": "images/meningioma_111532_133_0038.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/meningioma_BraTS-MEN-00829-000_coronal_074.png",
+      "figshare_image": "images/glioma_MR052585B_2082_1315.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/meningioma_BraTS-MEN-00982-000_sagittal_075.png",
+      "figshare_image": "images/meningioma_111532_134_0039.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/meningioma_BraTS-MEN-00982-000_sagittal_076.png",
+      "figshare_image": "images/meningioma_111532_134_0039.png",
+      "phash_distance": 4
+    },
+    {
+      "brats_image": "images/meningioma_BraTS-MEN-01169-000_axial_075.png",
+      "figshare_image": "images/meningioma_111532_134_0039.png",
+      "phash_distance": 4
+    }
+  ]
+}

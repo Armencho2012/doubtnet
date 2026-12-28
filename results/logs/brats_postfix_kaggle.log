@@ -1,0 +1,1129 @@
+[1.183516596s] STDERR: Cloning into '/kaggle/working/doubtnet'...
+[11.362639763s] STDERR: ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+[11.362669818s] STDERR: google-adk 2.7.1 requires opentelemetry-api<=1.42.1,>=1.39, but you have opentelemetry-api 1.46.2 which is incompatible.
+[11.36267567s] STDERR: google-adk 2.7.1 requires opentelemetry-sdk<=1.42.1,>=1.39, but you have opentelemetry-sdk 1.46.2 which is incompatible.
+[29.843397006s] STDOUT: GPU unavailable; frozen evaluation will use CPU.
+[36.476792136s] STDOUT: Synapse login OK; starting exact 10-case orientation gate.
+[37.008244626s] STDOUT: === Downloading and verifying glioma (syn51514132) ===
+[37.008412594s] STDERR: [WARNING] /kaggle/src/script.py:268: DeprecationWarning: Call to deprecated method get. (To be removed in 5.0.0. Use `from synapseclient.operations import get` instead.) -- Deprecated since version 4.11.0.
+[37.008444807s] STDERR:   entity = syn.get(syn_id, downloadLocation=download_dir)
+[37.008450983s] STDERR: 
+[206.161191194s] STDOUT: [syn51514132]: Downloaded to /tmp/brats_glioma_download_g_zpykp1/ASNR-MICCAI-BraTS2023-GLI-Challenge-TrainingData.zip
+[207.390264536s] STDOUT: NIfTI orientation verified 1/10: BraTS-GLI-00000-000
+[208.137649015s] STDOUT: NIfTI orientation verified 2/10: BraTS-GLI-00002-000
+[208.824854923s] STDOUT: NIfTI orientation verified 3/10: BraTS-GLI-00003-000
+[209.555082018s] STDOUT: NIfTI orientation verified 4/10: BraTS-GLI-00005-000
+[210.305124435s] STDOUT: NIfTI orientation verified 5/10: BraTS-GLI-00006-000
+[213.919590501s] STDOUT: === Preparing all glioma cases with approved orientation ===
+[256.9253903s] STDOUT: glioma: processed 50/1251 cases
+[299.751850793s] STDOUT: glioma: processed 100/1251 cases
+[341.589124426s] STDOUT: glioma: processed 150/1251 cases
+[383.509917144s] STDOUT: glioma: processed 200/1251 cases
+[425.610294683s] STDOUT: glioma: processed 250/1251 cases
+[471.177804818s] STDOUT: glioma: processed 300/1251 cases
+[513.936757409s] STDOUT: glioma: processed 350/1251 cases
+[558.62264843s] STDOUT: glioma: processed 400/1251 cases
+[602.823245152s] STDOUT: glioma: processed 450/1251 cases
+[649.574729994s] STDOUT: glioma: processed 500/1251 cases
+[693.810384856s] STDOUT: glioma: processed 550/1251 cases
+[737.668267988s] STDOUT: glioma: processed 600/1251 cases
+[781.482402446s] STDOUT: glioma: processed 650/1251 cases
+[827.273535268s] STDOUT: glioma: processed 700/1251 cases
+[869.528440317s] STDOUT: glioma: processed 750/1251 cases
+[909.444482433s] STDOUT: glioma: processed 800/1251 cases
+[949.552027578s] STDOUT: glioma: processed 850/1251 cases
+[989.671455652s] STDOUT: glioma: processed 900/1251 cases
+[1029.626985203s] STDOUT: glioma: processed 950/1251 cases
+[1072.846326848s] STDOUT: glioma: processed 1000/1251 cases
+[1113.650576344s] STDOUT: glioma: processed 1050/1251 cases
+[1154.211912315s] STDOUT: glioma: processed 1100/1251 cases
+[1194.480248841s] STDOUT: glioma: processed 1150/1251 cases
+[1234.660491077s] STDOUT: glioma: processed 1200/1251 cases
+[1275.051987111s] STDOUT: glioma: processed 1250/1251 cases
+[1275.848117481s] STDOUT: glioma: processed 1251/1251 cases
+[1275.971681334s] STDOUT: Prepared 7506 glioma slices.
+[1276.39610962s] STDOUT: === Downloading and verifying meningioma (syn51514055) ===
+[1276.398393121s] STDERR: [WARNING] /kaggle/src/script.py:268: DeprecationWarning: Call to deprecated method get. (To be removed in 5.0.0. Use `from synapseclient.operations import get` instead.) -- Deprecated since version 4.11.0.
+[1276.398423493s] STDERR:   entity = syn.get(syn_id, downloadLocation=download_dir)
+[1276.398440355s] STDERR: 
+[1598.679843025s] STDOUT: [syn51514055]: Downloaded to /tmp/brats_meningioma_download_tr6r4kpm/ASNR-MICCAI-BraTS2023-MEN-Challenge-TrainingData.zip
+[1599.510968585s] STDOUT: NIfTI orientation verified 1/10: BraTS-MEN-00004-000
+[1600.223320945s] STDOUT: NIfTI orientation verified 2/10: BraTS-MEN-00008-000
+[1600.913186841s] STDOUT: NIfTI orientation verified 3/10: BraTS-MEN-00010-000
+[1601.616769987s] STDOUT: NIfTI orientation verified 4/10: BraTS-MEN-00012-000
+[1602.290872718s] STDOUT: NIfTI orientation verified 5/10: BraTS-MEN-00016-000
+[1605.452031688s] STDOUT: Exact 10-case NIfTI gate passed; evaluation may proceed.
+[1605.452070667s] STDOUT: === Preparing all meningioma cases with approved orientation ===
+[1645.063809728s] STDOUT: meningioma: processed 50/1000 cases
+[1689.620994472s] STDOUT: meningioma: processed 100/1000 cases
+[1730.425744149s] STDOUT: meningioma: processed 150/1000 cases
+[1772.319196676s] STDOUT: meningioma: processed 200/1000 cases
+[1813.18225628s] STDOUT: meningioma: processed 250/1000 cases
+[1853.204818991s] STDOUT: meningioma: processed 300/1000 cases
+[1892.951295686s] STDOUT: meningioma: processed 350/1000 cases
+[1931.821370396s] STDOUT: meningioma: processed 400/1000 cases
+[1970.970876921s] STDOUT: meningioma: processed 450/1000 cases
+[2010.162221015s] STDOUT: meningioma: processed 500/1000 cases
+[2049.361699289s] STDOUT: meningioma: processed 550/1000 cases
+[2088.530794676s] STDOUT: meningioma: processed 600/1000 cases
+[2126.845642118s] STDOUT: meningioma: processed 650/1000 cases
+[2165.341385465s] STDOUT: meningioma: processed 700/1000 cases
+[2203.461355041s] STDOUT: meningioma: processed 750/1000 cases
+[2243.165904949s] STDOUT: meningioma: processed 800/1000 cases
+[2286.581516756s] STDOUT: meningioma: processed 850/1000 cases
+[2328.088347291s] STDOUT: meningioma: processed 900/1000 cases
+[2369.624834269s] STDOUT: meningioma: processed 950/1000 cases
+[2410.141793843s] STDOUT: meningioma: processed 1000/1000 cases
+[2410.235508051s] STDOUT: Prepared 5939 meningioma slices.
+[2413.096873427s] STDOUT: Leakage check: {"exact_md5_overlaps": 0, "near_phash_overlaps": 18, "brats_count": 13445}
+[2414.940283813s] STDOUT: === Frozen post-fix inference: resnet18 ===
+[3054.541130186s] STDOUT: resnet18 seed 42: saved logits and 30 head-only MC passes (13445 slices, T_val=1.531989)
+[3698.097372769s] STDOUT: resnet18 seed 123: saved logits and 30 head-only MC passes (13445 slices, T_val=1.819466)
+[4339.555407924s] STDOUT: resnet18 seed 2027: saved logits and 30 head-only MC passes (13445 slices, T_val=1.539183)
+[4378.322737613s] STDOUT: {
+[4378.322784397s] STDOUT:   "backbone": "resnet18",
+[4378.322791636s] STDOUT:   "num_slices": 13445,
+[4378.322796984s] STDOUT:   "num_patients": 2247,
+[4378.322802091s] STDOUT:   "seeds": [
+[4378.322807097s] STDOUT:     42,
+[4378.322812134s] STDOUT:     123,
+[4378.322816845s] STDOUT:     2027
+[4378.322821733s] STDOUT:   ],
+[4378.32282584s] STDOUT:   "mc_passes": 30,
+[4378.322829078s] STDOUT:   "inference_device": "cpu",
+[4378.322832401s] STDOUT:   "backbone_calls_per_seed_batch": 1,
+[4378.322835621s] STDOUT:   "patient_bootstrap_replicates": 1000,
+[4378.322840323s] STDOUT:   "checkpoint_sha256": {
+[4378.322845995s] STDOUT:     "42": "fa689844f4d24a3f5e6d90fd60fb6645665927ba3fca683636476f5bf2c2b325",
+[4378.322851704s] STDOUT:     "123": "289ae89cfb76c87734f666d493125206571ac08ccfdbe5d44c29f90979fad75e",
+[4378.322857443s] STDOUT:     "2027": "2c2b859c2e9452e2342839e5ed65cbe3665b071d40c558b08ea85926220048ac"
+[4378.322862913s] STDOUT:   },
+[4378.322867528s] STDOUT:   "saved_validation_temperatures": {
+[4378.322872743s] STDOUT:     "42": 1.5319890750572382,
+[4378.322877674s] STDOUT:     "123": 1.8194657906742664,
+[4378.322882588s] STDOUT:     "2027": 1.539182665776586
+[4378.322887626s] STDOUT:   },
+[4378.322892377s] STDOUT:   "temperature_source_seed_order": [
+[4378.323079986s] STDOUT:     123,
+[4378.323088478s] STDOUT:     2027,
+[4378.323092342s] STDOUT:     42
+[4378.32309631s] STDOUT:   ],
+[4378.323100024s] STDOUT:   "methods": {
+[4378.323103941s] STDOUT:     "temperature_scaling": {
+[4378.323107973s] STDOUT:       "metrics": {
+[4378.323112046s] STDOUT:         "accuracy": 0.5876534027519524,
+[4378.323116238s] STDOUT:         "macro_f1_gli_men": 0.5599932053706473,
+[4378.323120216s] STDOUT:         "per_class_recall": {
+[4378.323124247s] STDOUT:           "glioma": 0.3017585931254996,
+[4378.323128601s] STDOUT:           "meningioma": 0.948981309984846
+[4378.323161634s] STDOUT:         },
+[4378.323171189s] STDOUT:         "pituitary_false_positive_rate": 0.0,
+[4378.323175683s] STDOUT:         "ece_equal": 0.1865109836729156,
+[4378.32318007s] STDOUT:         "aurc": 0.2496317021742617,
+[4378.323184035s] STDOUT:         "error_detection_auroc": 0.6933450256447345
+[4378.32318809s] STDOUT:       },
+[4378.323191774s] STDOUT:       "patient_bootstrap_95ci": {
+[4378.323195711s] STDOUT:         "accuracy": {
+[4378.323199591s] STDOUT:           "ci95_low": 0.575260591893268,
+[4378.323203548s] STDOUT:           "ci95_high": 0.5990636840769713
+[4378.323207895s] STDOUT:         },
+[4378.323211711s] STDOUT:         "macro_f1_gli_men": {
+[4378.323215816s] STDOUT:           "ci95_low": 0.544181545691192,
+[4378.323219785s] STDOUT:           "ci95_high": 0.5741211730090172
+[4378.323223801s] STDOUT:         },
+[4378.323226834s] STDOUT:         "pituitary_false_positive_rate": {
+[4378.323229883s] STDOUT:           "ci95_low": 0.0,
+[4378.323233898s] STDOUT:           "ci95_high": 0.0
+[4378.323237991s] STDOUT:         },
+[4378.323241785s] STDOUT:         "ece_equal": {
+[4378.323246117s] STDOUT:           "ci95_low": 0.17554290787670254,
+[4378.323250215s] STDOUT:           "ci95_high": 0.19946513248965725
+[4378.323254188s] STDOUT:         },
+[4378.323257732s] STDOUT:         "aurc": {
+[4378.3232617s] STDOUT:           "ci95_low": 0.23720183988897514,
+[4378.32326558s] STDOUT:           "ci95_high": 0.2632329802367647
+[4378.323269827s] STDOUT:         },
+[4378.323273595s] STDOUT:         "error_detection_auroc": {
+[4378.323286696s] STDOUT:           "ci95_low": 0.6791966725527511,
+[4378.323290883s] STDOUT:           "ci95_high": 0.7074523564542322
+[4378.323294798s] STDOUT:         },
+[4378.323298485s] STDOUT:         "per_class_recall": {
+[4378.323302357s] STDOUT:           "glioma": {
+[4378.323306182s] STDOUT:             "ci95_low": 0.2815047961630695,
+[4378.323313188s] STDOUT:             "ci95_high": 0.32108313349320544
+[4378.323317274s] STDOUT:           },
+[4378.32332117s] STDOUT:           "meningioma": {
+[4378.323324728s] STDOUT:             "ci95_low": 0.9391284606397724,
+[4378.323328717s] STDOUT:             "ci95_high": 0.9570064693605848
+[4378.323332707s] STDOUT:           }
+[4378.323336305s] STDOUT:         }
+[4378.323340133s] STDOUT:       },
+[4378.323344446s] STDOUT:       "bootstrap_unit": "patient_id, stratified by glioma/meningioma; all slices of each sampled patient"
+[4378.323349239s] STDOUT:     },
+[4378.323353133s] STDOUT:     "mc_dropout": {
+[4378.323357003s] STDOUT:       "metrics": {
+[4378.323360758s] STDOUT:         "accuracy": 0.5860914838229825,
+[4378.323364638s] STDOUT:         "macro_f1_gli_men": 0.5577428347679789,
+[4378.323368505s] STDOUT:         "per_class_recall": {
+[4378.32337234s] STDOUT:           "glioma": 0.2981614708233413,
+[4378.323376489s] STDOUT:           "meningioma": 0.949991581074255
+[4378.323380507s] STDOUT:         },
+[4378.323384199s] STDOUT:         "pituitary_false_positive_rate": 0.0,
+[4378.323388119s] STDOUT:         "ece_equal": 0.2531650684104704,
+[4378.323391944s] STDOUT:         "aurc": 0.25238395089945526,
+[4378.323395792s] STDOUT:         "error_detection_auroc": 0.6862132116518669
+[4378.323399707s] STDOUT:       },
+[4378.323403396s] STDOUT:       "patient_bootstrap_95ci": {
+[4378.323407812s] STDOUT:         "accuracy": {
+[4378.323411075s] STDOUT:           "ci95_low": 0.574198392469508,
+[4378.323413643s] STDOUT:           "ci95_high": 0.5973251488095238
+[4378.323416858s] STDOUT:         },
+[4378.323420596s] STDOUT:         "macro_f1_gli_men": {
+[4378.323424292s] STDOUT:           "ci95_low": 0.5416079605888672,
+[4378.323428206s] STDOUT:           "ci95_high": 0.5714595611838768
+[4378.323432239s] STDOUT:         },
+[4378.323436165s] STDOUT:         "pituitary_false_positive_rate": {
+[4378.323440259s] STDOUT:           "ci95_low": 0.0,
+[4378.323449383s] STDOUT:           "ci95_high": 0.0
+[4378.323453465s] STDOUT:         },
+[4378.323457197s] STDOUT:         "ece_equal": {
+[4378.323461041s] STDOUT:           "ci95_low": 0.24201106340587297,
+[4378.323465066s] STDOUT:           "ci95_high": 0.2658471110248995
+[4378.323469002s] STDOUT:         },
+[4378.323473199s] STDOUT:         "aurc": {
+[4378.323477043s] STDOUT:           "ci95_low": 0.23978500565666186,
+[4378.323480961s] STDOUT:           "ci95_high": 0.2659138066136408
+[4378.323484923s] STDOUT:         },
+[4378.323488604s] STDOUT:         "error_detection_auroc": {
+[4378.323492624s] STDOUT:           "ci95_low": 0.6725590902086263,
+[4378.323496491s] STDOUT:           "ci95_high": 0.7001366719387966
+[4378.323500008s] STDOUT:         },
+[4378.32350367s] STDOUT:         "per_class_recall": {
+[4378.323506445s] STDOUT:           "glioma": {
+[4378.323510002s] STDOUT:             "ci95_low": 0.277644551025846,
+[4378.323513831s] STDOUT:             "ci95_high": 0.31694977351452175
+[4378.323517847s] STDOUT:           },
+[4378.32352152s] STDOUT:           "meningioma": {
+[4378.323525711s] STDOUT:             "ci95_low": 0.9402829622643181,
+[4378.323529475s] STDOUT:             "ci95_high": 0.9580341719719588
+[4378.323534116s] STDOUT:           }
+[4378.323538061s] STDOUT:         }
+[4378.323542004s] STDOUT:       },
+[4378.323545755s] STDOUT:       "bootstrap_unit": "patient_id, stratified by glioma/meningioma; all slices of each sampled patient"
+[4378.323550186s] STDOUT:     },
+[4378.323553828s] STDOUT:     "deep_ensemble": {
+[4378.323557613s] STDOUT:       "metrics": {
+[4378.323561412s] STDOUT:         "accuracy": 0.5852733358125697,
+[4378.323565608s] STDOUT:         "macro_f1_gli_men": 0.5567794080623863,
+[4378.323569447s] STDOUT:         "per_class_recall": {
+[4378.32357384s] STDOUT:           "glioma": 0.297095656807887,
+[4378.32357779s] STDOUT:           "meningioma": 0.9494864455295504
+[4378.323581685s] STDOUT:         },
+[4378.323589462s] STDOUT:         "pituitary_false_positive_rate": 0.0,
+[4378.323594236s] STDOUT:         "ece_equal": 0.2555388482778328,
+[4378.323597072s] STDOUT:         "aurc": 0.252038088272358,
+[4378.323599742s] STDOUT:         "error_detection_auroc": 0.687948988211373
+[4378.323603537s] STDOUT:       },
+[4378.323612067s] STDOUT:       "patient_bootstrap_95ci": {
+[4378.323616325s] STDOUT:         "accuracy": {
+[4378.323620259s] STDOUT:           "ci95_low": 0.5730106799354285,
+[4378.323640168s] STDOUT:           "ci95_high": 0.5963724111485397
+[4378.323644649s] STDOUT:         },
+[4378.323648685s] STDOUT:         "macro_f1_gli_men": {
+[4378.323652778s] STDOUT:           "ci95_low": 0.5408491497470268,
+[4378.323656716s] STDOUT:           "ci95_high": 0.5704630309021917
+[4378.323660688s] STDOUT:         },
+[4378.323664342s] STDOUT:         "pituitary_false_positive_rate": {
+[4378.323668294s] STDOUT:           "ci95_low": 0.0,
+[4378.323672148s] STDOUT:           "ci95_high": 0.0
+[4378.323676137s] STDOUT:         },
+[4378.323680148s] STDOUT:         "ece_equal": {
+[4378.323684007s] STDOUT:           "ci95_low": 0.24450013694583284,
+[4378.32368771s] STDOUT:           "ci95_high": 0.2684417024825654
+[4378.323690306s] STDOUT:         },
+[4378.323693205s] STDOUT:         "aurc": {
+[4378.32369708s] STDOUT:           "ci95_low": 0.23954939748907347,
+[4378.323700896s] STDOUT:           "ci95_high": 0.26559220147711543
+[4378.323705032s] STDOUT:         },
+[4378.32370909s] STDOUT:         "error_detection_auroc": {
+[4378.323712976s] STDOUT:           "ci95_low": 0.6742578561946959,
+[4378.32371683s] STDOUT:           "ci95_high": 0.7020963349394234
+[4378.323720913s] STDOUT:         },
+[4378.323724399s] STDOUT:         "per_class_recall": {
+[4378.323727938s] STDOUT:           "glioma": {
+[4378.323731805s] STDOUT:             "ci95_low": 0.2767119637623235,
+[4378.323735672s] STDOUT:             "ci95_high": 0.31575073274713567
+[4378.32373984s] STDOUT:           },
+[4378.323743632s] STDOUT:           "meningioma": {
+[4378.323747497s] STDOUT:             "ci95_low": 0.9397766678771988,
+[4378.323751371s] STDOUT:             "ci95_high": 0.9576759982829158
+[4378.323755283s] STDOUT:           }
+[4378.323758981s] STDOUT:         }
+[4378.323762706s] STDOUT:       },
+[4378.323766375s] STDOUT:       "bootstrap_unit": "patient_id, stratified by glioma/meningioma; all slices of each sampled patient"
+[4378.323770836s] STDOUT:     }
+[4378.323774575s] STDOUT:   },
+[4378.323778432s] STDOUT:   "per_seed_metrics": [
+[4378.323786087s] STDOUT:     {
+[4378.323789707s] STDOUT:       "seed": 42,
+[4378.323793578s] STDOUT:       "temperature_val": 1.5319890750572382,
+[4378.323797591s] STDOUT:       "temperature_scaling": {
+[4378.32380174s] STDOUT:         "accuracy": 0.6550390479732242,
+[4378.323806037s] STDOUT:         "macro_f1_gli_men": 0.6507907509423744,
+[4378.323812469s] STDOUT:         "per_class_recall": {
+[4378.323816303s] STDOUT:           "glioma": 0.48308020250466294,
+[4378.323819857s] STDOUT:           "meningioma": 0.8723690857046641
+[4378.323824687s] STDOUT:         },
+[4378.323828749s] STDOUT:         "pituitary_false_positive_rate": 0.0012644105615470436,
+[4378.32383309s] STDOUT:         "ece_equal": 0.0874812487314658,
+[4378.323837128s] STDOUT:         "aurc": 0.19273467920596246,
+[4378.323841417s] STDOUT:         "error_detection_auroc": 0.7103244346824551
+[4378.323845446s] STDOUT:       },
+[4378.323849367s] STDOUT:       "mc_dropout": {
+[4378.323854048s] STDOUT:         "accuracy": 0.6557828188917814,
+[4378.32385924s] STDOUT:         "macro_f1_gli_men": 0.6516161144568821,
+[4378.32386326s] STDOUT:         "per_class_recall": {
+[4378.323867226s] STDOUT:           "glioma": 0.4848121502797762,
+[4378.323871108s] STDOUT:           "meningioma": 0.8718639501599595
+[4378.323874963s] STDOUT:         },
+[4378.323877543s] STDOUT:         "pituitary_false_positive_rate": 0.0011900334696913352,
+[4378.323881685s] STDOUT:         "ece_equal": 0.15276091956350948,
+[4378.323885666s] STDOUT:         "aurc": 0.195176533599035,
+[4378.323889622s] STDOUT:         "error_detection_auroc": 0.7046526025340574
+[4378.323893657s] STDOUT:       }
+[4378.323897487s] STDOUT:     },
+[4378.323901331s] STDOUT:     {
+[4378.323905065s] STDOUT:       "seed": 123,
+[4378.323909175s] STDOUT:       "temperature_val": 1.8194657906742664,
+[4378.323954165s] STDOUT:       "temperature_scaling": {
+[4378.323959161s] STDOUT:         "accuracy": 0.5516548902937896,
+[4378.323963239s] STDOUT:         "macro_f1_gli_men": 0.5082847655610492,
+[4378.323967261s] STDOUT:         "per_class_recall": {
+[4378.323970418s] STDOUT:           "glioma": 0.2280841993072209,
+[4378.323974468s] STDOUT:           "meningioma": 0.9605994275130494
+[4378.323978358s] STDOUT:         },
+[4378.323982475s] STDOUT:         "pituitary_false_positive_rate": 0.0,
+[4378.323992855s] STDOUT:         "ece_equal": 0.29727339843150924,
+[4378.323997184s] STDOUT:         "aurc": 0.30233610597011995,
+[4378.32400185s] STDOUT:         "error_detection_auroc": 0.6638752873091722
+[4378.324005892s] STDOUT:       },
+[4378.324009665s] STDOUT:       "mc_dropout": {
+[4378.324013574s] STDOUT:         "accuracy": 0.5521755299367794,
+[4378.324017447s] STDOUT:         "macro_f1_gli_men": 0.5089271217699586,
+[4378.324021872s] STDOUT:         "per_class_recall": {
+[4378.324026466s] STDOUT:           "glioma": 0.22875033306687984,
+[4378.32403043s] STDOUT:           "meningioma": 0.9609361845428523
+[4378.324034459s] STDOUT:         },
+[4378.324038124s] STDOUT:         "pituitary_false_positive_rate": 0.0,
+[4378.324042089s] STDOUT:         "ece_equal": 0.3674827349709183,
+[4378.324045962s] STDOUT:         "aurc": 0.3088338193828103,
+[4378.324049802s] STDOUT:         "error_detection_auroc": 0.6532347809963976
+[4378.324054214s] STDOUT:       }
+[4378.324058117s] STDOUT:     },
+[4378.324061302s] STDOUT:     {
+[4378.324105283s] STDOUT:       "seed": 2027,
+[4378.324110012s] STDOUT:       "temperature_val": 1.539182665776586,
+[4378.324114028s] STDOUT:       "temperature_scaling": {
+[4378.32411794s] STDOUT:         "accuracy": 0.5689103756043139,
+[4378.324121822s] STDOUT:         "macro_f1_gli_men": 0.5363094487338562,
+[4378.324125745s] STDOUT:         "per_class_recall": {
+[4378.324129415s] STDOUT:           "glioma": 0.27164934718891554,
+[4378.324152221s] STDOUT:           "meningioma": 0.944603468597407
+[4378.324157039s] STDOUT:         },
+[4378.324160575s] STDOUT:         "pituitary_false_positive_rate": 0.00044626255113425065,
+[4378.324164783s] STDOUT:         "ece_equal": 0.21078218758411937,
+[4378.324168936s] STDOUT:         "aurc": 0.2912788186629101,
+[4378.324172592s] STDOUT:         "error_detection_auroc": 0.6681503718939702
+[4378.324176732s] STDOUT:       },
+[4378.324180829s] STDOUT:       "mc_dropout": {
+[4378.324184662s] STDOUT:         "accuracy": 0.5699516548902938,
+[4378.324188644s] STDOUT:         "macro_f1_gli_men": 0.5376473086496895,
+[4378.324192582s] STDOUT:         "per_class_recall": {
+[4378.324196461s] STDOUT:           "glioma": 0.27324806821209696,
+[4378.324200355s] STDOUT:           "meningioma": 0.9449402256272099
+[4378.324204288s] STDOUT:         },
+[4378.324215075s] STDOUT:         "pituitary_false_positive_rate": 0.0005206396429899591,
+[4378.324219528s] STDOUT:         "ece_equal": 0.2871336259602531,
+[4378.324223543s] STDOUT:         "aurc": 0.29814822398686713,
+[4378.324227486s] STDOUT:         "error_detection_auroc": 0.6517344729215613
+[4378.324231503s] STDOUT:       }
+[4378.324235107s] STDOUT:     }
+[4378.324238595s] STDOUT:   ],
+[4378.324242747s] STDOUT:   "seed_mean_std": {
+[4378.324246439s] STDOUT:     "temperature_scaling": {
+[4378.324250547s] STDOUT:       "accuracy": {
+[4378.324254181s] STDOUT:         "mean": 0.5918681046237759,
+[4378.324258231s] STDOUT:         "std": 0.055383788296484715
+[4378.324262253s] STDOUT:       },
+[4378.324265997s] STDOUT:       "macro_f1_gli_men": {
+[4378.324269997s] STDOUT:         "mean": 0.56512832174576,
+[4378.324274014s] STDOUT:         "std": 0.07549757975347814
+[4378.324277855s] STDOUT:       },
+[4378.324282099s] STDOUT:       "pituitary_false_positive_rate": {
+[4378.324286088s] STDOUT:         "mean": 0.0005702243708937647,
+[4378.324290007s] STDOUT:         "std": 0.0006412553443102796
+[4378.324293911s] STDOUT:       },
+[4378.324297562s] STDOUT:       "ece_equal": {
+[4378.324301451s] STDOUT:         "mean": 0.19851227824903148,
+[4378.324305295s] STDOUT:         "std": 0.10543291480965428
+[4378.324309087s] STDOUT:       },
+[4378.324313047s] STDOUT:       "aurc": {
+[4378.324316902s] STDOUT:         "mean": 0.2621165346129975,
+[4378.324320812s] STDOUT:         "std": 0.060340262639804486
+[4378.324324705s] STDOUT:       },
+[4378.324328466s] STDOUT:       "error_detection_auroc": {
+[4378.324332298s] STDOUT:         "mean": 0.6807833646285325,
+[4378.324334997s] STDOUT:         "std": 0.02567245999120197
+[4378.324337701s] STDOUT:       },
+[4378.324341648s] STDOUT:       "per_class_recall": {
+[4378.324345609s] STDOUT:         "glioma": {
+[4378.324349566s] STDOUT:           "mean": 0.32760458300026646,
+[4378.324353482s] STDOUT:           "std": 0.13639641389235782
+[4378.324357486s] STDOUT:         },
+[4378.324361357s] STDOUT:         "meningioma": {
+[4378.324365289s] STDOUT:           "mean": 0.9258573272717068,
+[4378.324369129s] STDOUT:           "std": 0.047007570293075854
+[4378.324373405s] STDOUT:         }
+[4378.324381051s] STDOUT:       }
+[4378.324384932s] STDOUT:     },
+[4378.324388584s] STDOUT:     "mc_dropout": {
+[4378.324392402s] STDOUT:       "accuracy": {
+[4378.324396229s] STDOUT:         "mean": 0.5926366679062848,
+[4378.324400222s] STDOUT:         "std": 0.05540374484457779
+[4378.324404066s] STDOUT:       },
+[4378.324408046s] STDOUT:       "macro_f1_gli_men": {
+[4378.324411925s] STDOUT:         "mean": 0.5660635149588433,
+[4378.32441595s] STDOUT:         "std": 0.07546951533073154
+[4378.32441982s] STDOUT:       },
+[4378.324423224s] STDOUT:       "pituitary_false_positive_rate": {
+[4378.324425817s] STDOUT:         "mean": 0.0005702243708937647,
+[4378.324428727s] STDOUT:         "std": 0.0005965642452220635
+[4378.324432714s] STDOUT:       },
+[4378.324436882s] STDOUT:       "ece_equal": {
+[4378.324440877s] STDOUT:         "mean": 0.2691257601648936,
+[4378.324444949s] STDOUT:         "std": 0.10848768098655763
+[4378.324449268s] STDOUT:       },
+[4378.324453228s] STDOUT:       "aurc": {
+[4378.324457056s] STDOUT:         "mean": 0.2673861923229041,
+[4378.324461011s] STDOUT:         "std": 0.06276321850418992
+[4378.32446482s] STDOUT:       },
+[4378.324468795s] STDOUT:       "error_detection_auroc": {
+[4378.324472703s] STDOUT:         "mean": 0.669873952150672,
+[4378.324476704s] STDOUT:         "std": 0.03012853502822803
+[4378.324480638s] STDOUT:       },
+[4378.324484301s] STDOUT:       "per_class_recall": {
+[4378.324488167s] STDOUT:         "glioma": {
+[4378.324492023s] STDOUT:           "mean": 0.3289368505195844,
+[4378.324495946s] STDOUT:           "std": 0.1368131715689711
+[4378.324500097s] STDOUT:         },
+[4378.324503802s] STDOUT:         "meningioma": {
+[4378.324507685s] STDOUT:           "mean": 0.9259134534433405,
+[4378.324511378s] STDOUT:           "std": 0.04748662210868336
+[4378.324516415s] STDOUT:         }
+[4378.324518905s] STDOUT:       }
+[4378.32452218s] STDOUT:     }
+[4378.324525813s] STDOUT:   }
+[4378.324529809s] STDOUT: }
+[4378.324533318s] STDOUT: === Frozen post-fix inference: resnet50 ===
+[6302.902276214s] STDOUT: resnet50 seed 42: saved logits and 30 head-only MC passes (13445 slices, T_val=2.150318)
+[8213.219516345s] STDOUT: resnet50 seed 123: saved logits and 30 head-only MC passes (13445 slices, T_val=1.251113)
+[10137.713238602s] STDOUT: resnet50 seed 2027: saved logits and 30 head-only MC passes (13445 slices, T_val=1.743991)
+[10177.531062884s] STDOUT: {
+[10177.531099991s] STDOUT:   "backbone": "resnet50",
+[10177.531105652s] STDOUT:   "num_slices": 13445,
+[10177.53111106s] STDOUT:   "num_patients": 2247,
+[10177.531116316s] STDOUT:   "seeds": [
+[10177.53112164s] STDOUT:     42,
+[10177.531126661s] STDOUT:     123,
+[10177.531154294s] STDOUT:     2027
+[10177.53116252s] STDOUT:   ],
+[10177.531167656s] STDOUT:   "mc_passes": 30,
+[10177.531172628s] STDOUT:   "inference_device": "cpu",
+[10177.531177901s] STDOUT:   "backbone_calls_per_seed_batch": 1,
+[10177.531183178s] STDOUT:   "patient_bootstrap_replicates": 1000,
+[10177.531188113s] STDOUT:   "checkpoint_sha256": {
+[10177.531193202s] STDOUT:     "42": "2e0f9740feb575a07e1b6adeb5a39455c6659d8a4c248e0e84be70a5a2df548c",
+[10177.531198611s] STDOUT:     "123": "98fe5a3d269ac4001dbe57d2f7ffc7ee413141eab98621bf32185cc0e85fa31a",
+[10177.531203673s] STDOUT:     "2027": "497e2d17bb569cb2c8065c6aa11758550bc55210e5da7918b9f5104a5e7d34be"
+[10177.531209176s] STDOUT:   },
+[10177.5312124s] STDOUT:   "saved_validation_temperatures": {
+[10177.531215753s] STDOUT:     "42": 2.150318256249137,
+[10177.531218987s] STDOUT:     "123": 1.2511126041458362,
+[10177.531223115s] STDOUT:     "2027": 1.7439914707747906
+[10177.53122809s] STDOUT:   },
+[10177.53123254s] STDOUT:   "temperature_source_seed_order": [
+[10177.531236925s] STDOUT:     123,
+[10177.53124199s] STDOUT:     2027,
+[10177.531246941s] STDOUT:     42
+[10177.531251784s] STDOUT:   ],
+[10177.531256581s] STDOUT:   "methods": {
+[10177.531261589s] STDOUT:     "temperature_scaling": {
+[10177.531266484s] STDOUT:       "metrics": {
+[10177.531271294s] STDOUT:         "accuracy": 0.6846411305317962,
+[10177.53127622s] STDOUT:         "macro_f1_gli_men": 0.6887554492612207,
+[10177.531281365s] STDOUT:         "per_class_recall": {
+[10177.531286287s] STDOUT:           "glioma": 0.6085798028244072,
+[10177.531291357s] STDOUT:           "meningioma": 0.7807711735982489
+[10177.531296299s] STDOUT:         },
+[10177.531301103s] STDOUT:         "pituitary_false_positive_rate": 0.01197471178876906,
+[10177.531317608s] STDOUT:         "ece_equal": 0.08241426958781707,
+[10177.531322518s] STDOUT:         "aurc": 0.18703987281043008,
+[10177.531326435s] STDOUT:         "error_detection_auroc": 0.6942195074457074
+[10177.53133069s] STDOUT:       },
+[10177.531334544s] STDOUT:       "patient_bootstrap_95ci": {
+[10177.531338505s] STDOUT:         "accuracy": {
+[10177.531342617s] STDOUT:           "ci95_low": 0.6691235458901531,
+[10177.531346373s] STDOUT:           "ci95_high": 0.699463621153129
+[10177.531350382s] STDOUT:         },
+[10177.531354196s] STDOUT:         "macro_f1_gli_men": {
+[10177.531358071s] STDOUT:           "ci95_low": 0.672906881202879,
+[10177.531362252s] STDOUT:           "ci95_high": 0.7041649532501615
+[10177.531366215s] STDOUT:         },
+[10177.531369938s] STDOUT:         "pituitary_false_positive_rate": {
+[10177.531374003s] STDOUT:           "ci95_low": 0.009597711546416868,
+[10177.53137794s] STDOUT:           "ci95_high": 0.014735261521727832
+[10177.531381888s] STDOUT:         },
+[10177.531385588s] STDOUT:         "ece_equal": {
+[10177.531389465s] STDOUT:           "ci95_low": 0.0708706690668177,
+[10177.531393753s] STDOUT:           "ci95_high": 0.09733724310020851
+[10177.531397692s] STDOUT:         },
+[10177.531401447s] STDOUT:         "aurc": {
+[10177.53140537s] STDOUT:           "ci95_low": 0.1713932666250584,
+[10177.53140914s] STDOUT:           "ci95_high": 0.20280857973498
+[10177.531413146s] STDOUT:         },
+[10177.531415815s] STDOUT:         "error_detection_auroc": {
+[10177.531419459s] STDOUT:           "ci95_low": 0.6790966290541939,
+[10177.531423583s] STDOUT:           "ci95_high": 0.7101299321929861
+[10177.531427417s] STDOUT:         },
+[10177.531431224s] STDOUT:         "per_class_recall": {
+[10177.531435343s] STDOUT:           "glioma": {
+[10177.531441862s] STDOUT:             "ci95_low": 0.5867272848387957,
+[10177.531454773s] STDOUT:             "ci95_high": 0.6314948041566747
+[10177.531458855s] STDOUT:           },
+[10177.531462163s] STDOUT:           "meningioma": {
+[10177.531466375s] STDOUT:             "ci95_low": 0.7614291587561088,
+[10177.531470508s] STDOUT:             "ci95_high": 0.7985176255026564
+[10177.531474434s] STDOUT:           }
+[10177.531478192s] STDOUT:         }
+[10177.531481855s] STDOUT:       },
+[10177.53148564s] STDOUT:       "bootstrap_unit": "patient_id, stratified by glioma/meningioma; all slices of each sampled patient"
+[10177.531495348s] STDOUT:     },
+[10177.531499589s] STDOUT:     "mc_dropout": {
+[10177.531503775s] STDOUT:       "metrics": {
+[10177.531507619s] STDOUT:         "accuracy": 0.6861286723689104,
+[10177.531511613s] STDOUT:         "macro_f1_gli_men": 0.6906555062190467,
+[10177.531515756s] STDOUT:         "per_class_recall": {
+[10177.531520254s] STDOUT:           "glioma": 0.6258992805755396,
+[10177.531524347s] STDOUT:           "meningioma": 0.762249536959084
+[10177.531528302s] STDOUT:         },
+[10177.531532293s] STDOUT:         "pituitary_false_positive_rate": 0.013239122350316103,
+[10177.531536522s] STDOUT:         "ece_equal": 0.14935931356500706,
+[10177.531540542s] STDOUT:         "aurc": 0.18957333076222033,
+[10177.531544418s] STDOUT:         "error_detection_auroc": 0.6953534209275742
+[10177.531548457s] STDOUT:       },
+[10177.53155212s] STDOUT:       "patient_bootstrap_95ci": {
+[10177.531555955s] STDOUT:         "accuracy": {
+[10177.531559707s] STDOUT:           "ci95_low": 0.6704354805466595,
+[10177.531563583s] STDOUT:           "ci95_high": 0.7016444344584054
+[10177.531567793s] STDOUT:         },
+[10177.531571461s] STDOUT:         "macro_f1_gli_men": {
+[10177.531575343s] STDOUT:           "ci95_low": 0.6746665894854036,
+[10177.53157921s] STDOUT:           "ci95_high": 0.7059723103742969
+[10177.531583052s] STDOUT:         },
+[10177.531586587s] STDOUT:         "pituitary_false_positive_rate": {
+[10177.531590464s] STDOUT:           "ci95_low": 0.010785460456935587,
+[10177.531593889s] STDOUT:           "ci95_high": 0.016211824594705417
+[10177.531597809s] STDOUT:         },
+[10177.531601609s] STDOUT:         "ece_equal": {
+[10177.53160554s] STDOUT:           "ci95_low": 0.13547837209911517,
+[10177.531609162s] STDOUT:           "ci95_high": 0.163715200356487
+[10177.531613247s] STDOUT:         },
+[10177.531616981s] STDOUT:         "aurc": {
+[10177.531621227s] STDOUT:           "ci95_low": 0.17381180818743508,
+[10177.531625171s] STDOUT:           "ci95_high": 0.2056010119389623
+[10177.531629396s] STDOUT:         },
+[10177.531633114s] STDOUT:         "error_detection_auroc": {
+[10177.531637004s] STDOUT:           "ci95_low": 0.680335371128574,
+[10177.531640924s] STDOUT:           "ci95_high": 0.710806481113878
+[10177.531649027s] STDOUT:         },
+[10177.531652827s] STDOUT:         "per_class_recall": {
+[10177.531656648s] STDOUT:           "glioma": {
+[10177.531660191s] STDOUT:             "ci95_low": 0.6039135358379962,
+[10177.531664338s] STDOUT:             "ci95_high": 0.6496136424193978
+[10177.531668258s] STDOUT:           },
+[10177.531671934s] STDOUT:           "meningioma": {
+[10177.531675691s] STDOUT:             "ci95_low": 0.742417068896609,
+[10177.53168042s] STDOUT:             "ci95_high": 0.7810937278099463
+[10177.5316834s] STDOUT:           }
+[10177.531685802s] STDOUT:         }
+[10177.531688915s] STDOUT:       },
+[10177.531692935s] STDOUT:       "bootstrap_unit": "patient_id, stratified by glioma/meningioma; all slices of each sampled patient"
+[10177.531697514s] STDOUT:     },
+[10177.531701052s] STDOUT:     "deep_ensemble": {
+[10177.531705337s] STDOUT:       "metrics": {
+[10177.531710643s] STDOUT:         "accuracy": 0.686203049460766,
+[10177.531714867s] STDOUT:         "macro_f1_gli_men": 0.6906291058717384,
+[10177.53171885s] STDOUT:         "per_class_recall": {
+[10177.531722824s] STDOUT:           "glioma": 0.6257660538236077,
+[10177.531727228s] STDOUT:           "meningioma": 0.762586293988887
+[10177.53173136s] STDOUT:         },
+[10177.531735058s] STDOUT:         "pituitary_false_positive_rate": 0.01294161398289327,
+[10177.531739074s] STDOUT:         "ece_equal": 0.15024623304088314,
+[10177.531742965s] STDOUT:         "aurc": 0.18973577062309538,
+[10177.531746892s] STDOUT:         "error_detection_auroc": 0.6949800811797322
+[10177.531750914s] STDOUT:       },
+[10177.531754521s] STDOUT:       "patient_bootstrap_95ci": {
+[10177.531758734s] STDOUT:         "accuracy": {
+[10177.531762825s] STDOUT:           "ci95_low": 0.670409345505934,
+[10177.531766766s] STDOUT:           "ci95_high": 0.7017166106460445
+[10177.531770865s] STDOUT:         },
+[10177.53177394s] STDOUT:         "macro_f1_gli_men": {
+[10177.531776475s] STDOUT:           "ci95_low": 0.6747909513242615,
+[10177.531779406s] STDOUT:           "ci95_high": 0.706219530520659
+[10177.531783473s] STDOUT:         },
+[10177.531787368s] STDOUT:         "pituitary_false_positive_rate": {
+[10177.531791449s] STDOUT:           "ci95_low": 0.010401092149643371,
+[10177.531795488s] STDOUT:           "ci95_high": 0.015847182621572243
+[10177.531799611s] STDOUT:         },
+[10177.531894038s] STDOUT:         "ece_equal": {
+[10177.531901129s] STDOUT:           "ci95_low": 0.1364915980179942,
+[10177.531905355s] STDOUT:           "ci95_high": 0.1645168873759639
+[10177.53190904s] STDOUT:         },
+[10177.531912514s] STDOUT:         "aurc": {
+[10177.531916359s] STDOUT:           "ci95_low": 0.17386909341452106,
+[10177.53192029s] STDOUT:           "ci95_high": 0.20588881756337027
+[10177.531924457s] STDOUT:         },
+[10177.531928413s] STDOUT:         "error_detection_auroc": {
+[10177.531932352s] STDOUT:           "ci95_low": 0.680214434264526,
+[10177.531936279s] STDOUT:           "ci95_high": 0.7104276085745106
+[10177.531940273s] STDOUT:         },
+[10177.531943995s] STDOUT:         "per_class_recall": {
+[10177.531947747s] STDOUT:           "glioma": {
+[10177.531951471s] STDOUT:             "ci95_low": 0.6036470823341327,
+[10177.531955395s] STDOUT:             "ci95_high": 0.6492172928324008
+[10177.531959513s] STDOUT:           },
+[10177.53196396s] STDOUT:           "meningioma": {
+[10177.531966725s] STDOUT:             "ci95_low": 0.7422505978287676,
+[10177.531970576s] STDOUT:             "ci95_high": 0.7814185212432024
+[10177.531974617s] STDOUT:           }
+[10177.531978559s] STDOUT:         }
+[10177.531982205s] STDOUT:       },
+[10177.531986166s] STDOUT:       "bootstrap_unit": "patient_id, stratified by glioma/meningioma; all slices of each sampled patient"
+[10177.531990322s] STDOUT:     }
+[10177.531994453s] STDOUT:   },
+[10177.53199811s] STDOUT:   "per_seed_metrics": [
+[10177.532002017s] STDOUT:     {
+[10177.532005704s] STDOUT:       "seed": 42,
+[10177.532009543s] STDOUT:       "temperature_val": 2.150318256249137,
+[10177.532013443s] STDOUT:       "temperature_scaling": {
+[10177.532017075s] STDOUT:         "accuracy": 0.6847898847155076,
+[10177.532021332s] STDOUT:         "macro_f1_gli_men": 0.6976314126224801,
+[10177.532025332s] STDOUT:         "per_class_recall": {
+[10177.532029203s] STDOUT:           "glioma": 0.665201172395417,
+[10177.532033139s] STDOUT:           "meningioma": 0.709547061794915
+[10177.532037017s] STDOUT:         },
+[10177.532040814s] STDOUT:         "pituitary_false_positive_rate": 0.03927110449981406,
+[10177.532044832s] STDOUT:         "ece_equal": 0.059419754257195145,
+[10177.532048838s] STDOUT:         "aurc": 0.17784150391190062,
+[10177.532058865s] STDOUT:         "error_detection_auroc": 0.7200100073640545
+[10177.532067088s] STDOUT:       },
+[10177.532070719s] STDOUT:       "mc_dropout": {
+[10177.532074637s] STDOUT:         "accuracy": 0.6850130159910748,
+[10177.532078795s] STDOUT:         "macro_f1_gli_men": 0.6978044883057699,
+[10177.532082917s] STDOUT:         "per_class_recall": {
+[10177.532087071s] STDOUT:           "glioma": 0.6653343991473488,
+[10177.532091s] STDOUT:           "meningioma": 0.709883818824718
+[10177.532095242s] STDOUT:         },
+[10177.532098964s] STDOUT:         "pituitary_false_positive_rate": 0.03912235031610264,
+[10177.532103012s] STDOUT:         "ece_equal": 0.18660772954543203,
+[10177.532106944s] STDOUT:         "aurc": 0.1775206851634351,
+[10177.532110904s] STDOUT:         "error_detection_auroc": 0.7195070293441629
+[10177.532114857s] STDOUT:       }
+[10177.532118551s] STDOUT:     },
+[10177.532122332s] STDOUT:     {
+[10177.532126296s] STDOUT:       "seed": 123,
+[10177.532130147s] STDOUT:       "temperature_val": 1.2511126041458362,
+[10177.5321623s] STDOUT:       "temperature_scaling": {
+[10177.532166514s] STDOUT:         "accuracy": 0.6548902937895128,
+[10177.532170442s] STDOUT:         "macro_f1_gli_men": 0.6574566789466503,
+[10177.532174337s] STDOUT:         "per_class_recall": {
+[10177.532178525s] STDOUT:           "glioma": 0.4936051159072742,
+[10177.532182546s] STDOUT:           "meningioma": 0.8587304259976427
+[10177.53218657s] STDOUT:         },
+[10177.532190267s] STDOUT:         "pituitary_false_positive_rate": 0.01948679806619561,
+[10177.532194533s] STDOUT:         "ece_equal": 0.1989201924214169,
+[10177.532198414s] STDOUT:         "aurc": 0.2725888221815812,
+[10177.532202416s] STDOUT:         "error_detection_auroc": 0.6282667322641917
+[10177.532206391s] STDOUT:       },
+[10177.532210289s] STDOUT:       "mc_dropout": {
+[10177.532214035s] STDOUT:         "accuracy": 0.6549646708813686,
+[10177.532216732s] STDOUT:         "macro_f1_gli_men": 0.657554427936198,
+[10177.532219923s] STDOUT:         "per_class_recall": {
+[10177.53222376s] STDOUT:           "glioma": 0.4933386624034106,
+[10177.532227675s] STDOUT:           "meningioma": 0.8592355615423471
+[10177.532231757s] STDOUT:         },
+[10177.532235481s] STDOUT:         "pituitary_false_positive_rate": 0.01963555224990703,
+[10177.532245321s] STDOUT:         "ece_equal": 0.22885283453618482,
+[10177.532249297s] STDOUT:         "aurc": 0.27276516452289873,
+[10177.532253203s] STDOUT:         "error_detection_auroc": 0.6280376648483366
+[10177.532257157s] STDOUT:       }
+[10177.532260868s] STDOUT:     },
+[10177.53226445s] STDOUT:     {
+[10177.53226816s] STDOUT:       "seed": 2027,
+[10177.532271985s] STDOUT:       "temperature_val": 1.7439914707747906,
+[10177.532276252s] STDOUT:       "temperature_scaling": {
+[10177.532280209s] STDOUT:         "accuracy": 0.684938638899219,
+[10177.532284122s] STDOUT:         "macro_f1_gli_men": 0.68511695658544,
+[10177.532287974s] STDOUT:         "per_class_recall": {
+[10177.532291886s] STDOUT:           "glioma": 0.6891819877431388,
+[10177.532295773s] STDOUT:           "meningioma": 0.6795756861424482
+[10177.532300892s] STDOUT:         },
+[10177.532304759s] STDOUT:         "pituitary_false_positive_rate": 0.007065823726292302,
+[10177.532308426s] STDOUT:         "ece_equal": 0.1144983577257486,
+[10177.532311325s] STDOUT:         "aurc": 0.2313239764564787,
+[10177.53231542s] STDOUT:         "error_detection_auroc": 0.6341230112062439
+[10177.532319532s] STDOUT:       },
+[10177.532323408s] STDOUT:       "mc_dropout": {
+[10177.532328636s] STDOUT:         "accuracy": 0.6846411305317962,
+[10177.532333605s] STDOUT:         "macro_f1_gli_men": 0.6847917476019398,
+[10177.532338024s] STDOUT:         "per_class_recall": {
+[10177.532342272s] STDOUT:           "glioma": 0.6889155342392752,
+[10177.532346245s] STDOUT:           "meningioma": 0.6792389291126453
+[10177.532350277s] STDOUT:         },
+[10177.532353976s] STDOUT:         "pituitary_false_positive_rate": 0.006991446634436594,
+[10177.532357963s] STDOUT:         "ece_equal": 0.2001896829727931,
+[10177.532361873s] STDOUT:         "aurc": 0.2286494489811449,
+[10177.532365765s] STDOUT:         "error_detection_auroc": 0.6395423682781097
+[10177.532369951s] STDOUT:       }
+[10177.53237394s] STDOUT:     }
+[10177.532377682s] STDOUT:   ],
+[10177.532381439s] STDOUT:   "seed_mean_std": {
+[10177.532385243s] STDOUT:     "temperature_scaling": {
+[10177.532389433s] STDOUT:       "accuracy": {
+[10177.532393128s] STDOUT:         "mean": 0.6748729391347466,
+[10177.532397123s] STDOUT:         "std": 0.017305638335433766
+[10177.53239986s] STDOUT:       },
+[10177.532406947s] STDOUT:       "macro_f1_gli_men": {
+[10177.532411112s] STDOUT:         "mean": 0.6800683493848568,
+[10177.532415249s] STDOUT:         "std": 0.020557690348876716
+[10177.532419344s] STDOUT:       },
+[10177.532423167s] STDOUT:       "pituitary_false_positive_rate": {
+[10177.532427171s] STDOUT:         "mean": 0.02194124209743399,
+[10177.53243123s] STDOUT:         "std": 0.01624232892944247
+[10177.532435832s] STDOUT:       },
+[10177.532439947s] STDOUT:       "ece_equal": {
+[10177.532443869s] STDOUT:         "mean": 0.12427943480145354,
+[10177.532475834s] STDOUT:         "std": 0.07026268685136602
+[10177.532479617s] STDOUT:       },
+[10177.532483238s] STDOUT:       "aurc": {
+[10177.532486985s] STDOUT:         "mean": 0.22725143418332017,
+[10177.532491418s] STDOUT:         "std": 0.04750476586879504
+[10177.53249458s] STDOUT:       },
+[10177.532498132s] STDOUT:       "error_detection_auroc": {
+[10177.532502103s] STDOUT:         "mean": 0.6607999169448301,
+[10177.532506462s] STDOUT:         "std": 0.051360978440362026
+[10177.53251005s] STDOUT:       },
+[10177.532513968s] STDOUT:       "per_class_recall": {
+[10177.532517903s] STDOUT:         "glioma": {
+[10177.532523396s] STDOUT:           "mean": 0.6159960920152767,
+[10177.532527839s] STDOUT:           "std": 0.10666973868294422
+[10177.532531918s] STDOUT:         },
+[10177.532536893s] STDOUT:         "meningioma": {
+[10177.532540754s] STDOUT:           "mean": 0.7492843913116687,
+[10177.532544655s] STDOUT:           "std": 0.09596039141743794
+[10177.532548604s] STDOUT:         }
+[10177.532552304s] STDOUT:       }
+[10177.532556115s] STDOUT:     },
+[10177.532560201s] STDOUT:     "mc_dropout": {
+[10177.532564025s] STDOUT:       "accuracy": {
+[10177.532567898s] STDOUT:         "mean": 0.6748729391347466,
+[10177.532571847s] STDOUT:         "std": 0.017242068708106
+[10177.532575758s] STDOUT:       },
+[10177.532579596s] STDOUT:       "macro_f1_gli_men": {
+[10177.53258392s] STDOUT:         "mean": 0.6800502212813025,
+[10177.532586666s] STDOUT:         "std": 0.020539678522935007
+[10177.532589562s] STDOUT:       },
+[10177.532593198s] STDOUT:       "pituitary_false_positive_rate": {
+[10177.532597139s] STDOUT:         "mean": 0.02191644973348209,
+[10177.532606873s] STDOUT:         "std": 0.016186432987167352
+[10177.532611537s] STDOUT:       },
+[10177.532615491s] STDOUT:       "ece_equal": {
+[10177.532619013s] STDOUT:         "mean": 0.20521674901813666,
+[10177.532622998s] STDOUT:         "std": 0.021566542807972634
+[10177.532627159s] STDOUT:       },
+[10177.53263089s] STDOUT:       "aurc": {
+[10177.532634561s] STDOUT:         "mean": 0.2263117662224929,
+[10177.532638504s] STDOUT:         "std": 0.04766525236085399
+[10177.532642388s] STDOUT:       },
+[10177.532646043s] STDOUT:       "error_detection_auroc": {
+[10177.532649846s] STDOUT:         "mean": 0.6623623541568698,
+[10177.532653707s] STDOUT:         "std": 0.04982193268980728
+[10177.53265794s] STDOUT:       },
+[10177.532661614s] STDOUT:       "per_class_recall": {
+[10177.532665524s] STDOUT:         "glioma": {
+[10177.532670746s] STDOUT:           "mean": 0.6158628652633449,
+[10177.532674883s] STDOUT:           "std": 0.10676213138516233
+[10177.532677737s] STDOUT:         },
+[10177.532680875s] STDOUT:         "meningioma": {
+[10177.532684647s] STDOUT:           "mean": 0.7494527698265702,
+[10177.532688794s] STDOUT:           "std": 0.09630147108974263
+[10177.532692881s] STDOUT:         }
+[10177.532696689s] STDOUT:       }
+[10177.532700524s] STDOUT:     }
+[10177.532704443s] STDOUT:   }
+[10177.532708269s] STDOUT: }
+[10177.532711906s] STDOUT: === Frozen post-fix inference: efficientnet_b0 ===
+[10950.206788458s] STDOUT: efficientnet_b0 seed 42: saved logits and 30 head-only MC passes (13445 slices, T_val=2.076588)
+[11719.457904946s] STDOUT: efficientnet_b0 seed 123: saved logits and 30 head-only MC passes (13445 slices, T_val=2.068878)
+[12487.990118639s] STDOUT: efficientnet_b0 seed 2027: saved logits and 30 head-only MC passes (13445 slices, T_val=2.098409)
+[12527.787852686s] STDOUT: {
+[12527.787897078s] STDOUT:   "backbone": "efficientnet_b0",
+[12527.787904295s] STDOUT:   "num_slices": 13445,
+[12527.787909405s] STDOUT:   "num_patients": 2247,
+[12527.787914283s] STDOUT:   "seeds": [
+[12527.787919237s] STDOUT:     42,
+[12527.787922898s] STDOUT:     123,
+[12527.787926062s] STDOUT:     2027
+[12527.787929263s] STDOUT:   ],
+[12527.787932395s] STDOUT:   "mc_passes": 30,
+[12527.787937022s] STDOUT:   "inference_device": "cpu",
+[12527.788034333s] STDOUT:   "backbone_calls_per_seed_batch": 1,
+[12527.788042411s] STDOUT:   "patient_bootstrap_replicates": 1000,
+[12527.788045203s] STDOUT:   "checkpoint_sha256": {
+[12527.788048278s] STDOUT:     "42": "a95851ed31894bab03c78bb7675ccf539f9e9f37ee27ca44839aeb13ce18a7fb",
+[12527.788051224s] STDOUT:     "123": "9c5fbb362ed8b7848a8d8ba66e8c44421378d1365374bd70ee24b5afa837689f",
+[12527.788053883s] STDOUT:     "2027": "75b6d7cb7324b68efef6853dbf850876e309047f55b192dd10f607902fa406be"
+[12527.788056579s] STDOUT:   },
+[12527.788059055s] STDOUT:   "saved_validation_temperatures": {
+[12527.788061855s] STDOUT:     "42": 2.0765875100903024,
+[12527.788064461s] STDOUT:     "123": 2.068877754852902,
+[12527.788067057s] STDOUT:     "2027": 2.0984088491678836
+[12527.788069728s] STDOUT:   },
+[12527.788072132s] STDOUT:   "temperature_source_seed_order": [
+[12527.788074629s] STDOUT:     123,
+[12527.788077057s] STDOUT:     2027,
+[12527.788079591s] STDOUT:     42
+[12527.788082225s] STDOUT:   ],
+[12527.788084677s] STDOUT:   "methods": {
+[12527.78808721s] STDOUT:     "temperature_scaling": {
+[12527.788089755s] STDOUT:       "metrics": {
+[12527.788092322s] STDOUT:         "accuracy": 0.6161398289326887,
+[12527.788094935s] STDOUT:         "macro_f1_gli_men": 0.6547284191269946,
+[12527.788098997s] STDOUT:         "per_class_recall": {
+[12527.788103316s] STDOUT:           "glioma": 0.5578204103383959,
+[12527.78810717s] STDOUT:           "meningioma": 0.6898467755514396
+[12527.788111523s] STDOUT:         },
+[12527.788115003s] STDOUT:         "pituitary_false_positive_rate": 0.11736705094830792,
+[12527.788118849s] STDOUT:         "ece_equal": 0.05200162371791703,
+[12527.788122806s] STDOUT:         "aurc": 0.20945235863143408,
+[12527.788126451s] STDOUT:         "error_detection_auroc": 0.7370610803400424
+[12527.788130288s] STDOUT:       },
+[12527.788156364s] STDOUT:       "patient_bootstrap_95ci": {
+[12527.788160418s] STDOUT:         "accuracy": {
+[12527.788164695s] STDOUT:           "ci95_low": 0.602164176479512,
+[12527.788168605s] STDOUT:           "ci95_high": 0.6304806385902538
+[12527.788172671s] STDOUT:         },
+[12527.788176463s] STDOUT:         "macro_f1_gli_men": {
+[12527.788180205s] STDOUT:           "ci95_low": 0.6408007387071394,
+[12527.78818448s] STDOUT:           "ci95_high": 0.668687571248011
+[12527.788193492s] STDOUT:         },
+[12527.788196095s] STDOUT:         "pituitary_false_positive_rate": {
+[12527.788198801s] STDOUT:           "ci95_low": 0.10899169719379365,
+[12527.788201468s] STDOUT:           "ci95_high": 0.1264894524561432
+[12527.788204159s] STDOUT:         },
+[12527.788206572s] STDOUT:         "ece_equal": {
+[12527.788209047s] STDOUT:           "ci95_low": 0.04289938404464802,
+[12527.788211809s] STDOUT:           "ci95_high": 0.06199747227248976
+[12527.788214496s] STDOUT:         },
+[12527.788216939s] STDOUT:         "aurc": {
+[12527.788219453s] STDOUT:           "ci95_low": 0.1945680329948212,
+[12527.788221984s] STDOUT:           "ci95_high": 0.224077412453366
+[12527.788225204s] STDOUT:         },
+[12527.78822867s] STDOUT:         "error_detection_auroc": {
+[12527.78823244s] STDOUT:           "ci95_low": 0.7240970493110218,
+[12527.788236654s] STDOUT:           "ci95_high": 0.7500382543617505
+[12527.788240426s] STDOUT:         },
+[12527.788244258s] STDOUT:         "per_class_recall": {
+[12527.788248204s] STDOUT:           "glioma": {
+[12527.788255153s] STDOUT:             "ci95_low": 0.5374333866240341,
+[12527.788259545s] STDOUT:             "ci95_high": 0.5794098054889423
+[12527.788263273s] STDOUT:           },
+[12527.788266977s] STDOUT:           "meningioma": {
+[12527.788271123s] STDOUT:             "ci95_low": 0.6686835112712526,
+[12527.788275102s] STDOUT:             "ci95_high": 0.711971961512036
+[12527.788279076s] STDOUT:           }
+[12527.788282723s] STDOUT:         }
+[12527.788286176s] STDOUT:       },
+[12527.788289757s] STDOUT:       "bootstrap_unit": "patient_id, stratified by glioma/meningioma; all slices of each sampled patient"
+[12527.78829265s] STDOUT:     },
+[12527.788295042s] STDOUT:     "mc_dropout": {
+[12527.788297764s] STDOUT:       "metrics": {
+[12527.788300394s] STDOUT:         "accuracy": 0.6145779100037189,
+[12527.788302944s] STDOUT:         "macro_f1_gli_men": 0.6540986457072627,
+[12527.788305505s] STDOUT:         "per_class_recall": {
+[12527.788308017s] STDOUT:           "glioma": 0.5550226485478285,
+[12527.788310615s] STDOUT:           "meningioma": 0.6898467755514396
+[12527.788313131s] STDOUT:         },
+[12527.78831553s] STDOUT:         "pituitary_false_positive_rate": 0.12026775753068054,
+[12527.788318328s] STDOUT:         "ece_equal": 0.08135536184649317,
+[12527.788324295s] STDOUT:         "aurc": 0.20966717682847036,
+[12527.788326976s] STDOUT:         "error_detection_auroc": 0.740886061765391
+[12527.788329596s] STDOUT:       },
+[12527.788332191s] STDOUT:       "patient_bootstrap_95ci": {
+[12527.78833475s] STDOUT:         "accuracy": {
+[12527.788337204s] STDOUT:           "ci95_low": 0.6001489147915531,
+[12527.788339744s] STDOUT:           "ci95_high": 0.6291346926016352
+[12527.788342503s] STDOUT:         },
+[12527.788344944s] STDOUT:         "macro_f1_gli_men": {
+[12527.788347477s] STDOUT:           "ci95_low": 0.6401918023667308,
+[12527.788350022s] STDOUT:           "ci95_high": 0.6681445268034287
+[12527.788352557s] STDOUT:         },
+[12527.788354954s] STDOUT:         "pituitary_false_positive_rate": {
+[12527.788357554s] STDOUT:           "ci95_low": 0.11148321798020391,
+[12527.78836016s] STDOUT:           "ci95_high": 0.12942691723831717
+[12527.788362895s] STDOUT:         },
+[12527.788365348s] STDOUT:         "ece_equal": {
+[12527.788367999s] STDOUT:           "ci95_low": 0.06930311426093479,
+[12527.788370629s] STDOUT:           "ci95_high": 0.0941451761980273
+[12527.788373224s] STDOUT:         },
+[12527.788375628s] STDOUT:         "aurc": {
+[12527.788378143s] STDOUT:           "ci95_low": 0.19500475847772103,
+[12527.788380665s] STDOUT:           "ci95_high": 0.22462710459121255
+[12527.788383392s] STDOUT:         },
+[12527.788385898s] STDOUT:         "error_detection_auroc": {
+[12527.78838844s] STDOUT:           "ci95_low": 0.7278540498870948,
+[12527.78839107s] STDOUT:           "ci95_high": 0.7533983543841442
+[12527.788393665s] STDOUT:         },
+[12527.788396067s] STDOUT:         "per_class_recall": {
+[12527.788398629s] STDOUT:           "glioma": {
+[12527.788401111s] STDOUT:             "ci95_low": 0.5346356248334665,
+[12527.78840405s] STDOUT:             "ci95_high": 0.5760791366906475
+[12527.788406647s] STDOUT:           },
+[12527.788409205s] STDOUT:           "meningioma": {
+[12527.788411742s] STDOUT:             "ci95_low": 0.6695243065192652,
+[12527.788414289s] STDOUT:             "ci95_high": 0.7119109936885973
+[12527.788416845s] STDOUT:           }
+[12527.788419258s] STDOUT:         }
+[12527.788421665s] STDOUT:       },
+[12527.788424307s] STDOUT:       "bootstrap_unit": "patient_id, stratified by glioma/meningioma; all slices of each sampled patient"
+[12527.788429201s] STDOUT:     },
+[12527.788431681s] STDOUT:     "deep_ensemble": {
+[12527.788447839s] STDOUT:       "metrics": {
+[12527.788450836s] STDOUT:         "accuracy": 0.6148754183711417,
+[12527.788453415s] STDOUT:         "macro_f1_gli_men": 0.6541775790143126,
+[12527.788455974s] STDOUT:         "per_class_recall": {
+[12527.788458466s] STDOUT:           "glioma": 0.555289102051692,
+[12527.788461206s] STDOUT:           "meningioma": 0.6901835325812427
+[12527.788463764s] STDOUT:         },
+[12527.788466199s] STDOUT:         "pituitary_false_positive_rate": 0.11959836370397918,
+[12527.788468829s] STDOUT:         "ece_equal": 0.08233885709995564,
+[12527.788471345s] STDOUT:         "aurc": 0.20975204450298793,
+[12527.788473851s] STDOUT:         "error_detection_auroc": 0.7404126183937467
+[12527.788476447s] STDOUT:       },
+[12527.788478816s] STDOUT:       "patient_bootstrap_95ci": {
+[12527.788481532s] STDOUT:         "accuracy": {
+[12527.788484144s] STDOUT:           "ci95_low": 0.6005934586586017,
+[12527.788486726s] STDOUT:           "ci95_high": 0.629669651756907
+[12527.788489415s] STDOUT:         },
+[12527.788491905s] STDOUT:         "macro_f1_gli_men": {
+[12527.788494374s] STDOUT:           "ci95_low": 0.6402024353841308,
+[12527.788501057s] STDOUT:           "ci95_high": 0.6683404051863465
+[12527.788503609s] STDOUT:         },
+[12527.788506382s] STDOUT:         "pituitary_false_positive_rate": {
+[12527.788509224s] STDOUT:           "ci95_low": 0.11085447352218195,
+[12527.78851182s] STDOUT:           "ci95_high": 0.12924629203282795
+[12527.788514418s] STDOUT:         },
+[12527.788516913s] STDOUT:         "ece_equal": {
+[12527.788520714s] STDOUT:           "ci95_low": 0.07029711823774337,
+[12527.788523325s] STDOUT:           "ci95_high": 0.09499659505604102
+[12527.7885259s] STDOUT:         },
+[12527.788528655s] STDOUT:         "aurc": {
+[12527.788531213s] STDOUT:           "ci95_low": 0.19507052526845425,
+[12527.788533855s] STDOUT:           "ci95_high": 0.2246920003952118
+[12527.788536385s] STDOUT:         },
+[12527.788538777s] STDOUT:         "error_detection_auroc": {
+[12527.788541317s] STDOUT:           "ci95_low": 0.7274840474725437,
+[12527.788543839s] STDOUT:           "ci95_high": 0.752544474431126
+[12527.788546341s] STDOUT:         },
+[12527.788551377s] STDOUT:         "per_class_recall": {
+[12527.788554065s] STDOUT:           "glioma": {
+[12527.788556599s] STDOUT:             "ci95_low": 0.5354349853450573,
+[12527.788559152s] STDOUT:             "ci95_high": 0.5763589128697043
+[12527.788563243s] STDOUT:           },
+[12527.788565668s] STDOUT:           "meningioma": {
+[12527.788568197s] STDOUT:             "ci95_low": 0.6696342554655381,
+[12527.788570802s] STDOUT:             "ci95_high": 0.7123458258111447
+[12527.78857355s] STDOUT:           }
+[12527.788576229s] STDOUT:         }
+[12527.788578723s] STDOUT:       },
+[12527.78858118s] STDOUT:       "bootstrap_unit": "patient_id, stratified by glioma/meningioma; all slices of each sampled patient"
+[12527.788583872s] STDOUT:     }
+[12527.788586306s] STDOUT:   },
+[12527.788588692s] STDOUT:   "per_seed_metrics": [
+[12527.788591264s] STDOUT:     {
+[12527.788593918s] STDOUT:       "seed": 42,
+[12527.788596462s] STDOUT:       "temperature_val": 2.0765875100903024,
+[12527.788599016s] STDOUT:       "temperature_scaling": {
+[12527.788601564s] STDOUT:         "accuracy": 0.5405727036072889,
+[12527.788604091s] STDOUT:         "macro_f1_gli_men": 0.616664989634893,
+[12527.788606626s] STDOUT:         "per_class_recall": {
+[12527.788609455s] STDOUT:           "glioma": 0.5656807887023715,
+[12527.788611967s] STDOUT:           "meningioma": 0.5088398720323287
+[12527.788614718s] STDOUT:         },
+[12527.788617142s] STDOUT:         "pituitary_false_positive_rate": 0.2555596876162142,
+[12527.788619779s] STDOUT:         "ece_equal": 0.014351721703228354,
+[12527.78862305s] STDOUT:         "aurc": 0.3069706452025994,
+[12527.788625763s] STDOUT:         "error_detection_auroc": 0.6768896706932681
+[12527.788628392s] STDOUT:       },
+[12527.788630806s] STDOUT:       "mc_dropout": {
+[12527.788633304s] STDOUT:         "accuracy": 0.5410933432502789,
+[12527.788636002s] STDOUT:         "macro_f1_gli_men": 0.6170830024445104,
+[12527.788638599s] STDOUT:         "per_class_recall": {
+[12527.788641103s] STDOUT:           "glioma": 0.5663469224620303,
+[12527.788643656s] STDOUT:           "meningioma": 0.5091766290621317
+[12527.788646192s] STDOUT:         },
+[12527.788648564s] STDOUT:         "pituitary_false_positive_rate": 0.25518780215693565,
+[12527.788651122s] STDOUT:         "ece_equal": 0.14529389178157484,
+[12527.788656207s] STDOUT:         "aurc": 0.306195257209655,
+[12527.788659079s] STDOUT:         "error_detection_auroc": 0.6776494622577932
+[12527.788661626s] STDOUT:       }
+[12527.788664087s] STDOUT:     },
+[12527.788666528s] STDOUT:     {
+[12527.788669065s] STDOUT:       "seed": 123,
+[12527.788671589s] STDOUT:       "temperature_val": 2.068877754852902,
+[12527.788674137s] STDOUT:       "temperature_scaling": {
+[12527.788676651s] STDOUT:         "accuracy": 0.6479732242469319,
+[12527.788679382s] STDOUT:         "macro_f1_gli_men": 0.6596277427823041,
+[12527.788681963s] STDOUT:         "per_class_recall": {
+[12527.788684467s] STDOUT:           "glioma": 0.5984545696775913,
+[12527.788686999s] STDOUT:           "meningioma": 0.710557332884324
+[12527.788689584s] STDOUT:         },
+[12527.788691965s] STDOUT:         "pituitary_false_positive_rate": 0.03570100409074005,
+[12527.788694527s] STDOUT:         "ece_equal": 0.04139073482884036,
+[12527.78869802s] STDOUT:         "aurc": 0.20775033749257527,
+[12527.788700776s] STDOUT:         "error_detection_auroc": 0.697777333483113
+[12527.788703365s] STDOUT:       },
+[12527.788707183s] STDOUT:       "mc_dropout": {
+[12527.788709776s] STDOUT:         "accuracy": 0.6470806991446635,
+[12527.788712263s] STDOUT:         "macro_f1_gli_men": 0.6588717684828098,
+[12527.788714773s] STDOUT:         "per_class_recall": {
+[12527.788717252s] STDOUT:           "glioma": 0.5975219824140687,
+[12527.788719747s] STDOUT:           "meningioma": 0.7097154403098165
+[12527.788722528s] STDOUT:         },
+[12527.788724941s] STDOUT:         "pituitary_false_positive_rate": 0.0361472666418743,
+[12527.788727539s] STDOUT:         "ece_equal": 0.17342495842557992,
+[12527.78873006s] STDOUT:         "aurc": 0.20838547084946174,
+[12527.788732566s] STDOUT:         "error_detection_auroc": 0.6983705049477369
+[12527.78873509s] STDOUT:       }
+[12527.788737506s] STDOUT:     },
+[12527.788739901s] STDOUT:     {
+[12527.788742478s] STDOUT:       "seed": 2027,
+[12527.788745005s] STDOUT:       "temperature_val": 2.0984088491678836,
+[12527.788747574s] STDOUT:       "temperature_scaling": {
+[12527.788750098s] STDOUT:         "accuracy": 0.5504648568240982,
+[12527.788752701s] STDOUT:         "macro_f1_gli_men": 0.5987680674077858,
+[12527.788755217s] STDOUT:         "per_class_recall": {
+[12527.788757795s] STDOUT:           "glioma": 0.41340261124433786,
+[12527.788763166s] STDOUT:           "meningioma": 0.7236908570466408
+[12527.788766054s] STDOUT:         },
+[12527.788768455s] STDOUT:         "pituitary_false_positive_rate": 0.17307549274823356,
+[12527.788771042s] STDOUT:         "ece_equal": 0.0764230644824086,
+[12527.788773559s] STDOUT:         "aurc": 0.2869854568843179,
+[12527.788776071s] STDOUT:         "error_detection_auroc": 0.6880993016934499
+[12527.788778595s] STDOUT:       },
+[12527.788780986s] STDOUT:       "mc_dropout": {
+[12527.788783469s] STDOUT:         "accuracy": 0.550241725548531,
+[12527.788786531s] STDOUT:         "macro_f1_gli_men": 0.5981105710168313,
+[12527.788789142s] STDOUT:         "per_class_recall": {
+[12527.788791659s] STDOUT:           "glioma": 0.41180389022115643,
+[12527.7887942s] STDOUT:           "meningioma": 0.7252062636807544
+[12527.788796759s] STDOUT:         },
+[12527.788799135s] STDOUT:         "pituitary_false_positive_rate": 0.17225734473782076,
+[12527.788801694s] STDOUT:         "ece_equal": 0.2192668531036115,
+[12527.788804167s] STDOUT:         "aurc": 0.2869047789421483,
+[12527.788806931s] STDOUT:         "error_detection_auroc": 0.6893449049401388
+[12527.788809504s] STDOUT:       }
+[12527.788811948s] STDOUT:     }
+[12527.788814359s] STDOUT:   ],
+[12527.788816739s] STDOUT:   "seed_mean_std": {
+[12527.788819193s] STDOUT:     "temperature_scaling": {
+[12527.788821783s] STDOUT:       "accuracy": {
+[12527.788824335s] STDOUT:         "mean": 0.5796702615594397,
+[12527.788827124s] STDOUT:         "std": 0.05935852683256995
+[12527.788829665s] STDOUT:       },
+[12527.788832086s] STDOUT:       "macro_f1_gli_men": {
+[12527.788834641s] STDOUT:         "mean": 0.6250202666083277,
+[12527.78883716s] STDOUT:         "std": 0.031278315358248474
+[12527.788839663s] STDOUT:       },
+[12527.788842056s] STDOUT:       "pituitary_false_positive_rate": {
+[12527.788844603s] STDOUT:         "mean": 0.1547787281517293,
+[12527.788847319s] STDOUT:         "std": 0.1110654711258795
+[12527.788849873s] STDOUT:       },
+[12527.788852274s] STDOUT:       "ece_equal": {
+[12527.788854862s] STDOUT:         "mean": 0.04405517367149244,
+[12527.788857408s] STDOUT:         "std": 0.031121332303779954
+[12527.788860031s] STDOUT:       },
+[12527.788862448s] STDOUT:       "aurc": {
+[12527.788866964s] STDOUT:         "mean": 0.26723547985983087,
+[12527.788869981s] STDOUT:         "std": 0.05247583786723938
+[12527.788872597s] STDOUT:       },
+[12527.788875039s] STDOUT:       "error_detection_auroc": {
+[12527.788877551s] STDOUT:         "mean": 0.687588768623277,
+[12527.788880103s] STDOUT:         "std": 0.010453185984061164
+[12527.788882591s] STDOUT:       },
+[12527.788884999s] STDOUT:       "per_class_recall": {
+[12527.788887507s] STDOUT:         "glioma": {
+[12527.788890291s] STDOUT:           "mean": 0.5258459898747668,
+[12527.788892848s] STDOUT:           "std": 0.09874798847684156
+[12527.788895406s] STDOUT:         },
+[12527.788897883s] STDOUT:         "meningioma": {
+[12527.788900387s] STDOUT:           "mean": 0.6476960206544312,
+[12527.788902889s] STDOUT:           "std": 0.1204321172771329
+[12527.788905429s] STDOUT:         }
+[12527.788907877s] STDOUT:       }
+[12527.788910604s] STDOUT:     },
+[12527.788913027s] STDOUT:     "mc_dropout": {
+[12527.788915538s] STDOUT:       "accuracy": {
+[12527.788918053s] STDOUT:         "mean": 0.5794719226478244,
+[12527.788920579s] STDOUT:         "std": 0.05872932163083779
+[12527.788923072s] STDOUT:       },
+[12527.788925452s] STDOUT:       "macro_f1_gli_men": {
+[12527.788927921s] STDOUT:         "mean": 0.6246884473147172,
+[12527.788930662s] STDOUT:         "std": 0.03108637761351786
+[12527.788933314s] STDOUT:       },
+[12527.788936715s] STDOUT:       "pituitary_false_positive_rate": {
+[12527.788940729s] STDOUT:         "mean": 0.15453080451221024,
+[12527.788943366s] STDOUT:         "std": 0.11059096581981212
+[12527.788945924s] STDOUT:       },
+[12527.788948323s] STDOUT:       "ece_equal": {
+[12527.788950824s] STDOUT:         "mean": 0.1793285677702554,
+[12527.788953515s] STDOUT:         "std": 0.03733817355145786
+[12527.788956167s] STDOUT:       },
+[12527.788958602s] STDOUT:       "aurc": {
+[12527.788961088s] STDOUT:         "mean": 0.26716183566708834,
+[12527.788963574s] STDOUT:         "std": 0.0518075905039825
+[12527.788966072s] STDOUT:       },
+[12527.788968431s] STDOUT:       "error_detection_auroc": {
+[12527.788970917s] STDOUT:         "mean": 0.6884549573818898,
+[12527.788973582s] STDOUT:         "std": 0.010389148547014926
+[12527.788984302s] STDOUT:       },
+[12527.788986897s] STDOUT:       "per_class_recall": {
+[12527.788989525s] STDOUT:         "glioma": {
+[12527.788992378s] STDOUT:           "mean": 0.5252242650324185,
+[12527.788994934s] STDOUT:           "std": 0.099454045455671
+[12527.788997473s] STDOUT:         },
+[12527.788999874s] STDOUT:         "meningioma": {
+[12527.789002559s] STDOUT:           "mean": 0.6480327776842342,
+[12527.789005099s] STDOUT:           "std": 0.12050213238694144
+[12527.789007647s] STDOUT:         }
+[12527.789010084s] STDOUT:       }
+[12527.789012462s] STDOUT:     }
+[12527.789014846s] STDOUT:   }
+[12527.789017451s] STDOUT: }
+[12527.789019932s] STDOUT: DONE: post-fix outputs are in /kaggle/working/brats_external_eval_postfix; pre-fix results were not touched.
+[12534.434266896s] STDERR: /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[12534.434310448s] STDERR:   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[12534.830096016s] STDERR: /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[12534.830128914s] STDERR:   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[12536.320088301s] STDERR: [NbConvertApp] Converting notebook __script__.ipynb to html
+[12537.687516777s] STDERR: [NbConvertApp] Writing 352159 bytes to __results__.html

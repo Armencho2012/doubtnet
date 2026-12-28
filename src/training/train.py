@@ -253,6 +253,8 @@ def train_one_seed(
             image_size=image_size,
             clip_percentiles=tuple(data_cfg["clip_percentiles"]),
             augment=(sp == "train"),
+            foreground_only=bool(data_cfg.get("foreground_only", False)),
+            augment_profile=str(data_cfg.get("augment_profile", "basic")),
         )
         for sp in ("train", "val", "test")
     }
